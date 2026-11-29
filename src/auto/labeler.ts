@@ -14,7 +14,7 @@ const FALLBACK = "Field";
 // A child called overall or total adds nothing to its parent's name.
 const GENERIC_CHILDREN = ["overall", "total", "value", "amount"];
 // A parent called data or result says nothing either.
-const GENERIC_PARENTS = ["data", "result", "results", "output", "response", "payload", "body", "stats", "totals", "summary"];
+const GENERIC_PARENTS = ["data", "result", "results", "output", "response", "payload", "body", "stats", "totals", "summary", "properties", "attributes", "fields", "props", "details", "info"];
 
 const WS = "[ \\t\\r\\n\\f\\v]";
 

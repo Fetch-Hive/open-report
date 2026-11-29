@@ -16,7 +16,7 @@ export type CompileStatus = "report" | "plain" | "empty" | "not_applicable";
 export type Decision = { rule: string; path?: Path; block?: string; note?: string };
 export type Compiled = { status: CompileStatus; spec: Spec | null; decisions: Decision[] };
 
-export const COMPILER_VERSION = "rules-4";
+export const COMPILER_VERSION = "rules-5";
 
 export const LIMITS = {
   MAX_SECTIONS: 12,
@@ -57,6 +57,9 @@ const TOP_ROWS = 10;
 const MAX_BREAKDOWNS = 2;
 const MIN_TOTAL_ROWS = 3;
 const ENOUGH_PLAIN_COLUMNS = 3;
+// A measure whose name already says it is a total or an average keeps that name on a worked-out card.
+const SAYS_TOTAL = /^(?:total|sum)\b/i;
+const SAYS_AVERAGE = /^(?:average|avg|mean)\b/i;
 
 // A measure with one of these names is averaged over the rows, not added up.
 const AVERAGE_KEY = /score|rating|rate|ratio|percent|pct|price|avg|average|mean|median|position|rank|age|duration|time|share|confidence|difficulty|cpc|ctr|density/i;
@@ -359,7 +362,7 @@ class Compiler {
       this.add("stat", (depth === 0 ? 70 : 60) + (TOTAL_KEY.test(key) ? 5 : 0), block, depth === 0 ? "stat.top_level_number" : "stat.number_in_small_record", path);
     } else {
       if (!quantity) this.decide("detail.number_not_a_quantity", path, "key_value", hint ?? "key");
-      items.push(this.detailItem(key, path, quantity ? numberFormat(hint, key) : "text"));
+      items.push(this.detailItem(key, path, quantity ? numberFormat(hint, key) : timeOrText(hint)));
     }
   }
 
@@ -558,7 +561,8 @@ class Compiler {
     if (!measure) return;
     const key = measure.path[0] as string;
     const average = AVERAGE_KEY.test(key) || measure.format === "percent" || !rows.fields![key].integer;
-    const text = truncate(`${average ? "Average" : "Total"} ${lowerFirst(measure.label)}`, MAX_LABEL_LENGTH);
+    // "Total volume" is not made "Total total volume".
+    const text = (average ? SAYS_AVERAGE : SAYS_TOTAL).test(measure.label) ? measure.label : truncate(`${average ? "Average" : "Total"} ${lowerFirst(measure.label)}`, MAX_LABEL_LENGTH);
     this.add("stat", 57, { ...base, label: text, path: measure.path, format: measure.format, aggregate: average ? "avg" : "sum" }, average ? "stat.row_average" : "stat.row_total", path);
   }
 
@@ -799,6 +803,11 @@ class Compiler {
 
 // ---- helpers with no state ----
 
+// A number of seconds or milliseconds since 1970 is a moment in time.
+function timeOrText(hint: string | null): string {
+  return hint === "unix_seconds" || hint === "unix_ms" ? "datetime" : "text";
+}
+
 function numberFormat(hint: string | null, key: string): string {
   return hint === "ratio" && RATIO_KEY.test(key) ? "percent" : "number";
 }
@@ -827,7 +836,8 @@ function column(text: string, path: Path, node: ShapeNode, key: string | null, p
   switch (node.type) {
     case "number": {
       const hint = hintOf(node, key);
-      format = NOT_COUNTED_HINTS.includes(hint ?? "") || NOT_A_QUANTITY.test(key ?? "") ? "text" : numberFormat(hint, key ?? "");
+      if (hint === "unix_seconds" || hint === "unix_ms") format = "datetime";
+      else format = hint === "id" || hint === "year" || NOT_A_QUANTITY.test(key ?? "") ? "text" : numberFormat(hint, key ?? "");
       break;
     }
     case "boolean":

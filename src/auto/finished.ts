@@ -47,7 +47,9 @@ const DOCUMENT_SUMMARY_KEY = rx("^(?:meta[_ ]?description|description|summary|ex
 const COUNT_LABEL = /\b(?:count|total|items|results|rows|found)\b/i;
 const SCORE_LABEL = /\bscore\b/i;
 // Labels that describe the data, not the result: left off the card.
-const TECHNICAL_LABEL = rx("^(?:(?:schema|compiler|api|format)\\s+version|version|schema|uuid|guid|id|.*\\sids?|short ref|content format|kind|limit|offset|page size|.*\\smode)$", "i");
+const TECHNICAL_LABEL = rx("^(?:(?:schema|compiler|api|format)\\s+version|version|schema|uuid|guid|id|.*\\sids?|short ref|content (?:format|type)|kind|limit|offset|page size|.*\\smode|api|status code|http status)$", "i");
+// An HTTP status such as 200 says the request worked, not what it found.
+const HTTP_STATUS = /^[1-5]\d\d$/;
 const DONE_WORD = /^(?:completed?|done|success(?:ful)?|succeeded|ok|finished|yes|true)$/i;
 const SENTENCE_FIELD = /^(?:summary|overview|conclusion|verdict|headline|takeaway|key takeaways?|tl;?dr|answer|message|decision|recommendation)\b/i;
 
@@ -662,7 +664,7 @@ function at(value: Json, path: unknown): Json {
 
 function technical(name: unknown, shown: string): boolean {
   const text = strip(String(name ?? ""));
-  return TECHNICAL_LABEL.test(text) || (/^(?:status|state|success)$/i.test(text) && DONE_WORD.test(shown));
+  return TECHNICAL_LABEL.test(text) || (/^(?:status|state|success)$/i.test(text) && (DONE_WORD.test(shown) || HTTP_STATUS.test(shown)));
 }
 
 function documentIn(root: Json): [Obj, string] | null {
@@ -962,11 +964,24 @@ function duration(seconds: number): string {
   return seconds < 0 ? `-${text}` : text;
 }
 
+// A number of seconds (or milliseconds) since 1970, as a day in UTC.
+function epoch(value: number, withTime: boolean): string | null {
+  let seconds: number | null = null;
+  if (value >= 946_684_800 && value <= 4_102_444_800) seconds = value;
+  else if (value >= 946_684_800_000 && value <= 4_102_444_800_000) seconds = value / 1000;
+  if (seconds === null) return null;
+  const at = new Date(seconds * 1000);
+  const day = `${at.getUTCDate()} ${MONTHS[at.getUTCMonth()]} ${at.getUTCFullYear()}`;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return withTime ? `${day}, ${pad(at.getUTCHours())}:${pad(at.getUTCMinutes())}` : day;
+}
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // A date as "5 Jan 2026", with the time when it has one. Read as written: no time zone change.
 function moment(value: unknown, withTime: boolean): string | null {
   const text = show(value);
+  if (typeof value === "number") return epoch(value, withTime) ?? text;
   if (text === null || typeof value !== "string") return text;
   const found = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2}))?/);
   if (!found) return text;
