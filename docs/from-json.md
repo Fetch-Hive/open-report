@@ -57,7 +57,7 @@ const { status, spec } = layoutFor(output);
 ## Tested
 
 The rules are a port of the engine behind Fetch Hive's automatic reports.
-The tests run both on 252 made-up outputs and check every stage (shape,
+The tests run both on 334 outputs (made-up ones and real responses from public APIs) and check every stage (shape,
 layout and finished card) gives the same result, and that every card passes
 `validate()`. Two small known differences:
 
