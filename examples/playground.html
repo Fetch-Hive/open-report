@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Open Report playground</title>
+<!-- Build first (npm run build), then bundle: npx esbuild dist/index.js --bundle --format=iife --global-name=OpenReport --outfile=examples/open-report.js -->
+<script src="open-report.js"></script>
+<style>
+  :root { --fg: #171717; --mute: #737373; --line: #e5e5e5; --bg: #fafafa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  header { padding: 24px 16px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 22px; }
+  header p { margin: 6px 0 0; color: var(--mute); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; max-width: 1400px; margin: 0 auto; }
+  @media (min-width: 1000px) { main { grid-template-columns: 420px minmax(0, 1fr); } }
+  textarea { width: 100%; min-height: 520px; font: 12px/1.5 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; }
+  .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  select, button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  #problems { margin: 8px 0 0; padding-left: 18px; color: #b91c1c; font-size: 13px; }
+  .kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .kit h2 { margin: 0 0 8px; font: 500 11px ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }
+  iframe { width: 100%; border: 0; background: #fff; border-radius: 12px; }
+  label { font-size: 13px; color: var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Open Report playground</h1>
+  <p>Paste a report. It is checked against the schema and drawn in three UI kits.</p>
+</header>
+<main>
+  <section>
+    <div class="row">
+      <select id="sample"></select>
+      <label><input type="checkbox" id="phone" /> Phone width</label>
+    </div>
+    <textarea id="json" spellcheck="false"></textarea>
+    <ul id="problems"></ul>
+  </section>
+  <section class="kits" id="kits"></section>
+</main>
+<script>
+const KITS = {
+  plain: '<link rel="stylesheet" href="../styles/plain.css">',
+  tailwind: '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"><\/script>',
+  bootstrap: '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">',
+};
+const SAMPLES = {
+  "Backlink check": {
+    version: 2, title: "Backlinks for example.com", summary: "example.com has 1,124 backlinks from 106 sites.",
+    blocks: [
+      { type: "stats", items: [{ label: "Backlinks", value: "1,124" }, { label: "Referring sites", value: "106" }, { label: "Nofollow", value: "117", change: "-4%", tone: "good" }] },
+      { type: "meter", label: "Links to your most linked page", value: 1026, of: 1124, text: "1,026 of 1,124" },
+      { type: "table", columns: ["Page", "Links", "Sites"], rows: [["example.com", "1,026", "90"], ["example.com/pricing", "31", "1"], ["docs.example.com", "9", "6"]] },
+      { type: "list", title: "What to do next", items: ["Ask the 12 sites that link to your old domain to update the link.", "Add internal links from the homepage to the pricing page."] },
+    ],
+    source: { name: "Backlink checker", cost: "$0.04", ran_at: "2026-11-29T07:23:00Z" },
+  },
+  "Lead list": {
+    version: 2, kind: "shortlist", title: "Lead list", summary: "Checked 4 company sites and found 4 that match.",
+    blocks: [
+      { type: "tally", items: [{ label: "Strong fit", value: 1, tone: "good" }, { label: "Partial fit", value: 3, tone: "warn" }] },
+      { type: "table", columns: ["Company", "Where", "Fit", "Why", "Website"], rows: [
+        [{ text: "Northwind Studio", sub: "Branding and web design" }, "London", { text: "Strong", tone: "good" }, "A London design studio of about 20 people.", "https://northwind.example"],
+        [{ text: "Plaid & Co", sub: "Immersive spaces" }, "London", { text: "Partial", tone: "warn" }, "Right city, team size unclear.", "https://plaid.example"],
+      ] },
+      { type: "note", label: "Not found", text: "Two sites had no team page, so their size is a guess." },
+    ],
+  },
+  "Site check": {
+    version: 2, kind: "check", title: "Landing page check", summary: "The page scores 72 out of 100: fast, but the main button is hard to find.",
+    blocks: [
+      { type: "score", label: "Conversion readiness", value: 72, max: 100 },
+      { type: "tally", title: "Checks", items: [{ label: "passed", value: 16, tone: "good" }, { label: "warnings", value: 7, tone: "warn" }, { label: "failed", value: 2, tone: "bad" }] },
+      { type: "bars", title: "Where time goes", items: [{ label: "Images", value: 820, text: "820 ms" }, { label: "Scripts", value: 410, text: "410 ms" }, { label: "Fonts", value: 120, text: "120 ms" }] },
+      { type: "action", title: "Posted the report to #growth", detail: "Slack, 29 Nov", link: { label: "Open", url: "https://slack.com" } },
+    ],
+  },
+  "Written answer with sources": {
+    version: 2, kind: "written_piece", title: "Refund policy", summary: "Monthly plans can be refunded within 30 days; annual plans are prorated.",
+    blocks: [{ type: "doc", sections: [{ heading: "Monthly plans", text: "A full refund is available within 30 days of the charge.", sources: [1] }, { heading: "Annual plans", text: "Refunds are prorated for the unused months.", sources: [1, 2] }] }],
+    sources: [{ title: "Refund policy", url: "https://help.example.com/refunds" }, { url: "https://help.example.com/annual-plans" }],
+  },
+};
+const select = document.getElementById("sample");
+const area = document.getElementById("json");
+const problems = document.getElementById("problems");
+const phone = document.getElementById("phone");
+const kits = document.getElementById("kits");
+for (const name of Object.keys(SAMPLES)) select.add(new Option(name, name));
+const frames = {};
+for (const kit of Object.keys(KITS)) {
+  const box = document.createElement("div");
+  box.className = "kit";
+  box.innerHTML = `<h2>${kit}</h2>`;
+  const frame = document.createElement("iframe");
+  box.appendChild(frame);
+  kits.appendChild(box);
+  frames[kit] = frame;
+}
+function draw() {
+  let report;
+  try { report = JSON.parse(area.value); } catch (e) { problems.innerHTML = `<li>Not valid JSON: ${e.message}</li>`; return; }
+  const found = OpenReport.validate(report);
+  problems.innerHTML = found.map((p) => `<li><code>${p.path || "(report)"}</code> ${p.message}</li>`).join("");
+  for (const [kit, frame] of Object.entries(frames)) {
+    frame.style.maxWidth = phone.checked ? "390px" : "";
+    frame.srcdoc = `<!doctype html><html><head><meta charset="UTF-8"><base href="${location.href}">${KITS[kit]}<style>body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:#fff}</style></head><body>${OpenReport.renderReport(report, { kit })}<script>new ResizeObserver(()=>parent.postMessage({kit:${JSON.stringify(kit)},h:document.documentElement.scrollHeight},"*")).observe(document.body)<\/script></body></html>`;
+  }
+}
+window.addEventListener("message", (e) => { if (e.data && frames[e.data.kit]) frames[e.data.kit].style.height = `${e.data.h}px`; });
+select.onchange = () => { area.value = JSON.stringify(SAMPLES[select.value], null, 2); draw(); };
+area.oninput = draw;
+phone.onchange = draw;
+select.onchange();
+</script>
+</body>
+</html>

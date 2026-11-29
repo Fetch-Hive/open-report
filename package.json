@@ -1,0 +1,66 @@
+{
+  "name": "@fetch-hive/open-report",
+  "version": "0.1.0",
+  "description": "Open Report by Fetch Hive: turn any agent answer into a clean report card in your own UI. A small JSON report language with renderers for React, plain HTML, Tailwind and Bootstrap.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "styles",
+    "schema.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./schema.json": "./schema.json",
+    "./plain.css": "./styles/plain.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/schema.json schema.json && cp src/schema.json dist/schema.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "ajv": "^8.20.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fetch-Hive/open-report.git"
+  },
+  "homepage": "https://github.com/Fetch-Hive/open-report",
+  "keywords": [
+    "report",
+    "agent",
+    "llm",
+    "structured-output",
+    "json-schema",
+    "react",
+    "tailwind",
+    "bootstrap",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,9013 @@
+{
+ "hand_ai_invoice_chaser": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Invoices to chase",
+  "summary": "There are 4 overdue invoices, and the first to chase is INV-1061 for Northwind Cafe.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Customer",
+     "Invoice",
+     "Next message"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Northwind Cafe",
+       "sub": "90 days overdue on £3,200.00"
+      },
+      "INV-1061",
+      {
+       "text": "Escalate",
+       "tone": "bad"
+      }
+     ],
+     [
+      {
+       "text": "Harbour Print Ltd",
+       "sub": "60 days overdue on £1,850.00"
+      },
+      "INV-1042",
+      {
+       "text": "Final notice",
+       "tone": "bad"
+      }
+     ],
+     [
+      {
+       "text": "Cedar Design Ltd",
+       "sub": "25 days overdue on £420.00"
+      },
+      "INV-1057",
+      {
+       "text": "Firm reminder",
+       "tone": "warn"
+      }
+     ],
+     [
+      {
+       "text": "Maple Studio Ltd",
+       "sub": "7 days overdue on £95.00"
+      },
+      "INV-1063",
+      {
+       "text": "Friendly reminder",
+       "tone": "plain"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "note",
+    "label": "Late fees",
+    "text": "The terms mention interest or fees on late payment and the business should check the amount before adding it.",
+    "tone": "warn"
+   }
+  ],
+  "more": {
+   "label": "Show the emails ready to send",
+   "blocks": [
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Northwind Cafe: Invoice INV-1061 overdue",
+       "text": "Hello,\n\nI am following up on invoice INV-1061 for £3,200.00, due on 2026-08-21, which is 90 days overdue. This invoice is long overdue. Please contact us straight away to settle it.\n\nOur terms say we may charge interest on overdue balances.\n\nKind regards,\nSam Carter, Brightline Studio"
+      },
+      {
+       "heading": "Harbour Print Ltd: Invoice INV-1042 overdue",
+       "text": "Hi Priya,\n\nI am following up on invoice INV-1042 for £1,850.00, due on 2026-09-20, which is 60 days overdue. This invoice is now well overdue. Please pay it or reply to this email to discuss it as soon as possible.\n\nOur terms say we may charge interest on overdue balances.\n\nThanks,\nSam Carter, Brightline Studio"
+      },
+      {
+       "heading": "Cedar Design Ltd: Invoice INV-1057 overdue",
+       "text": "Hi Leo,\n\nI am following up on invoice INV-1057 for £420.00, due on 2026-10-25, which is 25 days overdue. Please reply to this email with the date you will pay.\n\nKind regards,\nSam Carter, Brightline Studio"
+      },
+      {
+       "heading": "Maple Studio Ltd: Invoice INV-1063 overdue",
+       "text": "Hi Ana,\n\nI am following up on invoice INV-1063 for £95.00, due on 2026-11-12, which is 7 days overdue. It may simply have slipped through. Please reply to this email if there is anything to check, or ignore this email if it has already been paid.\n\nKind regards,\nSam Carter, Brightline Studio"
+      }
+     ]
+    }
+   ]
+  },
+  "source": {
+   "name": "AI Invoice Chaser"
+  }
+ },
+ "hand_ai_lead_finder": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Lead list",
+  "summary": "Checked 4 company sites and found 4 that match.",
+  "blocks": [
+   {
+    "type": "tally",
+    "items": [
+     {
+      "label": "Strong fit",
+      "value": 1,
+      "tone": "good"
+     },
+     {
+      "label": "Partial fit",
+      "value": 3,
+      "tone": "warn"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Company",
+     "Where",
+     "Fit"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Northwind Studio",
+       "sub": "They provide branding and digital design services."
+      },
+      "London",
+      {
+       "text": "Strong",
+       "tone": "good"
+      }
+     ],
+     [
+      {
+       "text": "Tessellate Studio",
+       "sub": "A London design studio that creates immersive environments."
+      },
+      "London, United Kingdom",
+      {
+       "text": "Partial",
+       "tone": "warn"
+      }
+     ],
+     [
+      {
+       "text": "Fieldnote Branding",
+       "sub": "A bespoke branding studio that creates branding and web design for brands."
+      },
+      "Islington, London",
+      {
+       "text": "Partial",
+       "tone": "warn"
+      }
+     ],
+     [
+      {
+       "text": "Harbour Collective",
+       "sub": "A London creative partnership offering bespoke project teams and membership-based collaboration."
+      },
+      "London",
+      {
+       "text": "Partial",
+       "tone": "warn"
+      }
+     ]
+    ],
+    "id": "b3bbo8r"
+   }
+  ],
+  "more": {
+   "label": "Show every lead with the reason",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Company",
+      "Where",
+      "Fit",
+      "Why",
+      "Website"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Northwind Studio",
+        "sub": "They provide branding and digital design services."
+       },
+       "London",
+       {
+        "text": "Strong",
+        "tone": "good"
+       },
+       "The page describes a branding and digital design practice based in London, which matches a UK design studio.",
+       "https://northwind.example/"
+      ],
+      [
+       {
+        "text": "Tessellate Studio",
+        "sub": "A London design studio that creates immersive environments."
+       },
+       "London, United Kingdom",
+       {
+        "text": "Partial",
+        "tone": "warn"
+       },
+       "The page identifies the company as based in London, but it does not show team size, so the fit for a 10 to 50 person studio is unclear.",
+       "https://tessellate.example/"
+      ],
+      [
+       {
+        "text": "Fieldnote Branding",
+        "sub": "A bespoke branding studio that creates branding and web design for brands."
+       },
+       "Islington, London",
+       {
+        "text": "Partial",
+        "tone": "warn"
+       },
+       "The page shows a UK-based branding and design studio in Islington, London. It does not state the company size, so the 10 to 50 people match is unclear.",
+       "https://fieldnote.example/"
+      ],
+      [
+       {
+        "text": "Harbour Collective",
+        "sub": "A London creative partnership offering bespoke project teams and membership-based collaboration."
+       },
+       "London",
+       {
+        "text": "Partial",
+        "tone": "warn"
+       },
+       "The page shows a London-based creative partnership with project work and peer-level collaboration, so it is in the right place and broadly in the creative studio space. It does not clearly show a design studio of 10 to 50 people.",
+       "https://harbour.example/london"
+      ]
+     ],
+     "replaces": "b3bbo8r"
+    }
+   ]
+  },
+  "source": {
+   "name": "AI Lead Finder"
+  }
+ },
+ "hand_ai_pdf_data_extractor": {
+  "version": 2,
+  "kind": "record",
+  "title": "Invoice INV-2041 Northwind Supply Co.",
+  "summary": "Invoice INV-2041 from Northwind Supply Co. to Larkfield Studio LLC with total due $1,487.36.",
+  "blocks": [
+   {
+    "type": "fields",
+    "items": [
+     {
+      "label": "Supplier",
+      "value": "Northwind Supply Co."
+     },
+     {
+      "label": "Invoice number",
+      "value": "INV-2041"
+     },
+     {
+      "label": "Total due",
+      "value": "$1,487.36"
+     },
+     {
+      "label": "Due date",
+      "value": "3 December 2026"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Description",
+     "Qty",
+     "Unit price",
+     "Amount"
+    ],
+    "rows": [
+     [
+      "Oak standing desk frame",
+      "4",
+      "$289.00",
+      "$1,156.00"
+     ],
+     [
+      "Cable tray, black",
+      "4",
+      "$24.50",
+      "$98.00"
+     ],
+     [
+      "Delivery and assembly",
+      "1",
+      "$120.00",
+      "$120.00"
+     ]
+    ]
+   }
+  ],
+  "source": {
+   "name": "AI PDF Data Extractor"
+  }
+ },
+ "hand_ai_proposal_generator": {
+  "version": 2,
+  "kind": "written_piece",
+  "title": "Proposal: Monthly SEO Retainer for Acme",
+  "summary": "We reviewed the public copy on your homepage and MCP page to see how Acme currently presents its product to technical buyers.",
+  "blocks": [
+   {
+    "type": "doc",
+    "sections": [
+     {
+      "heading": "Technical SEO audit and fix list",
+      "text": "We will review indexation, crawl signals, metadata, internal linking, and page-level technical issues on the pages you want SEO to support first. We will prioritize fixes by impact and work with your team to implement or validate them."
+     },
+     {
+      "heading": "Keyword and search intent map",
+      "text": "We will map the main search themes around AI workflow platforms, AI observability, MCP gateway tooling, and related engineer-led use cases. This will produce a practical keyword and page plan tied to buyer intent."
+     },
+     {
+      "heading": "Core page SEO recommendations",
+      "text": "We will recommend updates to core product pages so headlines, titles, and on-page copy better match the terms technical buyers use. This includes homepage and MCP page recommendations."
+     }
+    ],
+    "id": "b1130qqi"
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Phase",
+     "When"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Discovery and audit",
+       "sub": "Audit the current site, confirm priorities, and produce the initial technical and keyword findings."
+      },
+      "Weeks 1 to 2"
+     ],
+     [
+      {
+       "text": "Strategy and fixes",
+       "sub": "Finalize the content plan, core page recommendations, and the first set of technical fixes to implement."
+      },
+      "Weeks 3 to 4"
+     ],
+     [
+      {
+       "text": "Content production",
+       "sub": "Publish four articles per month and refine internal linking and on-page targeting across priority pages."
+      },
+      "Month 2 onward"
+     ],
+     [
+      {
+       "text": "Ongoing optimization",
+       "sub": "Review performance, adjust topics, and reprioritize technical and content work based on what the data shows."
+      },
+      "Month 2 onward"
+     ]
+    ]
+   },
+   {
+    "type": "note",
+    "label": "Next step",
+    "text": "If this direction is useful, we can set up a short call to review the open questions and shape the retainer around your goals and constraints.",
+    "tone": "good"
+   }
+  ],
+  "more": {
+   "label": "Show the full proposal",
+   "blocks": [
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Technical SEO audit and fix list",
+       "text": "We will review indexation, crawl signals, metadata, internal linking, and page-level technical issues on the pages you want SEO to support first. We will prioritize fixes by impact and work with your team to implement or validate them."
+      },
+      {
+       "heading": "Keyword and search intent map",
+       "text": "We will map the main search themes around AI workflow platforms, AI observability, MCP gateway tooling, and related engineer-led use cases. This will produce a practical keyword and page plan tied to buyer intent."
+      },
+      {
+       "heading": "Core page SEO recommendations",
+       "text": "We will recommend updates to core product pages so headlines, titles, and on-page copy better match the terms technical buyers use. This includes homepage and MCP page recommendations."
+      },
+      {
+       "heading": "Monthly content roadmap",
+       "text": "We will build a monthly content plan that balances product-led topics, use-case education, comparison intent, and problem-led queries. The plan will sequence what to publish first based on relevance and opportunity."
+      },
+      {
+       "heading": "Four articles per month",
+       "text": "We will write four search-focused articles per month in a voice suited to technical SaaS buyers. Each article will target a defined query set and include internal linking recommendations back to product pages."
+      },
+      {
+       "heading": "Internal linking plan",
+       "text": "We will review internal links between product pages and new content so readers can move from educational topics into product evaluation paths. This includes suggested links, anchor text, and supporting page relationships."
+      }
+     ],
+     "replaces": "b1130qqi"
+    },
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Introduction",
+       "text": "We reviewed the public copy on your homepage and MCP page to see how Acme currently presents its product to technical buyers. This draft covers a monthly SEO retainer focused on technical fixes, a content plan, and four articles per month to strengthen search visibility around the product, use cases, and buying intent."
+      }
+     ]
+    },
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Primary headline does not name the product category",
+       "text": "The main homepage headline leads with a benefit, but it does not say that Acme is an AI workflow platform or AI observability product. A searcher landing on the page may need to read deeper before matching the offer to their use case. For SaaS buyers comparing AI workflow and observability tools, category clarity helps the right visitors confirm they are in the right place."
+      },
+      {
+       "heading": "MCP page headline is broad for search intent",
+       "text": "The MCP page opens with a short benefit statement, but the headline does not include the core terms from the page such as OpenAPI, MCP gateway, or hosted MCP endpoint. That can make the page less aligned with specific product-led searches. Acme sells a technical product to engineers, so pages need to map closely to the exact language those buyers use when searching."
+      },
+      {
+       "heading": "Use-case pages by audience or workflow were not found",
+       "text": "Dedicated pages for distinct search intents such as AI workflow observability, AI cost tracing, prompt management, or agent debugging were not found on the pages read. Separate intent-led pages give SaaS buyers a clearer path from problem to product and create more opportunities to rank for specific use cases."
+      },
+      {
+       "heading": "A visible content library was not found on the pages read",
+       "text": "Educational articles, guides, or glossary-style resources aimed at engineers evaluating AI workflow tooling were not found on the pages read. The site explains the product well, but there is little evidence of a broader search-focused content program. A steady content program helps Acme reach teams earlier in research, before they are ready to compare vendors or book a demo."
+      },
+      {
+       "heading": "Problem-led claims need more search entry points",
+       "text": "The homepage speaks directly to pain points, but most of that explanation stays on one page. The site would benefit from more dedicated pages that expand these problems into focused topics buyers search for. Turning core problems into separate pages and articles makes it easier for qualified SaaS teams to discover Acme from specific questions."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Questions for the client",
+     "items": [
+      "What are the main outcomes you want from SEO over the next 6 to 12 months?",
+      "What are you seeing today from organic search in terms of visits, signups, demos, or product-qualified leads?",
+      "Which offer should SEO prioritize first: the core Acme platform, MCP Gateway, or another product area?",
+      "Which buyer segment matters most right now: technical founders, product engineers, AI engineers, or another group?",
+      "Who on your team can provide product context, technical review, and approvals for monthly articles?",
+      "Will we have access to Search Console, analytics, and your CMS or repository for SEO implementation?",
+      "What monthly range have you set aside for this work?",
+      "Who will review the proposal, and what does your decision process and timing look like?"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Not included",
+     "items": [
+      "Paid ads management",
+      "Website redesign or brand refresh",
+      "Sales outreach or link buying",
+      "Product analytics setup"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Assumptions",
+     "items": [
+      "The main SEO focus is on acquiring qualified SaaS buyers rather than general consumer traffic.",
+      "Your team can implement or support implementation of technical SEO recommendations.",
+      "You want the content written for an engineering-aware audience, not broad top-of-funnel consumer readers.",
+      "The retainer can focus on the public marketing site rather than product documentation or the app itself."
+     ]
+    }
+   ]
+  },
+  "source": {
+   "name": "AI Proposal Generator"
+  }
+ },
+ "hand_ai_visibility_checker": {
+  "version": 2,
+  "kind": "check",
+  "title": "What is the best no-code AI agent builder for a small team?",
+  "summary": "ChatGPT and Gemini named 12 brands when asked this question.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "No code searches in AI",
+      "value": "4.1M"
+     },
+     {
+      "label": "Ai agent searches in AI",
+      "value": "16.8K"
+     },
+     {
+      "label": "Automation searches in AI",
+      "value": "56.5K"
+     }
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Brands the AI answers named",
+    "items": [
+     "Zapier",
+     "Gumloop",
+     "Lindy",
+     "Make",
+     "n8n",
+     "Relevance AI",
+     "Flowise",
+     "Dify"
+    ],
+    "id": "b5t2inw"
+   },
+   {
+    "type": "doc",
+    "sections": [
+     {
+      "heading": "What ChatGPT said",
+      "text": "For a small team, my top recommendation is Zapier Agents if you want something easy to deploy, reliable, and connected to lots of business applications.\n\nHowever, if your priority is building more sophisticated AI agents without hiring developers, I'd also look closely at Gumloop and Lindy.\n\nHere are my top five picks for 2026."
+     },
+     {
+      "heading": "What Gemini said",
+      "text": "For most small teams, Lindy or Relevance AI is the best starting point because both balance fast setup with genuine multi-step agent autonomy, while n8n is the top choice if your team wants deeper technical control and lower scaling costs."
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show the sources ChatGPT used",
+   "blocks": [
+    {
+     "type": "list",
+     "title": "Brands the AI answers named",
+     "items": [
+      "Zapier",
+      "Gumloop",
+      "Lindy",
+      "Make",
+      "n8n",
+      "Relevance AI",
+      "Flowise",
+      "Dify",
+      "Microsoft Copilot Studio",
+      "Google Workspace Studio",
+      "Vertex AI Agent Builder",
+      "OpenAI"
+     ],
+     "replaces": "b5t2inw"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Source ChatGPT used",
+      "Site"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Explore Zapier Agents",
+        "sub": "https://zapier.com/agents"
+       },
+       "zapier.com"
+      ],
+      [
+       {
+        "text": "Explore Gumloop",
+        "sub": "https://www.gumloop.com/"
+       },
+       "www.gumloop.com"
+      ],
+      [
+       {
+        "text": "Explore Lindy",
+        "sub": "https://www.lindy.ai/"
+       },
+       "www.lindy.ai"
+      ],
+      [
+       {
+        "text": "Explore Make",
+        "sub": "https://www.make.com/"
+       },
+       "www.make.com"
+      ],
+      [
+       {
+        "text": "Explore n8n",
+        "sub": "https://n8n.io/"
+       },
+       "n8n.io"
+      ],
+      [
+       {
+        "text": "The best AI agent builder software in 2026",
+        "sub": "https://zapier.com/blog/best-ai-agent-builder/?utm_source=chatgpt.com"
+       },
+       "zapier.com"
+      ],
+      [
+       {
+        "text": "Best No-Code AI Agent Builders in 2026: 13 Platforms Ranked by What You Can Actually Ship",
+        "sub": "https://resources.rework.com/tools/ai-agents/best-no-code-ai-agent-builders-2026?utm_source=chatgpt.com"
+       },
+       "resources.rework.com"
+      ],
+      [
+       {
+        "text": "No-Code AI Agent Builders Compared: Prices, Models and Limits",
+        "sub": "https://engatica.com/blog/no-code-ai-agent-builders/?utm_source=chatgpt.com"
+       },
+       "engatica.com"
+      ]
+     ]
+    }
+   ]
+  },
+  "source": {
+   "name": "AI Visibility Checker"
+  }
+ },
+ "hand_backlink_checker_report": {
+  "version": 2,
+  "kind": "numbers",
+  "title": "Backlinks for acme.example",
+  "summary": "acme.example has 1,124 backlinks from 106 sites.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Backlinks",
+      "value": "1,124"
+     },
+     {
+      "label": "Referring sites",
+      "value": "106"
+     },
+     {
+      "label": "Nofollow links",
+      "value": "117"
+     }
+    ]
+   },
+   {
+    "type": "meter",
+    "label": "Links that point at your most linked page",
+    "value": 1026,
+    "of": 1124,
+    "text": "1,026 of 1,124"
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Page",
+     "Links",
+     "Sites"
+    ],
+    "rows": [
+     [
+      "https://acme.example/",
+      "1,026",
+      "90"
+     ],
+     [
+      "https://acme.example/?ref=aitoolnet.com",
+      "31",
+      "1"
+     ],
+     [
+      "https://docs.acme.example/",
+      "9",
+      "6"
+     ],
+     [
+      "https://www.acme.example/mcp",
+      "7",
+      "6"
+     ],
+     [
+      "https://app.acme.example/",
+      "6",
+      "3"
+     ]
+    ],
+    "id": "b3zpf88"
+   },
+   {
+    "type": "list",
+    "title": "What to do next",
+    "items": [
+     "A portion of backlinks are nofollow or ugc. Keep building links that can pass value while maintaining a natural mix.",
+     "Backlinks come from 106 referring domains. Look for new sites that can add another referring domain, not just another link.",
+     "The homepage attracts most tracked links. Use that homepage link equity to support key pages with clear internal links."
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show the linking sites",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Page",
+      "Links",
+      "Sites"
+     ],
+     "rows": [
+      [
+       "https://acme.example/",
+       "1,026",
+       "90"
+      ],
+      [
+       "https://acme.example/?ref=aitoolnet.com",
+       "31",
+       "1"
+      ],
+      [
+       "https://docs.acme.example/",
+       "9",
+       "6"
+      ],
+      [
+       "https://www.acme.example/mcp",
+       "7",
+       "6"
+      ],
+      [
+       "https://app.acme.example/",
+       "6",
+       "3"
+      ],
+      [
+       "https://www.acme.example/",
+       "5",
+       "2"
+      ],
+      [
+       "http://acme.example/",
+       "5",
+       "2"
+      ],
+      [
+       "https://acme.example/?utm_source=like.tg",
+       "4",
+       "1"
+      ],
+      [
+       "https://acme.example/?ref=microlaunch",
+       "4",
+       "1"
+      ],
+      [
+       "https://acme.example/mcp",
+       "3",
+       "3"
+      ]
+     ],
+     "replaces": "b3zpf88"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Site",
+      "Site rank",
+      "Links",
+      "First seen"
+     ],
+     "rows": [
+      [
+       {
+        "text": "github.com",
+        "sub": "Integrate AI easily into your application with Acme"
+       },
+       "867",
+       "5",
+       "19 Jul 2024"
+      ],
+      [
+       "ai.g2.com",
+       "704",
+       "2",
+       "31 May 2026"
+      ],
+      [
+       {
+        "text": "pypi.org",
+        "sub": "Acme"
+       },
+       "664",
+       "3",
+       "16 Oct 2026"
+      ],
+      [
+       {
+        "text": "www.saashub.com",
+        "sub": "Official pricing"
+       },
+       "584",
+       "16",
+       "1 May 2025"
+      ],
+      [
+       {
+        "text": "packagist.org",
+        "sub": "Homepage"
+       },
+       "558",
+       "6",
+       "20 Aug 2026"
+      ],
+      [
+       {
+        "text": "getsafety.com",
+        "sub": "Package homepage"
+       },
+       "532",
+       "2",
+       "20 Aug 2026"
+      ],
+      [
+       {
+        "text": "www.aitoolnet.com",
+        "sub": "Visit Site"
+       },
+       "439",
+       "55",
+       "18 Dec 2024"
+      ],
+      [
+       {
+        "text": "mcp.so",
+        "sub": "Homepage"
+       },
+       "438",
+       "1",
+       "13 Nov 2026"
+      ],
+      [
+       {
+        "text": "www.sideprojectors.com",
+        "sub": "https://acme.example"
+       },
+       "421",
+       "2",
+       "24 Sep 2025"
+      ],
+      [
+       {
+        "text": "mcpservers.org",
+        "sub": "hosted MCP Gateway"
+       },
+       "410",
+       "13",
+       "14 Nov 2026"
+      ],
+      [
+       {
+        "text": "www.ruby-toolbox.com",
+        "sub": "Homepage"
+       },
+       "399",
+       "8",
+       "17 Aug 2026"
+      ],
+      [
+       {
+        "text": "microlaunch.net",
+        "sub": "Visit Website"
+       },
+       "397",
+       "17",
+       "3 Dec 2024"
+      ]
+     ]
+    }
+   ]
+  },
+  "source": {
+   "name": "Backlink Checker Report"
+  }
+ },
+ "hand_company_url_to_cited_account_brief": {
+  "version": 2,
+  "kind": "written_piece",
+  "title": "Shopify account brief",
+  "summary": "Shopify is a commerce platform that helps businesses sell online, in person, and across channels.",
+  "blocks": [
+   {
+    "type": "list",
+    "title": "What they sell",
+    "items": [
+     "Online Store: Tools to build an online store with themes or AI.",
+     "Checkout and Payments: Checkout, Shopify Payments, and Shop Pay for fast conversion and payment acceptance.",
+     "Retail and POS: In-person selling with point-of-sale hardware and a unified view of the business.",
+     "Markets and Shipping: International selling tools, localization, and built-in shipping software.",
+     "Sidekick and AI Tools: Built-in AI assistant for analyzing data, generating content, and automating tasks."
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Who they sell to",
+    "items": [
+     "Small businesses: Entrepreneurs and side hustles.",
+     "Retailers and brands: Retail shops and growing brands.",
+     "Enterprise: Global brands and enterprise merchants.",
+     "Omnichannel merchants: Merchants selling online, in person, and across channels."
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Ways to open the conversation",
+    "tone": "good",
+    "items": [
+     "How are you using Shopify across online, in-person, and other sales channels today?",
+     "Are you looking at Shopify mainly for the AI features like Sidekick and agentic storefronts?",
+     "Which part matters most right now: checkout conversion, international selling, or retail POS?"
+    ]
+   },
+   {
+    "type": "note",
+    "label": "Not found",
+    "text": "Public pricing, Recent company news",
+    "tone": "warn"
+   }
+  ],
+  "more": {
+   "label": "Show recent changes, pricing and sources",
+   "blocks": [
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Opened catalog and checkout to AI agents",
+       "text": "28 Oct 2026: Shopify said its Fall '26 Edition opens catalog, cart, and checkout to any agent or app."
+      }
+     ]
+    },
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Pricing",
+       "text": "Pricing is not publicly listed on the pages provided. Shopify says all plans include the online store, unlimited products, in-person selling, multiple sales channels, and 24/7 support. \n\nSources: https://www.shopify.com/about, https://www.shopify.com/products"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Source",
+      "Kind"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Shopify: The All-in-One Commerce Platform for Businesses - Shopify",
+        "sub": "https://www.shopify.com/"
+       },
+       "Company site"
+      ],
+      [
+       {
+        "text": "About Shopify",
+        "sub": "https://www.shopify.com/about"
+       },
+       "Company site"
+      ],
+      [
+       {
+        "text": "Browse all of Shopify's products & features",
+        "sub": "https://www.shopify.com/products"
+       },
+       "Company site"
+      ],
+      [
+       {
+        "text": "Shopify Newsroom",
+        "sub": "https://www.shopify.com/news"
+       },
+       "Company site"
+      ],
+      [
+       {
+        "text": "Enterprise",
+        "sub": "https://www.shopify.com/ca/enterprise"
+       },
+       "Company site"
+      ],
+      [
+       {
+        "text": "What Is Shopify and How Does It Work? (2027)",
+        "sub": "https://www.shopify.com/blog/what-is-shopify"
+       },
+       "Company site"
+      ]
+     ]
+    }
+   ]
+  },
+  "source": {
+   "name": "Company URL to Cited Account Brief"
+  }
+ },
+ "hand_competitor_keyword_gap_content_cluster_planner": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Keyword gaps for acme.example",
+  "summary": "Best gaps are MCP, RAG, and AI assistant explainers",
+  "blocks": [
+   {
+    "type": "note",
+    "label": "Start here",
+    "text": "Start with an MCP guide, led by \"what is mcp\" at position 5 and volume 18100.",
+    "tone": "good"
+   },
+   {
+    "type": "table",
+    "columns": [
+     "What to write",
+     "Format",
+     "Priority"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Explain MCP basics",
+       "sub": "Start with the highest-fit MCP query because \"what is mcp\" is at position 5 with volume 18100 and \"what is an mcp server\" is at position 7 with volume 5400."
+      },
+      "Guide",
+      {
+       "text": "High",
+       "tone": "good"
+      }
+     ],
+     [
+      {
+       "text": "Clarify the model context protocol",
+       "sub": "Cover the main protocol term next because \"model context protocol\" is at position 6 with volume 12100 and \"what is mcp in ai\" is at position 5 with volume 5400."
+      },
+      "Guide",
+      {
+       "text": "High",
+       "tone": "good"
+      }
+     ],
+     [
+      {
+       "text": "Publish a RAG fundamentals guide",
+       "sub": "Address the core RAG terms because \"what is rag\" is at position 7 with volume 12100 and \"retrieval augmented generation\" is at position 9 with volume 8100."
+      },
+      "Guide",
+      {
+       "text": "High",
+       "tone": "good"
+      }
+     ],
+     [
+      {
+       "text": "Build an AI assistant overview",
+       "sub": "Broaden into adjacent AI assistant demand because \"ai assistant\" is at position 16 with volume 301000 and \"conversational ai assistant\" is at position 13 with volume 165000."
+      },
+      "Guide",
+      {
+       "text": "Medium",
+       "tone": "warn"
+      }
+     ]
+    ],
+    "id": "bn0sfza"
+   },
+   {
+    "type": "list",
+    "title": "Topic groups",
+    "items": [
+     "MCP basics: What Is MCP? A Simple Guide to Model Context Protocol",
+     "RAG fundamentals: What Is RAG? Retrieval Augmented Generation Explained",
+     "AI assistant basics: AI Assistant Explained: Definitions and Common Use Cases",
+     "LLM overview: What Is an LLM? A Practical Introduction to Large Language Models"
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show the reasoning and the sites compared",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "What to write",
+      "Format",
+      "Priority",
+      "Keywords"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Explain MCP basics",
+        "sub": "Start with the highest-fit MCP query because \"what is mcp\" is at position 5 with volume 18100 and \"what is an mcp server\" is at position 7 with volume 5400."
+       },
+       "Guide",
+       {
+        "text": "High",
+        "tone": "good"
+       },
+       "what is mcp, what is an mcp server"
+      ],
+      [
+       {
+        "text": "Clarify the model context protocol",
+        "sub": "Cover the main protocol term next because \"model context protocol\" is at position 6 with volume 12100 and \"what is mcp in ai\" is at position 5 with volume 5400."
+       },
+       "Guide",
+       {
+        "text": "High",
+        "tone": "good"
+       },
+       "model context protocol, what is mcp in ai"
+      ],
+      [
+       {
+        "text": "Publish a RAG fundamentals guide",
+        "sub": "Address the core RAG terms because \"what is rag\" is at position 7 with volume 12100 and \"retrieval augmented generation\" is at position 9 with volume 8100."
+       },
+       "Guide",
+       {
+        "text": "High",
+        "tone": "good"
+       },
+       "what is rag, retrieval augmented generation"
+      ],
+      [
+       {
+        "text": "Build an AI assistant overview",
+        "sub": "Broaden into adjacent AI assistant demand because \"ai assistant\" is at position 16 with volume 301000 and \"conversational ai assistant\" is at position 13 with volume 165000."
+       },
+       "Guide",
+       {
+        "text": "Medium",
+        "tone": "warn"
+       },
+       "ai assistant, conversational ai assistant"
+      ]
+     ],
+     "replaces": "bn0sfza"
+    },
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Why these gaps",
+       "text": "The strongest gaps are informational queries that competitors already rank for and the website does not show in the provided rows. MCP and RAG are the closest fit to the website's current topics, while AI assistant terms add a broader adjacent cluster with strong volume. Prioritizing these gives the clearest coverage of missing top-20 keywords from the rows."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Site",
+      "Shared keywords",
+      "Keywords it ranks for",
+      "Average position"
+     ],
+     "rows": [
+      [
+       "acme.example",
+       "13",
+       "13",
+       "38.54"
+      ],
+      [
+       "github.com",
+       "7",
+       "3.1M",
+       "11.57"
+      ],
+      [
+       "geeksforgeeks.org",
+       "6",
+       "1.4M",
+       "36"
+      ],
+      [
+       "ibm.com",
+       "6",
+       "497.4K",
+       "19.5"
+      ],
+      [
+       "microsoft.com",
+       "6",
+       "2.2M",
+       "25.33"
+      ],
+      [
+       "databricks.com",
+       "5",
+       "38.8K",
+       "13.2"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Limits of this data",
+     "text": "I treated a keyword as a gap only when a competitor ranked in the top 20 and acme.example had no row for that keyword in the provided data. Because the website rows are only the highest-volume terms, missing keywords may still rank lower, and competitor 3 had no rows so no gaps were inferred from it."
+    }
+   ]
+  },
+  "source": {
+   "name": "Competitor Keyword Gap & Content Cluster Planner"
+  }
+ },
+ "hand_escalation_log_to_churn_risk_triage_table": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Churn risk triage",
+  "summary": "1 customer is at risk. Start with Acme Co.",
+  "blocks": [
+   {
+    "type": "tally",
+    "items": [
+     {
+      "label": "High priority",
+      "value": 1,
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Customer",
+     "Priority",
+     "Reopened",
+     "Missed promises"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Acme Co",
+       "sub": "This issue was reopened twice after a documented resolution, and one promised permanent fix date was explicitly missed when the customer later confirmed the fix still had not been delivered. That combination shows repeated dissatisfaction…"
+      },
+      {
+       "text": "High",
+       "tone": "bad"
+      },
+      "2",
+      "1"
+     ]
+    ],
+    "id": "b1lnjd2"
+   },
+   {
+    "type": "list",
+    "title": "Do next",
+    "tone": "good",
+    "items": [
+     "Acme Co: Contact the customer to confirm current SSO status, give a specific completion date for the permanent fix, and document a rollback or workaround if the fix is still incomplete."
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show what was left out",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Customer",
+      "Priority",
+      "Reopened",
+      "Missed promises",
+      "Issues"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Acme Co",
+        "sub": "This issue was reopened twice after a documented resolution, and one promised permanent fix date was explicitly missed when the customer later confirmed the fix still had not been delivered. That combination shows repeated dissatisfaction…"
+       },
+       {
+        "text": "High",
+        "tone": "bad"
+       },
+       "2",
+       "1",
+       "INC-17"
+      ]
+     ],
+     "replaces": "b1lnjd2"
+    },
+    {
+     "type": "list",
+     "title": "Limits of this triage",
+     "items": [
+      "Birch Ltd (INC-22) was excluded because the log only shows a resolved issue with customer confirmation and no reopening or missed deadline evidence.",
+      "The 2026-10-09 entry for Acme Co does not include an explicit promised due date, so it was not counted as a missed commitment.",
+      "Reopen count is based on distinct reopened events after deduplication; the duplicated 2026-10-07 export line was counted once."
+     ]
+    }
+   ]
+  },
+  "source": {
+   "name": "Escalation Log to Churn-Risk Triage Table"
+  }
+ },
+ "hand_google_seo_keyword_research_agent": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Standing Desks for Small Spaces: How to Choose One",
+  "summary": "Build an advice-led guide around “standing desk for small spaces.”",
+  "blocks": [
+   {
+    "type": "score",
+    "label": "Opportunity for \"standing desk for small spaces\"",
+    "value": 70,
+    "max": 100
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Keyword",
+     "Searches a month",
+     "Difficulty",
+     "Intent"
+    ],
+    "rows": [
+     [
+      {
+       "text": "standing desk for small spaces",
+       "sub": "Primary"
+      },
+      "320",
+      "10",
+      "Transactional"
+     ],
+     [
+      {
+       "text": "small standing desk",
+       "sub": "Supporting"
+      },
+      "4,400",
+      "16",
+      "Transactional"
+     ],
+     [
+      {
+       "text": "standing desk for small apartment",
+       "sub": "Supporting"
+      },
+      "20",
+      "0",
+      "Transactional"
+     ]
+    ],
+    "id": "b1ok9ti2"
+   },
+   {
+    "type": "list",
+    "title": "Page outline",
+    "items": [
+     "What to measure before choosing a small standing desk",
+     "How much desk surface do you need?",
+     "Compact standing desk styles and their trade-offs",
+     "Standing desk setup ideas for small apartments",
+     "How to check fit, clearance and adjustability",
+     "Questions to ask before buying"
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show the full brief",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Keyword",
+      "Searches a month",
+      "Difficulty",
+      "Intent",
+      "Why"
+     ],
+     "rows": [
+      [
+       {
+        "text": "standing desk for small spaces",
+        "sub": "Primary"
+       },
+       "320",
+       "10",
+       "Transactional",
+       "This directly matches the topic and has relatively low difficulty; use it in the title, H1 and opening while making the guide useful to readers comparing options."
+      ],
+      [
+       {
+        "text": "small standing desk",
+        "sub": "Supporting"
+       },
+       "4,400",
+       "16",
+       "Transactional",
+       "This broader, higher-volume variant fits the same subject; use it naturally in the section on sizing and compact desk types."
+      ],
+      [
+       {
+        "text": "standing desk for small apartment",
+        "sub": "Supporting"
+       },
+       "20",
+       "0",
+       "Transactional",
+       "Although reported demand is small, the phrase closely reflects apartment living; include it lightly in copy aimed at readers fitting a desk into a limited room."
+      ]
+     ],
+     "replaces": "b1ok9ti2"
+    },
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Recommendation",
+       "text": "Create a practical guide to choosing a standing desk for a compact home workspace. Explain footprint, clearance, adjustment style and trade-offs, rather than presenting an unsupported product ranking."
+      },
+      {
+       "heading": "Why",
+       "text": "The exact phrase has 320 monthly searches and low keyword difficulty (10), with a strong match to the topic. The SERP includes small-space buying guides and product listings, indicating both research and purchase intent; an AI Overview is also present."
+      },
+      {
+       "heading": "What ranks today",
+       "text": "Results mix small-space desk buying guides, retailer pages and product listings. The reported SERP includes an AI Overview focused on compact sizes, examples and clearance, suggesting a comparison-oriented query with practical informational needs. No People Also Ask element was reported."
+      },
+      {
+       "heading": "Angle",
+       "text": "Help people working from home in compact flats choose a desk by measuring usable space and matching the footprint to their work setup."
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Page title",
+       "value": "Standing Desks for Small Spaces: How to Choose One"
+      },
+      {
+       "label": "Meta description",
+       "value": "Learn how to choose a standing desk for a small space, with practical tips on footprint, clearance, adjustment styles and home-office layouts."
+      },
+      {
+       "label": "Address",
+       "value": "standing-desks-small-spaces"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Gaps to cover",
+     "tone": "good",
+     "items": [
+      "Show how to measure floor area and chair clearance before choosing a desk.",
+      "Compare compact desk formats for different layouts, including narrow spaces and corners.",
+      "Explain trade-offs for laptop-only versus monitor setups without assuming one desk suits everyone."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Check before publishing",
+     "tone": "bad",
+     "items": [
+      "The exact-match phrase has modest reported volume; do not treat its demand estimate as a forecast.",
+      "Product prices, availability and specifications shown in SERP features can change; verify them before publishing any product comparisons.",
+      "Avoid making claims about ergonomic or health benefits without suitable evidence."
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Limits of this data",
+     "text": "Search volumes are estimates from Google keyword data and may change over time. The SERP is a single check and may vary by location, device and date. Keyword intent is tool-classified; a blog post should still satisfy the informational needs implied by the query."
+    }
+   ]
+  },
+  "source": {
+   "name": "Google SEO Keyword Research Agent"
+  }
+ },
+ "hand_help_centre_answer_with_cited_coverage_gaps": {
+  "version": 2,
+  "kind": "written_piece",
+  "title": "Help centre answer",
+  "summary": "The workflow quick start explains how to create, run, version, and deploy a workflow, and then invoke it through the public API; it does not describe any scheduling feature such as running a workflow automatically every Monday morning (https://docs.acme.example/getting-started/workflow-quick-start.md).",
+  "blocks": [
+   {
+    "type": "list",
+    "title": "Not covered by these pages",
+    "items": [
+     "How to schedule a workflow on a recurring cadence such as every Monday morning.",
+     "Whether Acme supports cron-like triggers, scheduled deployments, or automation hooks for workflows.",
+     "Any setup steps for an external scheduler or integration to trigger the workflow automatically."
+    ]
+   }
+  ],
+  "source": {
+   "name": "Help Centre Answer With Cited Coverage Gaps"
+  }
+ },
+ "hand_landing_page_conversion_analyzer": {
+  "version": 2,
+  "kind": "check",
+  "title": "Conversion review of acme.example",
+  "summary": "Strong problem-solution fit, but too many exits and too much density weaken signup focus.",
+  "blocks": [
+   {
+    "type": "tally",
+    "items": [
+     {
+      "label": "Passed",
+      "value": 16,
+      "tone": "good"
+     },
+     {
+      "label": "Warnings",
+      "value": 7,
+      "tone": "warn"
+     },
+     {
+      "label": "Failed",
+      "value": 2,
+      "tone": "bad"
+     },
+     {
+      "label": "Not checked",
+      "value": 6,
+      "tone": "plain"
+     }
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Quick wins",
+    "tone": "good",
+    "items": [
+     "Cut extra hero actions. Keep Start for free as the main hero action and move Explore an example run below the fold or into the worked example section.",
+     "Tighten the hero subheading. Shorten the hero copy to one sentence focused on building workflows and inspecting each run’s steps and costs.",
+     "Fix the typo in the closing line. Change Decidde to Decide in the final CTA section to improve polish and trust.",
+     "Repeat free-plan reassurance near later CTAs. Add Free Developer plan. No credit card required. next to the mid-page and final Start for free buttons."
+    ],
+    "id": "b1kmq7w9"
+   },
+   {
+    "type": "table",
+    "columns": [
+     "What to change",
+     "Priority"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Reduce competing CTAs above the fold",
+       "sub": "Keep Start for free as the main hero action. Move Explore an example run below the hero or visually demote it so the signup path is clearer."
+      },
+      {
+       "text": "High",
+       "tone": "bad"
+      }
+     ],
+     [
+      {
+       "text": "Sharpen the unique angle in the hero",
+       "sub": "Rewrite the hero to lead with the combination of building workflows and inspecting each run’s steps, outputs, and costs."
+      },
+      {
+       "text": "High",
+       "tone": "bad"
+      }
+     ],
+     [
+      {
+       "text": "Repeat the free-plan reassurance near later CTAs",
+       "sub": "Add the no credit card and free plan message next to the Build your first workflow and final Start for free CTAs."
+      },
+      {
+       "text": "High",
+       "tone": "bad"
+      }
+     ],
+     [
+      {
+       "text": "Make offer and plan fit easier to judge",
+       "sub": "Summarize who the Free Developer plan is for and link the plan explanation more directly to the signup CTA."
+      },
+      {
+       "text": "High",
+       "tone": "bad"
+      }
+     ]
+    ],
+    "id": "bmn8lf3"
+   }
+  ],
+  "more": {
+   "label": "Show the full review",
+   "blocks": [
+    {
+     "type": "list",
+     "title": "Quick wins",
+     "tone": "good",
+     "items": [
+      "Cut extra hero actions. Keep Start for free as the main hero action and move Explore an example run below the fold or into the worked example section.",
+      "Tighten the hero subheading. Shorten the hero copy to one sentence focused on building workflows and inspecting each run’s steps and costs.",
+      "Fix the typo in the closing line. Change Decidde to Decide in the final CTA section to improve polish and trust.",
+      "Repeat free-plan reassurance near later CTAs. Add Free Developer plan. No credit card required. next to the mid-page and final Start for free buttons.",
+      "Trim footer distraction on the landing page. Reduce the number of footer and navigation links shown on this page so more visitors stay on the signup path."
+     ],
+     "replaces": "b1kmq7w9"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "What to change",
+      "Priority",
+      "Why"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Reduce competing CTAs above the fold",
+        "sub": "Keep Start for free as the main hero action. Move Explore an example run below the hero or visually demote it so the signup path is clearer."
+       },
+       {
+        "text": "High",
+        "tone": "bad"
+       },
+       "The page has strong signup intent, but multiple alternate actions can pull visitors into browsing instead of creating an account."
+      ],
+      [
+       {
+        "text": "Sharpen the unique angle in the hero",
+        "sub": "Rewrite the hero to lead with the combination of building workflows and inspecting each run’s steps, outputs, and costs."
+       },
+       {
+        "text": "High",
+        "tone": "bad"
+       },
+       "For signup pages, visitors need to understand quickly why this is different from other AI builders. Stronger positioning can improve qualified clicks."
+      ],
+      [
+       {
+        "text": "Repeat the free-plan reassurance near later CTAs",
+        "sub": "Add the no credit card and free plan message next to the Build your first workflow and final Start for free CTAs."
+       },
+       {
+        "text": "High",
+        "tone": "bad"
+       },
+       "The free offer is a strong friction reducer, but it appears only near the first CTA. Repeating it can support signups for visitors who scroll."
+      ],
+      [
+       {
+        "text": "Make offer and plan fit easier to judge",
+        "sub": "Summarize who the Free Developer plan is for and link the plan explanation more directly to the signup CTA."
+       },
+       {
+        "text": "High",
+        "tone": "bad"
+       },
+       "The page explains pricing structure, but many visitors deciding whether to sign up will still wonder what they get before they click."
+      ],
+      [
+       {
+        "text": "Cut repeated explanation and tighten sections",
+        "sub": "Trim duplicate build-inspect-improve messaging and shorten long explanatory blocks, especially around the worked example and platform sections."
+       },
+       {
+        "text": "Medium",
+        "tone": "warn"
+       },
+       "The page is informative but dense. Shorter copy will help scanning visitors reach a decision faster and keep attention on the signup path."
+      ],
+      [
+       {
+        "text": "Add one detailed customer story",
+        "sub": "Turn one existing customer example into a short case-study block with the workflow used, what they reviewed, and what improved."
+       },
+       {
+        "text": "Medium",
+        "tone": "warn"
+       },
+       "Testimonials help, but case-study depth is limited. Stronger proof can help teams signing up for a product tied to cost control and workflow quality."
+      ],
+      [
+       {
+        "text": "Fix small trust dents in copy",
+        "sub": "Correct the Decidde typo and review minor wording inconsistencies so the page feels more careful and production-ready."
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "A polished page matters for trust, especially for developer and operations audiences evaluating production tools."
+      ]
+     ],
+     "replaces": "bmn8lf3"
+    },
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Overall",
+       "text": "This page does a good job explaining the product for teams building AI workflows and agents. The headline, problem framing, worked example, testimonials, and free signup CTA all support signups. The biggest drag is distraction: there are many alternate paths, lots of dense copy, and pricing remains somewhat abstract. Start by tightening the hero, reducing competing CTAs, and making the free plan and first-step value even clearer."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Part of the page",
+      "Now",
+      "Try"
+     ],
+     "rows": [
+      [
+       "Hero headline",
+       "Know what your AI is doing. Know what it costs.",
+       "Build AI workflows you can inspect and improve"
+      ],
+      [
+       "Hero subheading",
+       "Build prompts, agents, and workflows in one workspace. Connect your tools, deploy your AI, and inspect each run’s steps, outputs, and recorded costs, so you…",
+       "Build prompts, agents, and workflows in one workspace, then inspect each run’s steps, outputs, and recorded costs to improve the next one."
+      ],
+      [
+       "Primary button",
+       "Start for free",
+       "Start building for free"
+      ],
+      [
+       "Hero reassurance",
+       "Free Developer plan · No credit card required",
+       "Free Developer plan. No credit card required."
+      ],
+      [
+       "Problem statement",
+       "An AI bill tells you what you spent. You still need to understand the work.",
+       "An AI bill shows spend. You still need to see the work behind it."
+      ],
+      [
+       "How it works intro",
+       "Start with one workflow you can understand.",
+       "Start with one workflow, inspect the run, and improve the next one."
+      ],
+      [
+       "Closing line",
+       "See the work. Decidde what comes next.",
+       "See the work. Decide what comes next."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Check",
+      "Result"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Is the primary benefit clear?",
+        "sub": "The main benefit is clear: teams can build AI workflows and inspect what each run did and cost. The page ties visibility to better decisions and improvement."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Does the headline explain what the visitor gets?",
+        "sub": "The headline explains the outcome well. It tells visitors they will understand AI behavior and cost, which is a concrete result."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Does the copy speak to the intended audience?",
+        "sub": "The copy fits teams building AI workflows and agents. It speaks to production use, tools, runs, prompts, sub-agents, and provider keys."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Is the offer differentiated?",
+        "sub": "The offer has some differentiation through cost visibility and run inspection, but parts still sound like a broad AI workflow platform. The unique angle could be sharper earlier."
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "text": "Are benefits explained, not only features?",
+        "sub": "The page explains benefits beyond features. It connects visibility and recorded cost to improving workflows and judging whether a run is worth repeating."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Is there a clear primary call to action?",
+        "sub": "There is a clear primary CTA. Start for free appears in the hero and again near the end of the page."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Does the button describe a meaningful action?",
+        "sub": "The main CTA wording is specific and meaningful. It matches a signup intent and reduces hesitation with the free plan note."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Are competing actions creating confusion?",
+        "sub": "There are many other actions on the page, including demos, examples, plans, integrations, and contact. These can compete with the signup path."
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "text": "Does the main action match the conversion goal?",
+        "sub": "The main action matches the goal well. For a signup goal, Start for free is aligned and supported by the no credit card message."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Are the buttons placed where visitors decide?",
+        "sub": "CTAs appear in the hero, after the workflow explanation, and near the close. That gives visitors options at key decision points."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Are there customer testimonials?",
+        "sub": "The page includes several customer testimonials with names and roles. They support claims about speed, quality, usability, and real workflows."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Are reviews or ratings shown?",
+        "sub": "No review scores or aggregate ratings were found on the page text. Testimonials are present, but not review data."
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "text": "Are there case studies?",
+        "sub": "There is a worked example of a run, but no full customer case study with business context, process, and outcomes was found on the page."
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "text": "Are customer logos shown?",
+        "sub": "No rendered view was available, and no customer logo section was named in the text, so this was not assessed."
+       },
+       {
+        "text": "Not assessed",
+        "tone": "plain"
+       }
+      ],
+      [
+       {
+        "text": "Are there guarantees or reassurances?",
+        "sub": "The page gives useful reassurance for signup. It states there is a Free Developer plan and that no credit card is required."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Is the company identity and contact information visible?",
+        "sub": "Company identity is visible through About, Contact, legal pages, docs, and social links. That gives visitors ways to verify the company and reach it."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Is the information in a sensible order?",
+        "sub": "The page follows a sensible order: problem, example, how it works, platform details, integrations, testimonials, pricing, FAQ, and CTA."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Is the copy clear and concise?",
+        "sub": "The copy is generally clear, but the page is dense and repeats similar ideas. Some phrasing is wordy, and one typo hurts polish."
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "text": "Are common objections handled?",
+        "sub": "The page handles several objections: what a run shows, whether all spend is measured, API keys, pricing, cancellation, and data handling."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Are the pricing and offer clear?",
+        "sub": "The offer is explained, but pricing is still somewhat abstract on the page. Visitors learn there is a free plan and pricing model, but not enough to judge fit quickly."
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "text": "Do the sections support the conversion action?",
+        "sub": "Most sections support the signup action by explaining the problem, showing a run, describing workflows, and reducing uncertainty before clicking."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Does the form ask only for what it needs?",
+        "sub": "No signup form fields were shown on the page text. The action appears to click through to signup, so field count could not be judged here."
+       },
+       {
+        "text": "Not assessed",
+        "tone": "plain"
+       }
+      ],
+      [
+       {
+        "text": "Is the action completed in few steps?",
+        "sub": "The page CTA is one click, but the full signup steps are not shown. The click-through likely adds steps, so the full friction cannot be confirmed from this page alone."
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "text": "Are requirements and pricing clear before the click?",
+        "sub": "Some requirements are clear before the click, such as free access and no credit card. But plan limits, task allowances, and hosted credits are only explained at a high level."
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "text": "Do navigation options pull visitors away?",
+        "sub": "The page has a large number of navigation and footer links to other parts of the site. That likely pulls attention away from signup."
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "text": "Are the instructions consistent?",
+        "sub": "Instructions are mostly consistent. The page repeatedly frames the process as build, inspect, and improve, and the CTAs fit those stages."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Do the headline and main button stand out?",
+        "sub": "No rendered view was available, so this was not assessed."
+       },
+       {
+        "text": "Not assessed",
+        "tone": "plain"
+       }
+      ],
+      [
+       {
+        "text": "Is the text easy to read?",
+        "sub": "The text is readable in wording and structure, with clear headings and plain language. It is long, so skimming may still take effort."
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "text": "Is visual emphasis on the right things?",
+        "sub": "No rendered view was available, so this was not assessed."
+       },
+       {
+        "text": "Not assessed",
+        "tone": "plain"
+       }
+      ],
+      [
+       {
+        "text": "Is the layout easy to follow?",
+        "sub": "No rendered view was available, so this was not assessed."
+       },
+       {
+        "text": "Not assessed",
+        "tone": "plain"
+       }
+      ],
+      [
+       {
+        "text": "Are there mobile-specific issues?",
+        "sub": "No rendered view was available, so this was not assessed."
+       },
+       {
+        "text": "Not assessed",
+        "tone": "plain"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Tests worth running",
+     "items": [
+      "Hero CTA specificity: Start for free against Build your first workflow free. A CTA that previews the first outcome will attract more qualified signup clicks than a generic free-start CTA.",
+      "Reduce hero CTA competition: Start for free plus Explore an example run against Start for free as the only hero CTA, with the example moved lower on the page. Removing the secondary hero CTA will keep more visitors on the signup path.",
+      "Headline specificity: Know what your AI is doing. Know what it costs. against Build AI workflows you can inspect, explain, and improve. A headline that names the workflow use case and improvement outcome will resonate better with teams building AI in production."
+     ]
+    }
+   ]
+  },
+  "source": {
+   "name": "Landing Page Conversion Analyzer"
+  }
+ },
+ "hand_source_verified_competitor_landscape_report": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Competitors of Acme",
+  "summary": "AI observability is crowded, workflow building is the angle",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Competitors found",
+      "value": "8"
+     },
+     {
+      "label": "Sources checked",
+      "value": "17"
+     },
+     {
+      "label": "Openings for you",
+      "value": "4"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Competitor",
+     "Type",
+     "Starting price"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Langfuse",
+       "sub": "Open platform for AI call tracing, cost tracking, evals, and production logs."
+      },
+      {
+       "text": "Direct",
+       "tone": "bad"
+      },
+      "Not public"
+     ],
+     [
+      {
+       "text": "LangSmith",
+       "sub": "Observability platform for agent behavior with tracing, evals, and cost tracking."
+      },
+      {
+       "text": "Direct",
+       "tone": "bad"
+      },
+      "Not public"
+     ],
+     [
+      {
+       "text": "Arize AI",
+       "sub": "Agent observability and evaluation platform for production AI systems."
+      },
+      {
+       "text": "Direct",
+       "tone": "bad"
+      },
+      "Not public"
+     ],
+     [
+      {
+       "text": "Braintrust",
+       "sub": "Active observability for agent traces, quality signals, and production analysis."
+      },
+      {
+       "text": "Direct",
+       "tone": "bad"
+      },
+      "Not public"
+     ],
+     [
+      {
+       "text": "AgentOps",
+       "sub": "Tool for tracing, debugging, replaying, and deploying reliable AI agents."
+      },
+      {
+       "text": "Direct",
+       "tone": "bad"
+      },
+      "$0 per month"
+     ]
+    ],
+    "id": "bl9le0g"
+   },
+   {
+    "type": "group",
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Open ground",
+      "tone": "good",
+      "items": [
+       "Visual workflow design with run inspection",
+       "Self-serve free start for teams",
+       "Workspace isolation and access controls"
+      ]
+     },
+     {
+      "type": "list",
+      "title": "Crowded ground",
+      "tone": "bad",
+      "items": [
+       "Run trace inspection",
+       "Cost tracking",
+       "Evals and replay"
+      ]
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show the openings and the method",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Competitor",
+      "Type",
+      "Starting price",
+      "Website"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Langfuse",
+        "sub": "Open platform for AI call tracing, cost tracking, evals, and production logs."
+       },
+       {
+        "text": "Direct",
+        "tone": "bad"
+       },
+       "Not public",
+       "https://langfuse.com"
+      ],
+      [
+       {
+        "text": "LangSmith",
+        "sub": "Observability platform for agent behavior with tracing, evals, and cost tracking."
+       },
+       {
+        "text": "Direct",
+        "tone": "bad"
+       },
+       "Not public",
+       "https://www.langchain.com/langsmith"
+      ],
+      [
+       {
+        "text": "Arize AI",
+        "sub": "Agent observability and evaluation platform for production AI systems."
+       },
+       {
+        "text": "Direct",
+        "tone": "bad"
+       },
+       "Not public",
+       "https://arize.com"
+      ],
+      [
+       {
+        "text": "Braintrust",
+        "sub": "Active observability for agent traces, quality signals, and production analysis."
+       },
+       {
+        "text": "Direct",
+        "tone": "bad"
+       },
+       "Not public",
+       "https://www.braintrust.dev/home"
+      ],
+      [
+       {
+        "text": "AgentOps",
+        "sub": "Tool for tracing, debugging, replaying, and deploying reliable AI agents."
+       },
+       {
+        "text": "Direct",
+        "tone": "bad"
+       },
+       "$0 per month",
+       "https://www.agentops.ai"
+      ],
+      [
+       {
+        "text": "HoneyHive",
+        "sub": "Enterprise platform for agent observability, replay, evaluation, and alerts."
+       },
+       {
+        "text": "Direct",
+        "tone": "bad"
+       },
+       "Not public",
+       "https://www.honeyhive.ai"
+      ],
+      [
+       {
+        "text": "Helicone",
+        "sub": "Gateway and observability platform for routing, debugging, and analyzing AI apps."
+       },
+       {
+        "text": "Direct",
+        "tone": "bad"
+       },
+       "$0/mo",
+       "https://www.helicone.ai"
+      ],
+      [
+       {
+        "text": "PromptLayer",
+        "sub": "Collaboration layer for prompt management, evals, and observability."
+       },
+       {
+        "text": "Direct",
+        "tone": "bad"
+       },
+       "Not public",
+       "https://www.promptlayer.com"
+      ]
+     ],
+     "replaces": "bl9le0g"
+    },
+    {
+     "type": "list",
+     "title": "Openings for you",
+     "tone": "good",
+     "items": [
+      "Lead with build plus inspect. Most competitors emphasize tracing, evals, or prompt operations. Acme can stand out by framing the product as one workspace to build prompts, agents, and workflows, then inspect every run.",
+      "Keep the free-start message visible. Only some competitors show a public free plan. The self-serve free plan is a clear entry point, so it can be used to lower friction for teams testing workflow and run tracing.",
+      "Target teams wanting workflow design. Several rivals are mainly observability or prompt layers. A segment that wants to design and deploy workflows, not just monitor them, has a clearer fit with Acme's visual workflow designer.",
+      "Make access controls part of the pitch. Workspace controls are stated by only one competitor and workspace isolation is part of your profile. If those are real product strengths, they can be used to answer team and production-use concerns directly."
+     ]
+    },
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "The market",
+       "text": "The comparison is dominated by direct AI observability and agent tooling products. Most competitors center on tracing, cost tracking, and evals, while Acme combines those with building prompts, agents, and workflows in one workspace."
+      },
+      {
+       "heading": "How it is structured",
+       "text": "The market is mostly direct competitors focused on AI observability and agent development, with no indirect competitors shown in the comparison."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Questions to answer next",
+     "items": [
+      "Which part matters most to buyers today: building workflows or inspecting runs?",
+      "Do buyers ask for self-hosting, or is self-serve enough?",
+      "Is workspace isolation a must-have in your sales calls?"
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Limits of this research",
+     "text": "Based on public websites and search results only, not private or paid data. Features and prices change. Check the source pages before you act. This is business competitor research, not SEO, keyword or traffic analysis."
+    }
+   ]
+  },
+  "source": {
+   "name": "Source-Verified Competitor Landscape Report"
+  }
+ },
+ "hand_topical_map_generator": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Topical map for Standing desks",
+  "summary": "A standing desk content plan spanning buying, setup, ergonomics, and accessories.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Hub pages",
+      "value": "4"
+     },
+     {
+      "label": "Keywords mapped",
+      "value": "12"
+     },
+     {
+      "label": "Phases",
+      "value": "3"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Hub page",
+     "Main keyword",
+     "Searches a month",
+     "Priority"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Standing Desk Buying Guide",
+       "sub": "Hub page for choosing a standing desk, covering desk types, home-office needs, workspace size, budget, and key buying criteria. Link to focused buying guides for particular use cases and desk formats."
+      },
+      "standing desk",
+      "135,000",
+      {
+       "text": "High",
+       "tone": "good"
+      }
+     ],
+     [
+      {
+       "text": "Standing Desk Types and Features",
+       "sub": "Organize the main standing desk formats and mechanisms to help shoppers understand how they differ. Cover adjustable desks, electric and manual operation, frames, and useful built-in features."
+      },
+      "adjustable standing desk",
+      "12,100",
+      {
+       "text": "High",
+       "tone": "good"
+      }
+     ],
+     [
+      {
+       "text": "Standing Desk Ergonomics and Setup",
+       "sub": "Hub for setting up and using a standing desk comfortably. Cover posture, desk and monitor positioning, gradual sit-stand routines, and practical workspace setup."
+      },
+      "standing desk ergonomics",
+      "3,600",
+      {
+       "text": "High",
+       "tone": "good"
+      }
+     ],
+     [
+      {
+       "text": "Standing Desk Accessories Guide",
+       "sub": "Hub page covering accessories that can support a standing desk workspace, including mats, chairs, movement options, and cable organization. Explain what each accessory is for and how to choose one."
+      },
+      "standing desk accessories",
+      "880",
+      {
+       "text": "Medium",
+       "tone": "warn"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Publishing order",
+    "items": [
+     "Build your foundation. Publish the core buying, desk-type, and ergonomics hubs alongside the highest-priority buying and setup guides. These pages establish the main product and practical-use coverage.",
+     "Expand topical coverage. Add the accessories hub and guides for specific desk formats, converters, everyday use, and workspace additions. Keep each guide connected to its relevant hub and related articles.",
+     "Strengthen your internal links. No nodes are assigned to phase 3 in the map. Use this phase to review and implement the planned links across the published pages."
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show the strategy and every keyword",
+   "blocks": [
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Strategy",
+       "text": "The map groups product selection, desk formats, ergonomics, and accessories into focused hubs with supporting guides. Start with the phase 1 hubs and high-priority articles, then publish the phase 2 coverage. Connect each article to its hub and to relevant guides so readers can continue exploring related choices and setup questions."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Keyword",
+      "Intent",
+      "Searches a month",
+      "Difficulty"
+     ],
+     "rows": [
+      [
+       {
+        "text": "standing desk",
+        "sub": "Primary"
+       },
+       "Transactional",
+       "135,000",
+       "38"
+      ],
+      [
+       {
+        "text": "standing desks",
+        "sub": "Supporting"
+       },
+       "Transactional",
+       "135,000",
+       "38"
+      ],
+      [
+       {
+        "text": "adjustable standing desk",
+        "sub": "Primary"
+       },
+       "Transactional",
+       "12,100",
+       "36"
+      ],
+      [
+       {
+        "text": "electric standing desk",
+        "sub": "Primary"
+       },
+       "Transactional",
+       "22,200",
+       "38"
+      ],
+      [
+       {
+        "text": "height adjustable desk",
+        "sub": "Supporting"
+       },
+       "Transactional",
+       "9,900",
+       "29"
+      ],
+      [
+       {
+        "text": "sit stand desk",
+        "sub": "Supporting"
+       },
+       "Transactional",
+       "18,100",
+       "42"
+      ],
+      [
+       {
+        "text": "stand up desk",
+        "sub": "Supporting"
+       },
+       "Transactional",
+       "18,100",
+       "37"
+      ],
+      [
+       {
+        "text": "best standing desk",
+        "sub": "Primary"
+       },
+       "Commercial",
+       "9,900",
+       "36"
+      ],
+      [
+       {
+        "text": "standing desk converter",
+        "sub": "Primary"
+       },
+       "Transactional",
+       "18,100",
+       "6"
+      ],
+      [
+       {
+        "text": "standing desk mat",
+        "sub": "Supporting"
+       },
+       "Transactional",
+       "2,400",
+       "7"
+      ],
+      [
+       {
+        "text": "standing desk treadmill",
+        "sub": "Supporting"
+       },
+       "Transactional",
+       "2,400",
+       "12"
+      ],
+      [
+       {
+        "text": "standing desk accessories",
+        "sub": "Primary"
+       },
+       "Transactional",
+       "880",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Limits of this data",
+     "text": "Volume and difficulty are Google estimates for the chosen country; a blank metric means no data came back, not zero. Site findings come from public pages only; no site pages were supplied or read here. Priorities are a judgement, not a traffic or ranking forecast."
+    }
+   ]
+  },
+  "source": {
+   "name": "Topical Map Generator"
+  }
+ },
+ "rv01_on_page_seo_audit_a_healthy_page_no_keyword": {
+  "version": 2,
+  "kind": "check",
+  "title": "On-Page SEO Audit: a healthy page, no keyword",
+  "summary": "The page is in good shape for search.",
+  "blocks": [
+   {
+    "type": "score",
+    "label": "Score",
+    "value": 96,
+    "max": 100
+   },
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Score label",
+      "value": "Good"
+     }
+    ]
+   },
+   {
+    "type": "fields",
+    "title": "Summary",
+    "items": [
+     {
+      "label": "Decision",
+      "value": "Lengthen the title first."
+     },
+     {
+      "label": "Rationale",
+      "value": "The title is the strongest on-page signal and it is short of the usual range."
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Categories",
+    "columns": [
+     "Name",
+     "Score",
+     "Passed",
+     "Warned"
+    ],
+    "rows": [
+     [
+      "Title and meta",
+      "90",
+      "3",
+      "1"
+     ],
+     [
+      "Headings",
+      "100",
+      "4",
+      "0"
+     ],
+     [
+      "Content",
+      "100",
+      "4",
+      "0"
+     ],
+     [
+      "Indexability",
+      "100",
+      "9",
+      "0"
+     ],
+     [
+      "Links",
+      "83",
+      "1",
+      "1"
+     ]
+    ],
+    "id": "b1w27fha"
+   },
+   {
+    "type": "fields",
+    "title": "Request",
+    "items": [
+     {
+      "label": "URL",
+      "value": "acme-coffee.example/subscriptions"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Categories",
+     "columns": [
+      "Name",
+      "Score",
+      "Passed",
+      "Warned"
+     ],
+     "rows": [
+      [
+       "Title and meta",
+       "90",
+       "3",
+       "1"
+      ],
+      [
+       "Headings",
+       "100",
+       "4",
+       "0"
+      ],
+      [
+       "Content",
+       "100",
+       "4",
+       "0"
+      ],
+      [
+       "Indexability",
+       "100",
+       "9",
+       "0"
+      ],
+      [
+       "Links",
+       "83",
+       "1",
+       "1"
+      ],
+      [
+       "Images",
+       "88",
+       "1",
+       "1"
+      ],
+      [
+       "Social and structured data",
+       "100",
+       "4",
+       "0"
+      ]
+     ],
+     "replaces": "b1w27fha"
+    },
+    {
+     "type": "table",
+     "title": "Checks",
+     "columns": [
+      "Name",
+      "Category",
+      "Status",
+      "Priority"
+     ],
+     "rows": [
+      [
+       "Title tag",
+       {
+        "text": "Metadata",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       }
+      ],
+      [
+       {
+        "text": "Title length",
+        "sub": "Lengthen the title to 50 to 60 characters."
+       },
+       {
+        "text": "Metadata",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Meta description",
+       {
+        "text": "Metadata",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Single H1",
+       {
+        "text": "Headings",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       }
+      ],
+      [
+       "H1 matches the topic",
+       {
+        "text": "Headings",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Heading order",
+       {
+        "text": "Headings",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Empty headings",
+       {
+        "text": "Headings",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Word count",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Language attribute",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "HTTP status",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Robots directives",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       }
+      ],
+      [
+       "X-Robots-Tag header",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Canonical tag",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Mobile viewport",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Internal links",
+       {
+        "text": "Links",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       }
+      ],
+      [
+       "External links",
+       {
+        "text": "Links",
+        "tone": "plain"
+       },
+       {
+        "text": "Info",
+        "tone": "plain"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       {
+        "text": "Descriptive anchor text",
+        "sub": "Replace generic anchors with text that names the destination."
+       },
+       {
+        "text": "Links",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Image alt text",
+       {
+        "text": "Images",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       }
+      ],
+      [
+       {
+        "text": "Image dimensions set",
+        "sub": "Add width and height to every image."
+       },
+       {
+        "text": "Images",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Open Graph tags",
+       {
+        "text": "Structured data",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Twitter card",
+       {
+        "text": "Structured data",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Structured data",
+       {
+        "text": "Structured data",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       }
+      ],
+      [
+       "HTTPS",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Search-friendly URL",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Doctype and charset",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Meta refresh redirect",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Duplicate meta tags",
+       {
+        "text": "Metadata",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Page size",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Text to code ratio",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Readability",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Info",
+        "tone": "plain"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Favicon",
+       {
+        "text": "Structured data",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ],
+      [
+       "Image title attributes",
+       {
+        "text": "Images",
+        "tone": "plain"
+       },
+       {
+        "text": "Info",
+        "tone": "plain"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Fixes",
+     "columns": [
+      "Title",
+      "Priority",
+      "How"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Fix: title length",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "Lengthen the title to 50 to 60 characters."
+      ],
+      [
+       {
+        "text": "Fix: descriptive anchor text",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "Replace generic anchors with text that names the destination."
+      ],
+      [
+       {
+        "text": "Fix: image dimensions set",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "Add width and height to every image."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Page headings",
+     "columns": [
+      "Level",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "Coffee subscriptions, roasted to order"
+      ],
+      [
+       "2",
+       "How it works"
+      ],
+      [
+       "2",
+       "Choose your roast"
+      ],
+      [
+       "3",
+       "Light"
+      ],
+      [
+       "3",
+       "Dark"
+      ],
+      [
+       "2",
+       "Questions"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "H1",
+     "items": [
+      "Coffee subscriptions, roasted to order"
+     ]
+    },
+    {
+     "type": "fields",
+     "title": "Page",
+     "items": [
+      {
+       "label": "Final URL",
+       "value": "acme-coffee.example/subscriptions"
+      },
+      {
+       "label": "Domain",
+       "value": "acme-coffee.example"
+      },
+      {
+       "label": "Status code",
+       "value": "200"
+      },
+      {
+       "label": "Redirected",
+       "value": "No"
+      },
+      {
+       "label": "Fetched at",
+       "value": "9 Nov 2026, 08:14"
+      },
+      {
+       "label": "Title",
+       "value": "Small Batch Coffee Subscriptions | Acme Coffee"
+      },
+      {
+       "label": "Meta description",
+       "value": "Fresh roasted coffee delivered every two weeks. Choose your roast, pause any time, and get free shipping on every Acme Coffee subscription order."
+      },
+      {
+       "label": "Canonical",
+       "value": "acme-coffee.example/subscriptions"
+      },
+      {
+       "label": "Canonical matches",
+       "value": "Yes"
+      },
+      {
+       "label": "Robots meta",
+       "value": "index, follow"
+      },
+      {
+       "label": "Indexable",
+       "value": "Yes"
+      },
+      {
+       "label": "Lang",
+       "value": "en"
+      },
+      {
+       "label": "Viewport",
+       "value": "Yes"
+      },
+      {
+       "label": "Word count",
+       "value": "842"
+      },
+      {
+       "label": "Images total",
+       "value": "12"
+      },
+      {
+       "label": "Images missing alt",
+       "value": "0"
+      },
+      {
+       "label": "Links internal",
+       "value": "24"
+      },
+      {
+       "label": "Links external",
+       "value": "5"
+      },
+      {
+       "label": "Links nofollow",
+       "value": "1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv02_on_page_seo_audit_a_weak_page_with_a_target_keyw": {
+  "version": 2,
+  "kind": "check",
+  "title": "On-Page SEO Audit: a weak page with a target keyword",
+  "summary": "The page is missing most of the basics search engines look for.",
+  "blocks": [
+   {
+    "type": "score",
+    "label": "Score",
+    "value": 53,
+    "max": 100
+   },
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Keyword occurrences",
+      "value": "4"
+     }
+    ]
+   },
+   {
+    "type": "fields",
+    "title": "Summary",
+    "items": [
+     {
+      "label": "Decision",
+      "value": "Add a title and a meta description first."
+     },
+     {
+      "label": "Rationale",
+      "value": "Without them the page has no control over how it appears in results."
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Categories",
+    "columns": [
+     "Name",
+     "Score",
+     "Passed",
+     "Warned",
+     "Failed"
+    ],
+    "rows": [
+     [
+      "Title and meta",
+      "20",
+      "1",
+      "0",
+      "3"
+     ],
+     [
+      "Headings",
+      "36",
+      "1",
+      "2",
+      "1"
+     ],
+     [
+      "Content",
+      "64",
+      "2",
+      "4",
+      "0"
+     ],
+     [
+      "Indexability",
+      "78",
+      "6",
+      "2",
+      "1"
+     ],
+     [
+      "Links",
+      "67",
+      "1",
+      "1",
+      "0"
+     ]
+    ],
+    "id": "b15oh2y6"
+   },
+   {
+    "type": "fields",
+    "title": "Request",
+    "items": [
+     {
+      "label": "URL",
+      "value": "northwind-plumbing.example"
+     },
+     {
+      "label": "Target keyword",
+      "value": "emergency plumber leeds"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Score label",
+       "value": "Needs work"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Categories",
+     "columns": [
+      "Name",
+      "Score",
+      "Passed",
+      "Warned",
+      "Failed"
+     ],
+     "rows": [
+      [
+       "Title and meta",
+       "20",
+       "1",
+       "0",
+       "3"
+      ],
+      [
+       "Headings",
+       "36",
+       "1",
+       "2",
+       "1"
+      ],
+      [
+       "Content",
+       "64",
+       "2",
+       "4",
+       "0"
+      ],
+      [
+       "Indexability",
+       "78",
+       "6",
+       "2",
+       "1"
+      ],
+      [
+       "Links",
+       "67",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "Images",
+       "25",
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "Social and structured data",
+       "40",
+       "0",
+       "3",
+       "1"
+      ]
+     ],
+     "replaces": "b15oh2y6"
+    },
+    {
+     "type": "table",
+     "title": "Checks",
+     "columns": [
+      "Name",
+      "Category",
+      "Status",
+      "Priority",
+      "Found",
+      "Expected"
+     ],
+     "rows": [
+      [
+       "Title tag",
+       {
+        "text": "Metadata",
+        "tone": "plain"
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "",
+       "One non-empty title"
+      ],
+      [
+       "Title length",
+       {
+        "text": "Metadata",
+        "tone": "plain"
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "0 characters",
+       "50 to 60 characters"
+      ],
+      [
+       "Meta description",
+       {
+        "text": "Metadata",
+        "tone": "plain"
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "",
+       "120 to 155 characters"
+      ],
+      [
+       "Single H1",
+       {
+        "text": "Headings",
+        "tone": "plain"
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "3 H1 headings",
+       "Exactly one"
+      ],
+      [
+       "H1 matches the topic",
+       {
+        "text": "Headings",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "Welcome",
+       "Names the page topic"
+      ],
+      [
+       "Heading order",
+       {
+        "text": "Headings",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "H1 then H4",
+       "No skipped levels"
+      ],
+      [
+       "Empty headings",
+       {
+        "text": "Headings",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Word count",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "143 words",
+       "200 or more"
+      ],
+      [
+       "Target keyword in title",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "",
+       "Exact phrase in title"
+      ],
+      [
+       "Keyword early in the copy",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       "Phrase in first 100 words"
+      ],
+      [
+       "Language attribute",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       "html lang set"
+      ],
+      [
+       "HTTP status",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Robots directives",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "X-Robots-Tag header",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Canonical tag",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "",
+       "Self-referencing canonical"
+      ],
+      [
+       "Mobile viewport",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "",
+       "Viewport meta present"
+      ],
+      [
+       "Internal links",
+       {
+        "text": "Links",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "2 internal links",
+       "3 or more"
+      ],
+      [
+       "External links",
+       {
+        "text": "Links",
+        "tone": "plain"
+       },
+       {
+        "text": "Info",
+        "tone": "plain"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Descriptive anchor text",
+       {
+        "text": "Links",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Image alt text",
+       {
+        "text": "Images",
+        "tone": "plain"
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "7 of 9 images have no alt text",
+       "All images have alt text"
+      ],
+      [
+       "Image dimensions set",
+       {
+        "text": "Images",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Open Graph tags",
+       {
+        "text": "Structured data",
+        "tone": "plain"
+       },
+       {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "No Open Graph tags",
+       "og:title, og:description, og:image"
+      ],
+      [
+       "Twitter card",
+       {
+        "text": "Structured data",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       "twitter:card present"
+      ],
+      [
+       "Structured data",
+       {
+        "text": "Structured data",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "No structured data",
+       "At least one JSON-LD type"
+      ],
+      [
+       "HTTPS",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "4 links use http",
+       "All links https"
+      ],
+      [
+       "Search-friendly URL",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Doctype and charset",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Meta refresh redirect",
+       {
+        "text": "Indexability",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Duplicate meta tags",
+       {
+        "text": "Metadata",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Page size",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Text to code ratio",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Readability",
+       {
+        "text": "Content",
+        "tone": "plain"
+       },
+       {
+        "text": "Info",
+        "tone": "plain"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ],
+      [
+       "Favicon",
+       {
+        "text": "Structured data",
+        "tone": "plain"
+       },
+       {
+        "text": "Warn",
+        "tone": "warn"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       "Favicon present"
+      ],
+      [
+       "Image title attributes",
+       {
+        "text": "Images",
+        "tone": "plain"
+       },
+       {
+        "text": "Info",
+        "tone": "plain"
+       },
+       {
+        "text": "Low",
+        "tone": "plain"
+       },
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Fixes",
+     "columns": [
+      "Title",
+      "Priority",
+      "How"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Fix: title tag",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "Add a title tag that names the service and the city."
+      ],
+      [
+       {
+        "text": "Fix: meta description",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "Add a meta description of 120 to 155 characters."
+      ],
+      [
+       {
+        "text": "Fix: single h1",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "Keep one H1 and turn the others into H2."
+      ],
+      [
+       {
+        "text": "Fix: canonical tag",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "Add a canonical link to this URL."
+      ],
+      [
+       {
+        "text": "Fix: image alt text",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "High",
+        "tone": "plain"
+       },
+       "Describe each image in its alt text."
+      ],
+      [
+       {
+        "text": "Fix: title length",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "Write a title of 50 to 60 characters."
+      ],
+      [
+       {
+        "text": "Fix: h1 matches the topic",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "Rewrite the H1 to name the service."
+      ],
+      [
+       {
+        "text": "Fix: target keyword in title",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "Put the phrase in the title."
+      ],
+      [
+       {
+        "text": "Fix: mobile viewport",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "Add the viewport meta tag."
+      ],
+      [
+       {
+        "text": "Fix: internal links",
+        "sub": "This affects how search engines read the page."
+       },
+       {
+        "text": "Medium",
+        "tone": "plain"
+       },
+       "Link to the main service pages."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Page headings",
+     "columns": [
+      "Level",
+      "Text"
+     ],
+     "rows": [
+      [
+       "1",
+       "Welcome"
+      ],
+      [
+       "4",
+       "24 hour call out"
+      ],
+      [
+       "1",
+       "Our services"
+      ],
+      [
+       "1",
+       "Call us"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "H1",
+     "items": [
+      "Welcome",
+      "Our services",
+      "Call us"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Images missing alt examples",
+     "items": [
+      "/images/van.jpg",
+      "/images/team.jpg",
+      "/images/boiler-1.jpg",
+      "/images/boiler-2.jpg",
+      "/images/logo-old.png"
+     ]
+    },
+    {
+     "type": "fields",
+     "title": "Page",
+     "items": [
+      {
+       "label": "Final URL",
+       "value": "northwind-plumbing.example"
+      },
+      {
+       "label": "Domain",
+       "value": "northwind-plumbing.example"
+      },
+      {
+       "label": "Status code",
+       "value": "200"
+      },
+      {
+       "label": "Redirected",
+       "value": "No"
+      },
+      {
+       "label": "Fetched at",
+       "value": "9 Nov 2026, 08:14"
+      },
+      {
+       "label": "Indexable",
+       "value": "Yes"
+      },
+      {
+       "label": "Viewport",
+       "value": "No"
+      },
+      {
+       "label": "Word count",
+       "value": "143"
+      },
+      {
+       "label": "Images total",
+       "value": "9"
+      },
+      {
+       "label": "Images missing alt",
+       "value": "7"
+      },
+      {
+       "label": "Links internal",
+       "value": "2"
+      },
+      {
+       "label": "Links external",
+       "value": "6"
+      },
+      {
+       "label": "Links nofollow",
+       "value": "0"
+      },
+      {
+       "label": "Broken links checked",
+       "value": "No"
+      },
+      {
+       "label": "Open graph",
+       "value": "No"
+      },
+      {
+       "label": "Twitter card",
+       "value": "No"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv03_on_page_seo_audit_the_page_could_not_be_fetched": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "On-Page SEO Audit: the page could not be fetched",
+  "summary": "The page could not be fetched.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Status",
+      "value": "Failed"
+     },
+     {
+      "label": "Score label",
+      "value": "Unknown"
+     },
+     {
+      "label": "Total passed",
+      "value": "0"
+     }
+    ]
+   },
+   {
+    "type": "fields",
+    "title": "Summary",
+    "items": [
+     {
+      "label": "Decision",
+      "value": "Check that the page is public and try again."
+     },
+     {
+      "label": "Rationale",
+      "value": "The site refused the request, so no checks could run."
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Categories",
+    "columns": [
+     "Name",
+     "Passed",
+     "Warned",
+     "Failed"
+    ],
+    "rows": [
+     [
+      "Title and meta",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "Headings",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "Content",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "Indexability",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "Links",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "id": "bcef5v0"
+   },
+   {
+    "type": "fields",
+    "title": "Request",
+    "items": [
+     {
+      "label": "URL",
+      "value": "blocked-site.example/pricing"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Categories",
+     "columns": [
+      "Name",
+      "Passed",
+      "Warned",
+      "Failed"
+     ],
+     "rows": [
+      [
+       "Title and meta",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Headings",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Content",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Indexability",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Links",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Images",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Social and structured data",
+       "0",
+       "0",
+       "0"
+      ]
+     ],
+     "replaces": "bcef5v0"
+    },
+    {
+     "type": "table",
+     "title": "Errors",
+     "columns": [
+      "Value"
+     ],
+     "rows": [
+      [
+       "Fetch blocked by the site (403)."
+      ],
+      [
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "fields",
+     "title": "Page",
+     "items": [
+      {
+       "label": "Final URL",
+       "value": "blocked-site.example/pricing"
+      },
+      {
+       "label": "Domain",
+       "value": "blocked-site.example"
+      },
+      {
+       "label": "Redirected",
+       "value": "No"
+      },
+      {
+       "label": "Broken links checked",
+       "value": "No"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv04_ai_visibility_style_report_run_1_12_prompts": {
+  "version": 2,
+  "kind": "check",
+  "title": "AI visibility style report, run 1 (12 prompts)",
+  "summary": "Acme Coffee is mentioned in 9 of 12 answers. It is strongest on ChatGPT and weakest on Gemini.",
+  "blocks": [
+   {
+    "type": "score",
+    "label": "Visibility score",
+    "value": 75,
+    "max": 100
+   },
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Grade",
+      "value": "B"
+     },
+     {
+      "label": "Prompts checked",
+      "value": "12"
+     },
+     {
+      "label": "Mentions",
+      "value": "9"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "By engine",
+    "columns": [
+     "Engine",
+     "Prompts",
+     "Mentions"
+    ],
+    "rows": [
+     [
+      "ChatGPT",
+      "3",
+      "2"
+     ],
+     [
+      "Perplexity",
+      "3",
+      "2"
+     ],
+     [
+      "Gemini",
+      "3",
+      "2"
+     ],
+     [
+      "Claude",
+      "3",
+      "3"
+     ]
+    ]
+   },
+   {
+    "type": "tally",
+    "title": "By sentiment",
+    "items": [
+     {
+      "label": "Neutral",
+      "value": 3,
+      "tone": "plain"
+     },
+     {
+      "label": "Negative",
+      "value": 3,
+      "tone": "bad"
+     },
+     {
+      "label": "Positive",
+      "value": 3,
+      "tone": "good"
+     }
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Recommendations",
+    "items": [
+     "Publish a comparison page for office coffee delivery.",
+     "Add pricing to the subscriptions page so answers can quote it.",
+     "Get listed in two independent roundups of UK coffee subscriptions."
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Share of voice",
+       "value": "45.5%"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Competitors",
+     "columns": [
+      "Name",
+      "Domain",
+      "Mentions",
+      "Share of voice"
+     ],
+     "rows": [
+      [
+       "Rival Roasters",
+       "rival-roasters.example",
+       "10",
+       "38%"
+      ],
+      [
+       "Bean Box Co",
+       "beanbox.example",
+       "7",
+       "21%"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Results",
+     "columns": [
+      "Prompt",
+      "Engine",
+      "Mentioned",
+      "Position",
+      "Sentiment"
+     ],
+     "rows": [
+      [
+       "best coffee subscription uk",
+       "ChatGPT",
+       "No",
+       "",
+       ""
+      ],
+      [
+       "coffee delivery for offices",
+       "Perplexity",
+       "Yes",
+       "4",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "specialty coffee gifts",
+       "Gemini",
+       "Yes",
+       "1",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ],
+      [
+       "decaf coffee beans online",
+       "Claude",
+       "Yes",
+       "4",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "coffee subscription for beginners",
+       "ChatGPT",
+       "Yes",
+       "1",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "ethical coffee roasters",
+       "Perplexity",
+       "No",
+       "",
+       ""
+      ],
+      [
+       "coffee beans for espresso",
+       "Gemini",
+       "Yes",
+       "1",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "monthly coffee box",
+       "Claude",
+       "Yes",
+       "4",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "best coffee subscription uk",
+       "ChatGPT",
+       "Yes",
+       "1",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ],
+      [
+       "coffee delivery for offices",
+       "Perplexity",
+       "Yes",
+       "4",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "specialty coffee gifts",
+       "Gemini",
+       "No",
+       "",
+       ""
+      ],
+      [
+       "decaf coffee beans online",
+       "Claude",
+       "Yes",
+       "4",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Acme Coffee"
+      },
+      {
+       "label": "Domain",
+       "value": "acme-coffee.example"
+      },
+      {
+       "label": "Checked at",
+       "value": "1 Nov 2026, 09:00"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv05_ai_visibility_style_report_run_2_20_prompts": {
+  "version": 2,
+  "kind": "check",
+  "title": "AI visibility style report, run 2 (20 prompts)",
+  "summary": "Acme Coffee is mentioned in 16 of 20 answers. It is strongest on ChatGPT and weakest on Gemini.",
+  "blocks": [
+   {
+    "type": "score",
+    "label": "Visibility score",
+    "value": 80,
+    "max": 100
+   },
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Grade",
+      "value": "B"
+     },
+     {
+      "label": "Prompts checked",
+      "value": "20"
+     },
+     {
+      "label": "Mentions",
+      "value": "16"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "By engine",
+    "columns": [
+     "Engine",
+     "Prompts",
+     "Mentions"
+    ],
+    "rows": [
+     [
+      "Perplexity",
+      "5",
+      "4"
+     ],
+     [
+      "Gemini",
+      "5",
+      "4"
+     ],
+     [
+      "Claude",
+      "5",
+      "4"
+     ],
+     [
+      "ChatGPT",
+      "5",
+      "4"
+     ]
+    ]
+   },
+   {
+    "type": "tally",
+    "title": "By sentiment",
+    "items": [
+     {
+      "label": "Neutral",
+      "value": 6,
+      "tone": "plain"
+     },
+     {
+      "label": "Positive",
+      "value": 5,
+      "tone": "good"
+     },
+     {
+      "label": "Negative",
+      "value": 5,
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Recommendations",
+    "items": [
+     "Publish a comparison page for office coffee delivery.",
+     "Add pricing to the subscriptions page so answers can quote it.",
+     "Get listed in two independent roundups of UK coffee subscriptions."
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Share of voice",
+       "value": "47.1%"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Competitors",
+     "columns": [
+      "Name",
+      "Domain",
+      "Mentions",
+      "Share of voice"
+     ],
+     "rows": [
+      [
+       "Rival Roasters",
+       "rival-roasters.example",
+       "18",
+       "38%"
+      ],
+      [
+       "Bean Box Co",
+       "beanbox.example",
+       "15",
+       "21%"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Results",
+     "columns": [
+      "Prompt",
+      "Engine",
+      "Mentioned",
+      "Position",
+      "Sentiment"
+     ],
+     "rows": [
+      [
+       "best coffee subscription uk",
+       "Perplexity",
+       "Yes",
+       "2",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "coffee delivery for offices",
+       "Gemini",
+       "No",
+       "",
+       ""
+      ],
+      [
+       "specialty coffee gifts",
+       "Claude",
+       "Yes",
+       "2",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "decaf coffee beans online",
+       "ChatGPT",
+       "Yes",
+       "5",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "coffee subscription for beginners",
+       "Perplexity",
+       "Yes",
+       "2",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ],
+      [
+       "ethical coffee roasters",
+       "Gemini",
+       "Yes",
+       "5",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "coffee beans for espresso",
+       "Claude",
+       "No",
+       "",
+       ""
+      ],
+      [
+       "monthly coffee box",
+       "ChatGPT",
+       "Yes",
+       "5",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ],
+      [
+       "best coffee subscription uk",
+       "Perplexity",
+       "Yes",
+       "2",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "coffee delivery for offices",
+       "Gemini",
+       "Yes",
+       "5",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "specialty coffee gifts",
+       "Claude",
+       "Yes",
+       "2",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ],
+      [
+       "decaf coffee beans online",
+       "ChatGPT",
+       "No",
+       "",
+       ""
+      ],
+      [
+       "coffee subscription for beginners",
+       "Perplexity",
+       "Yes",
+       "2",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "ethical coffee roasters",
+       "Gemini",
+       "Yes",
+       "5",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ],
+      [
+       "coffee beans for espresso",
+       "Claude",
+       "Yes",
+       "2",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "monthly coffee box",
+       "ChatGPT",
+       "Yes",
+       "5",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "best coffee subscription uk",
+       "Perplexity",
+       "No",
+       "",
+       ""
+      ],
+      [
+       "coffee delivery for offices",
+       "Gemini",
+       "Yes",
+       "5",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "specialty coffee gifts",
+       "Claude",
+       "Yes",
+       "2",
+       {
+        "text": "Neutral",
+        "tone": "plain"
+       }
+      ],
+      [
+       "decaf coffee beans online",
+       "ChatGPT",
+       "Yes",
+       "5",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Acme Coffee"
+      },
+      {
+       "label": "Domain",
+       "value": "acme-coffee.example"
+      },
+      {
+       "label": "Checked at",
+       "value": "2 Nov 2026, 09:00"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv06_ai_visibility_style_report_run_3_3_prompts_two_k": {
+  "version": 2,
+  "kind": "check",
+  "title": "AI visibility style report, run 3 (3 prompts, two keys missing)",
+  "summary": "Acme Coffee is mentioned in 2 of 3 answers. It is strongest on ChatGPT and weakest on Gemini.",
+  "blocks": [
+   {
+    "type": "score",
+    "label": "Visibility score",
+    "value": 67,
+    "max": 100
+   },
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Grade",
+      "value": "B"
+     },
+     {
+      "label": "Prompts checked",
+      "value": "3"
+     },
+     {
+      "label": "Mentions",
+      "value": "2"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "By engine",
+    "columns": [
+     "Engine",
+     "Prompts",
+     "Mentions"
+    ],
+    "rows": [
+     [
+      "Gemini",
+      "1",
+      "1"
+     ],
+     [
+      "Claude",
+      "1",
+      "1"
+     ],
+     [
+      "ChatGPT",
+      "1",
+      "0"
+     ]
+    ]
+   },
+   {
+    "type": "bars",
+    "title": "By mentioned",
+    "items": [
+     {
+      "label": "Yes",
+      "value": 2
+     },
+     {
+      "label": "No",
+      "value": 1
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Share of voice",
+       "value": "42.6%"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Results",
+     "columns": [
+      "Prompt",
+      "Engine",
+      "Mentioned",
+      "Position",
+      "Sentiment"
+     ],
+     "rows": [
+      [
+       "best coffee subscription uk",
+       "Gemini",
+       "Yes",
+       "3",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ],
+      [
+       "coffee delivery for offices",
+       "Claude",
+       "Yes",
+       "6",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "specialty coffee gifts",
+       "ChatGPT",
+       "No",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Brand",
+       "value": "Acme Coffee"
+      },
+      {
+       "label": "Domain",
+       "value": "acme-coffee.example"
+      },
+      {
+       "label": "Checked at",
+       "value": "3 Nov 2026, 09:00"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv07_web_search_results_bare_list": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Web search results (bare list)",
+  "summary": "5 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Title",
+     "Link",
+     "Position"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Best project management tools for small teams (2026)",
+       "sub": "We tested 14 tools with teams of 3 to 20 people. Here is what worked."
+      },
+      "reviews.example/project-management-small-teams",
+      "1"
+     ],
+     [
+      {
+       "text": "Trellis: simple boards for small teams",
+       "sub": "Free for up to 10 users. Boards, lists and due dates."
+      },
+      "trellis.example/pricing",
+      "2"
+     ],
+     [
+      {
+       "text": "Project management software compared",
+       "sub": "Compare 40 tools by price, features and reviews."
+      },
+      "softwarelist.example/compare/pm",
+      "3"
+     ],
+     [
+      {
+       "text": "How we run projects with five people",
+       "sub": "Our whole process fits on one board."
+      },
+      "smallco.example/blog/how-we-run-projects",
+      "4"
+     ],
+     [
+      {
+       "text": "Taskyard vs Trellis",
+       "sub": "A fair comparison from the Taskyard team."
+      },
+      "taskyard.example/vs/trellis",
+      "5"
+     ]
+    ],
+    "id": "beyhmme"
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Title",
+      "Link",
+      "Position",
+      "Domain",
+      "Breadcrumb"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Best project management tools for small teams (2026)",
+        "sub": "We tested 14 tools with teams of 3 to 20 people. Here is what worked."
+       },
+       "reviews.example/project-management-small-teams",
+       "1",
+       "reviews.example",
+       "reviews.example › software"
+      ],
+      [
+       {
+        "text": "Trellis: simple boards for small teams",
+        "sub": "Free for up to 10 users. Boards, lists and due dates."
+       },
+       "trellis.example/pricing",
+       "2",
+       "trellis.example",
+       "trellis.example › pricing"
+      ],
+      [
+       {
+        "text": "Project management software compared",
+        "sub": "Compare 40 tools by price, features and reviews."
+       },
+       "softwarelist.example/compare/pm",
+       "3",
+       "softwarelist.example",
+       "softwarelist.example › compare"
+      ],
+      [
+       {
+        "text": "How we run projects with five people",
+        "sub": "Our whole process fits on one board."
+       },
+       "smallco.example/blog/how-we-run-projects",
+       "4",
+       "smallco.example",
+       "smallco.example › blog"
+      ],
+      [
+       {
+        "text": "Taskyard vs Trellis",
+        "sub": "A fair comparison from the Taskyard team."
+       },
+       "taskyard.example/vs/trellis",
+       "5",
+       "taskyard.example",
+       "taskyard.example › vs"
+      ]
+     ],
+     "replaces": "beyhmme"
+    }
+   ]
+  }
+ },
+ "rv08_news_search_results_with_dates": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "News search results with dates",
+  "summary": "4 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Title",
+     "Link",
+     "Snippet",
+     "Position"
+    ],
+    "rows": [
+     [
+      "City council approves new cycle lanes",
+      "dailypost.example/news/cycle-lanes",
+      "The plan adds 12 km of protected lanes by 2028.",
+      "1"
+     ],
+     [
+      "Local bakery wins national award",
+      "towntimes.example/food/bakery-award",
+      "Judges praised the sourdough.",
+      "2"
+     ],
+     [
+      "Weather warning issued for the weekend",
+      "dailypost.example/weather/warning",
+      "Heavy rain is expected from Friday night.",
+      "3"
+     ],
+     [
+      "School opens new science wing",
+      "towntimes.example/education/science-wing",
+      "The wing has six laboratories.",
+      "4"
+     ]
+    ],
+    "id": "beb7rkb"
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Title",
+      "Link",
+      "Snippet",
+      "Position",
+      "Domain",
+      "Time published"
+     ],
+     "rows": [
+      [
+       "City council approves new cycle lanes",
+       "dailypost.example/news/cycle-lanes",
+       "The plan adds 12 km of protected lanes by 2028.",
+       "1",
+       "dailypost.example",
+       "2 hours ago"
+      ],
+      [
+       "Local bakery wins national award",
+       "towntimes.example/food/bakery-award",
+       "Judges praised the sourdough.",
+       "2",
+       "towntimes.example",
+       "5 hours ago"
+      ],
+      [
+       "Weather warning issued for the weekend",
+       "dailypost.example/weather/warning",
+       "Heavy rain is expected from Friday night.",
+       "3",
+       "dailypost.example",
+       "1 day ago"
+      ],
+      [
+       "School opens new science wing",
+       "towntimes.example/education/science-wing",
+       "The wing has six laboratories.",
+       "4",
+       "towntimes.example",
+       "3 days ago"
+      ]
+     ],
+     "replaces": "beb7rkb"
+    }
+   ]
+  }
+ },
+ "rv09_rss_feed_read": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "RSS feed read",
+  "summary": "3 items.",
+  "blocks": [
+   {
+    "type": "table",
+    "title": "Items",
+    "columns": [
+     "Title",
+     "URL",
+     "Summary",
+     "Author"
+    ],
+    "rows": [
+     [
+      "How we cut build times in half",
+      "blog.example/posts/faster-builds",
+      "Caching, smaller images and one surprising fix.",
+      "Priya N."
+     ],
+     [
+      "What we changed about on-call",
+      "blog.example/posts/on-call",
+      "Fewer pages, better handovers.",
+      "Marco D."
+     ],
+     [
+      "Notes on moving to Postgres 17",
+      "blog.example/posts/postgres-17",
+      "What went well and what did not.",
+      ""
+     ]
+    ],
+    "id": "bnr6y13"
+   },
+   {
+    "type": "fields",
+    "title": "Feed",
+    "items": [
+     {
+      "label": "URL",
+      "value": "blog.example/feed.xml"
+     },
+     {
+      "label": "Title",
+      "value": "The Example Engineering Blog"
+     },
+     {
+      "label": "Description",
+      "value": "Notes from the team"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Items",
+     "columns": [
+      "Title",
+      "URL",
+      "Summary",
+      "Author",
+      "Published at"
+     ],
+     "rows": [
+      [
+       "How we cut build times in half",
+       "blog.example/posts/faster-builds",
+       "Caching, smaller images and one surprising fix.",
+       "Priya N.",
+       "7 Nov 2026, 10:00"
+      ],
+      [
+       "What we changed about on-call",
+       "blog.example/posts/on-call",
+       "Fewer pages, better handovers.",
+       "Marco D.",
+       "29 Oct 2026, 15:30"
+      ],
+      [
+       "Notes on moving to Postgres 17",
+       "blog.example/posts/postgres-17",
+       "What went well and what did not.",
+       "",
+       "14 Oct 2026, 09:12"
+      ]
+     ],
+     "replaces": "bnr6y13"
+    }
+   ]
+  }
+ },
+ "rv10_website_scrape_page_content_object": {
+  "version": 2,
+  "kind": "written_piece",
+  "title": "Website scrape (page content object)",
+  "summary": "Fresh roasted coffee, delivered.",
+  "blocks": [
+   {
+    "type": "list",
+    "title": "How it works",
+    "items": [
+     "Pick a roast",
+     "Choose how often",
+     "We roast and post it the same day"
+    ]
+   },
+   {
+    "type": "fields",
+    "title": "Metadata",
+    "items": [
+     {
+      "label": "Title",
+      "value": "Acme Coffee | Fresh roasted coffee, delivered"
+     },
+     {
+      "label": "Description",
+      "value": "Small batch coffee roasted to order."
+     },
+     {
+      "label": "Language",
+      "value": "en"
+     },
+     {
+      "label": "Og:image",
+      "value": "acme-coffee.example/og.png"
+     },
+     {
+      "label": "Status code",
+      "value": "200"
+     }
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Links",
+    "items": [
+     "https://acme-coffee.example/",
+     "https://acme-coffee.example/subscriptions",
+     "https://acme-coffee.example/shop",
+     "https://acme-coffee.example/about",
+     "https://social.example/acmecoffee"
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "heading": "Section 1",
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 1"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 1"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class."
+      },
+      {
+       "heading": "Section 2",
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 2"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 2"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class."
+      },
+      {
+       "heading": "Section 3",
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 3"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 3"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class."
+      },
+      {
+       "heading": "Section 4",
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 4"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 4"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class."
+      },
+      {
+       "heading": "Section 5",
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 5"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 5"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class."
+      },
+      {
+       "heading": "Section 6",
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 6"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 6"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class."
+      },
+      {
+       "heading": "Section 7",
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 7"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 7"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class."
+      },
+      {
+       "heading": "Section 8",
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 8"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class. ## Section 8"
+      },
+      {
+       "text": "Acme roasts in small batches every weekday morning. Orders placed before noon are roasted the same day and posted first class."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv11_semantic_search_results_url_title_text": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Semantic search results (url, title, text)",
+  "summary": "3 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Title",
+     "URL"
+    ],
+    "rows": [
+     [
+      {
+       "text": "A survey of retrieval methods",
+       "sub": "Retrieval quality depends on chunking, embedding choice and reranking. Retrieval quality depends on chunking, embedding choice and reranking. Retrieval quality depends on chunking, embedding choice and reranking. Retrieval quality depends…"
+      },
+      "papers.example/retrieval-2026"
+     ],
+     [
+      {
+       "text": "Small models for classification",
+       "sub": "Small models match large ones on narrow classification tasks when given good examples. Small models match large ones on narrow classification tasks when given good examples. Small models match large ones on narrow classification tasks…"
+      },
+      "papers.example/small-models"
+     ],
+     [
+      {
+       "text": "Notes on evaluating assistants",
+       "sub": "Offline evaluation needs a fixed corpus and a stable judge. Offline evaluation needs a fixed corpus and a stable judge. Offline evaluation needs a fixed corpus and a stable judge. Offline evaluation needs a fixed corpus and a stable…"
+      },
+      "papers.example/eval-notes"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv12_ai_answer_with_sources": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "AI answer with sources",
+  "summary": "Short answer: most small teams do well with a simple board tool.",
+  "blocks": [
+   {
+    "type": "list",
+    "items": [
+     "Trellis is the easiest to start with",
+     "Taskyard has better reporting"
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Sources",
+    "columns": [
+     "Title",
+     "URL"
+    ],
+    "rows": [
+     [
+      "Trellis pricing",
+      "trellis.example/pricing"
+     ],
+     [
+      "Taskyard vs Trellis",
+      "taskyard.example/vs/trellis"
+     ]
+    ]
+   },
+   {
+    "type": "fields",
+    "title": "Search results",
+    "items": [
+     {
+      "label": "Title",
+      "value": "Best project management tools"
+     },
+     {
+      "label": "URL",
+      "value": "reviews.example/pm"
+     },
+     {
+      "label": "Snippet",
+      "value": "We tested 14 tools."
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "doc",
+     "sections": [
+      {
+       "text": "See the sources for pricing."
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Model",
+       "value": "chatgpt"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv13_domain_pages_summary_totals_plus_items": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Domain pages summary (totals plus items)",
+  "summary": "6 items.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total count",
+      "value": "1,284"
+     },
+     {
+      "label": "Total word count",
+      "value": "3,464"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Items",
+    "columns": [
+     "Title",
+     "URL",
+     "Word count",
+     "Internal links"
+    ],
+    "rows": [
+     [
+      "Acme Coffee",
+      "acme-coffee.example",
+      "612",
+      "48"
+     ],
+     [
+      "Coffee subscriptions",
+      "acme-coffee.example/subscriptions",
+      "842",
+      "24"
+     ],
+     [
+      "Shop",
+      "acme-coffee.example/shop",
+      "301",
+      "61"
+     ],
+     [
+      "About us",
+      "acme-coffee.example/about",
+      "1,204",
+      "12"
+     ],
+     [
+      "Summer offer",
+      "acme-coffee.example/old-offer",
+      "95",
+      "2"
+     ]
+    ],
+    "id": "b1nfmkqv"
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Items",
+     "columns": [
+      "Title",
+      "URL",
+      "Word count",
+      "Internal links",
+      "Status code",
+      "Last modified"
+     ],
+     "rows": [
+      [
+       "Acme Coffee",
+       "acme-coffee.example",
+       "612",
+       "48",
+       "200",
+       "1 Nov 2026"
+      ],
+      [
+       "Coffee subscriptions",
+       "acme-coffee.example/subscriptions",
+       "842",
+       "24",
+       "200",
+       "20 Oct 2026"
+      ],
+      [
+       "Shop",
+       "acme-coffee.example/shop",
+       "301",
+       "61",
+       "200",
+       "5 Nov 2026"
+      ],
+      [
+       "About us",
+       "acme-coffee.example/about",
+       "1,204",
+       "12",
+       "200",
+       ""
+      ],
+      [
+       "Summer offer",
+       "acme-coffee.example/old-offer",
+       "95",
+       "2",
+       "404",
+       ""
+      ],
+      [
+       "Blog",
+       "acme-coffee.example/blog",
+       "410",
+       "33",
+       "301",
+       "12 Sep 2026"
+      ]
+     ],
+     "replaces": "b1nfmkqv"
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Target",
+       "value": "acme-coffee.example"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv14_loop_output_one_result_per_item_one_item_failed": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Loop output: one result per item, one item failed",
+  "summary": "3 companies.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Company",
+     "Fit",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "Northwind Traders",
+      "high",
+      "Hiring two data engineers."
+     ],
+     [
+      "Globex",
+      "low",
+      "No sign of a data team."
+     ],
+     [
+      "Initech",
+      "medium",
+      "Uses a competitor today."
+     ]
+    ]
+   }
+  ]
+ },
+ "rv15_daily_model_release_report_a_normal_day": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Daily model release report, a normal day",
+  "summary": "3 releases.",
+  "blocks": [
+   {
+    "type": "list",
+    "title": "AI model releases for 2026-11-08",
+    "items": [
+     "Orion 4 from Northlight AI",
+     "Kestrel Mini from Aviary Labs",
+     "Tern 2 Vision from Aviary Labs"
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Releases",
+    "columns": [
+     "Model",
+     "Provider",
+     "Released on",
+     "URL",
+     "Context window"
+    ],
+    "rows": [
+     [
+      "Orion 4",
+      "Northlight AI",
+      "8 Nov 2026",
+      "northlight.example/orion-4",
+      "400,000"
+     ],
+     [
+      "Kestrel Mini",
+      "Aviary Labs",
+      "7 Nov 2026",
+      "aviary.example/kestrel-mini",
+      "128,000"
+     ],
+     [
+      "Tern 2 Vision",
+      "Aviary Labs",
+      "7 Nov 2026",
+      "aviary.example/tern-2",
+      ""
+     ]
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Date",
+       "value": "8 Nov 2026"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv16_daily_model_release_report_nothing_to_report": {
+  "version": 2,
+  "kind": "numbers",
+  "title": "Daily model release report, nothing to report",
+  "summary": "No new model releases today.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Count",
+      "value": "0"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Date",
+       "value": "9 Nov 2026"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv17_daily_model_release_report_one_item_and_no_deliv": {
+  "version": 2,
+  "kind": "record",
+  "title": "Daily model release report, one item and no delivery block",
+  "summary": "1 release.",
+  "blocks": [
+   {
+    "type": "list",
+    "title": "AI model releases for 2026-11-10",
+    "items": [
+     "Orion 4 Fast from Northlight AI"
+    ]
+   },
+   {
+    "type": "fields",
+    "title": "Releases",
+    "items": [
+     {
+      "label": "Model",
+      "value": "Orion 4 Fast"
+     },
+     {
+      "label": "Provider",
+      "value": "Northlight AI"
+     },
+     {
+      "label": "Released on",
+      "value": "10 Nov 2026"
+     },
+     {
+      "label": "URL",
+      "value": "northlight.example/orion-4-fast"
+     },
+     {
+      "label": "Context window",
+      "value": "400,000"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Date",
+       "value": "10 Nov 2026"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv25_agent_reply_json_from_an_output_schema": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Agent reply: JSON from an output schema",
+  "summary": "3 line items.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Decision",
+      "value": "Approve"
+     },
+     {
+      "label": "Risk level",
+      "value": "Low"
+     },
+     {
+      "label": "Confidence",
+      "value": "82%"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Line items",
+    "columns": [
+     "Description",
+     "Quantity",
+     "Unit price",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Office chairs",
+      "5",
+      "180",
+      "900"
+     ],
+     [
+      "Delivery",
+      "1",
+      "50",
+      "50"
+     ],
+     [
+      "Desk lamps",
+      "10",
+      "30",
+      "300"
+     ]
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Reasons",
+    "items": [
+     "Invoice matches the purchase order",
+     "Supplier is on the approved list"
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Amount",
+       "value": "1,250"
+      },
+      {
+       "label": "Average total",
+       "value": "416.67"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Currency",
+       "value": "GBP"
+      },
+      {
+       "label": "Reviewed at",
+       "value": "10 Nov 2026, 03:15"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv26_agent_reply_json_inside_a_code_fence_with_words": {
+  "version": 2,
+  "kind": "numbers",
+  "title": "Agent reply: JSON inside a code fence with words around it",
+  "summary": "3 themes.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Tickets reviewed",
+      "value": "48"
+     },
+     {
+      "label": "Urgent",
+      "value": "5"
+     },
+     {
+      "label": "Total count",
+      "value": "48"
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "title": "Count by theme",
+    "items": [
+     {
+      "label": "Feature requests",
+      "value": 19,
+      "text": "19"
+     },
+     {
+      "label": "Login problems",
+      "value": 17,
+      "text": "17"
+     },
+     {
+      "label": "Billing questions",
+      "value": 12,
+      "text": "12"
+     }
+    ]
+   }
+  ]
+ },
+ "rv28_a_json_object_stored_as_a_string": {
+  "version": 2,
+  "kind": "check",
+  "title": "A JSON object stored as a string",
+  "summary": "3 checks.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Passed",
+      "value": "28"
+     },
+     {
+      "label": "Failed",
+      "value": "6"
+     }
+    ]
+   },
+   {
+    "type": "tally",
+    "title": "By result",
+    "items": [
+     {
+      "label": "Pass",
+      "value": 2,
+      "tone": "good"
+     },
+     {
+      "label": "Fail",
+      "value": 1,
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Checks",
+    "columns": [
+     "Name",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Title tag",
+      {
+       "text": "Pass",
+       "tone": "good"
+      }
+     ],
+     [
+      "Meta description",
+      {
+       "text": "Fail",
+       "tone": "bad"
+      }
+     ],
+     [
+      "H1",
+      {
+       "text": "Pass",
+       "tone": "good"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "rv29_a_json_list_stored_as_a_string_pretty_printed": {
+  "version": 2,
+  "kind": "numbers",
+  "title": "A JSON list stored as a string, pretty printed",
+  "summary": "3 cities.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total stores",
+      "value": "7"
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "title": "Stores by city",
+    "items": [
+     {
+      "label": "Leeds",
+      "value": 4,
+      "text": "4"
+     },
+     {
+      "label": "York",
+      "value": 2,
+      "text": "2"
+     },
+     {
+      "label": "Hull",
+      "value": 1,
+      "text": "1"
+     }
+    ]
+   }
+  ]
+ },
+ "rv40_a_list_of_flat_records_the_easy_table": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "A list of flat records (the easy table)",
+  "summary": "5 results.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total seats",
+      "value": "64"
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "title": "By active",
+    "items": [
+     {
+      "label": "Yes",
+      "value": 4
+     },
+     {
+      "label": "No",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Name",
+     "Email",
+     "Plan",
+     "Seats",
+     "MRR",
+     "Signed up"
+    ],
+    "rows": [
+     [
+      "Ana Ruiz",
+      "ana@northwind.example",
+      "Growth",
+      "12",
+      "588",
+      "14 Aug 2026"
+     ],
+     [
+      "Li Wei",
+      "li@globex.example",
+      "Pro",
+      "40",
+      "1,960",
+      "2 Jun 2026"
+     ],
+     [
+      "Sam Okoro",
+      "sam@initech.example",
+      "Starter",
+      "3",
+      "57",
+      "30 Oct 2026"
+     ],
+     [
+      "Mia Novak",
+      "mia@umbrella.example",
+      "Growth",
+      "8",
+      "392",
+      "21 Sep 2026"
+     ],
+     [
+      "Tom Baker",
+      "tom@hooli.example",
+      "Starter",
+      "1",
+      "19",
+      "3 Nov 2026"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv41_a_list_of_strings": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "A list of strings",
+  "summary": "4 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Value"
+    ],
+    "rows": [
+     [
+      "acme-coffee.example"
+     ],
+     [
+      "rival-roasters.example"
+     ],
+     [
+      "beanbox.example"
+     ],
+     [
+      "northwind.example"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv42_a_list_of_numbers": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "A list of numbers",
+  "summary": "8 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Value"
+    ],
+    "rows": [
+     [
+      "12"
+     ],
+     [
+      "15"
+     ],
+     [
+      "9"
+     ],
+     [
+      "22"
+     ],
+     [
+      "31"
+     ]
+    ],
+    "id": "boliqaw"
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Value"
+     ],
+     "rows": [
+      [
+       "12"
+      ],
+      [
+       "15"
+      ],
+      [
+       "9"
+      ],
+      [
+       "22"
+      ],
+      [
+       "31"
+      ],
+      [
+       "28"
+      ],
+      [
+       "17"
+      ],
+      [
+       "40"
+      ]
+     ],
+     "replaces": "boliqaw"
+    }
+   ]
+  }
+ },
+ "rv43_a_list_of_lists_with_a_header_row": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "A list of lists with a header row",
+  "summary": "5 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Column 1",
+     "Column 2",
+     "Column 3"
+    ],
+    "rows": [
+     [
+      "Month",
+      "Visits",
+      "Signups"
+     ],
+     [
+      "Aug",
+      "12040",
+      "310"
+     ],
+     [
+      "Sep",
+      "13990",
+      "352"
+     ],
+     [
+      "Oct",
+      "15210",
+      "401"
+     ],
+     [
+      "Nov",
+      "4120",
+      "96"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv44_a_list_with_one_record": {
+  "version": 2,
+  "kind": "record",
+  "title": "A list with one record",
+  "summary": "1 customer.",
+  "blocks": [
+   {
+    "type": "fields",
+    "items": [
+     {
+      "label": "Customer",
+      "value": "Northwind Traders"
+     },
+     {
+      "label": "Total",
+      "value": "249.5"
+     },
+     {
+      "label": "Status",
+      "value": "paid"
+     }
+    ]
+   }
+  ]
+ },
+ "rv45_a_list_with_two_records": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "A list with two records",
+  "summary": "2 plans.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Plan",
+     "Price",
+     "Signups"
+    ],
+    "rows": [
+     [
+      "Monthly",
+      "19",
+      "140"
+     ],
+     [
+      "Annual",
+      "190",
+      "36"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv46_records_whose_keys_differ_from_row_to_row": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Records whose keys differ from row to row",
+  "summary": "4 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Name",
+     "Email",
+     "Phone",
+     "Linkedin"
+    ],
+    "rows": [
+     [
+      "Ana Ruiz",
+      "ana@northwind.example",
+      "+44 20 7946 0001",
+      ""
+     ],
+     [
+      "Li Wei",
+      "",
+      "",
+      "social.example/in/liwei"
+     ],
+     [
+      "Sam Okoro",
+      "sam@initech.example",
+      "",
+      ""
+     ],
+     [
+      "",
+      "info@umbrella.example",
+      "",
+      ""
+     ]
+    ],
+    "id": "bfk59h5"
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Email",
+      "Phone",
+      "Linkedin",
+      "Title",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "Ana Ruiz",
+       "ana@northwind.example",
+       "+44 20 7946 0001",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Li Wei",
+       "",
+       "",
+       "social.example/in/liwei",
+       "Head of Data",
+       ""
+      ],
+      [
+       "Sam Okoro",
+       "sam@initech.example",
+       "",
+       "",
+       "CTO",
+       "Met at a conference"
+      ],
+      [
+       "",
+       "info@umbrella.example",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "replaces": "bfk59h5"
+    }
+   ]
+  }
+ },
+ "rv47_records_with_nested_objects_and_nested_lists": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Records with nested objects and nested lists",
+  "summary": "3 companies.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Company",
+     "Contact name",
+     "Contact email",
+     "Score fit",
+     "Score intent"
+    ],
+    "rows": [
+     [
+      "Northwind Traders",
+      "Ana Ruiz",
+      "ana@northwind.example",
+      "8",
+      "6"
+     ],
+     [
+      "Globex",
+      "Li Wei",
+      "li@globex.example",
+      "5",
+      "9"
+     ],
+     [
+      "Initech",
+      "",
+      "",
+      "7",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ "rv48_an_object_used_as_a_map_data_in_the_keys": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "An object used as a map: data in the keys",
+  "summary": "4 results.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total traffic",
+      "value": "21,200"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Name",
+     "Rank",
+     "Traffic",
+     "Change"
+    ],
+    "rows": [
+     [
+      "google.com",
+      "3",
+      "18,200",
+      "0.12"
+     ],
+     [
+      "bing.com",
+      "7",
+      "2,100",
+      "-0.04"
+     ],
+     [
+      "duckduckgo.com",
+      "2",
+      "900",
+      "0"
+     ],
+     [
+      "yandex.com",
+      "",
+      "0",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ "rv49_a_map_nested_under_a_key_with_totals_beside_it": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "A map nested under a key, with totals beside it",
+  "summary": "4 by channel.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total spend",
+      "value": "4,810.5"
+     },
+     {
+      "label": "Average spend",
+      "value": "1,202.63"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "By channel",
+    "columns": [
+     "Name",
+     "Spend",
+     "Clicks",
+     "Conversions"
+    ],
+    "rows": [
+     [
+      "search",
+      "2,100",
+      "5,400",
+      "96"
+     ],
+     [
+      "social",
+      "1,500.5",
+      "8,100",
+      "41"
+     ],
+     [
+      "email",
+      "210",
+      "1,900",
+      "120"
+     ],
+     [
+      "display",
+      "1,000",
+      "2,200",
+      "9"
+     ]
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Period",
+       "value": "2026-10"
+      },
+      {
+       "label": "Currency",
+       "value": "USD"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv50_numbers_stored_as_text": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Numbers stored as text",
+  "summary": "3 products.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Product",
+     "Price",
+     "Growth",
+     "Users",
+     "Rating",
+     "Stock"
+    ],
+    "rows": [
+     [
+      "Starter",
+      "$19",
+      "12.5%",
+      "1,234",
+      "4.5/5",
+      "12 units"
+     ],
+     [
+      "Growth",
+      "$49",
+      "-3.1%",
+      "12,890",
+      "4.8/5",
+      "0 units"
+     ],
+     [
+      "Pro",
+      "$1,200",
+      "0%",
+      "987",
+      "n/a",
+      "—"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv51_dates_and_times_in_many_formats": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Dates and times in many formats",
+  "summary": "12 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Label",
+     "Value"
+    ],
+    "rows": [
+     [
+      "ISO date",
+      "2026-11-10"
+     ],
+     [
+      "ISO datetime UTC",
+      "2026-11-10T03:15:00Z"
+     ],
+     [
+      "ISO datetime offset",
+      "2026-11-10T10:15:00+07:00"
+     ],
+     [
+      "Rails default",
+      "2026-11-10 03:15:00 UTC"
+     ],
+     [
+      "US style",
+      "11/10/2026"
+     ]
+    ],
+    "id": "b1100dhn"
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Label",
+      "Value"
+     ],
+     "rows": [
+      [
+       "ISO date",
+       "2026-11-10"
+      ],
+      [
+       "ISO datetime UTC",
+       "2026-11-10T03:15:00Z"
+      ],
+      [
+       "ISO datetime offset",
+       "2026-11-10T10:15:00+07:00"
+      ],
+      [
+       "Rails default",
+       "2026-11-10 03:15:00 UTC"
+      ],
+      [
+       "US style",
+       "11/10/2026"
+      ],
+      [
+       "UK style",
+       "10/11/2026"
+      ],
+      [
+       "Long form",
+       "November 10, 2026"
+      ],
+      [
+       "Unix seconds",
+       "1794280500"
+      ],
+      [
+       "Unix milliseconds",
+       "1794280500000"
+      ],
+      [
+       "Relative",
+       "2 hours ago"
+      ],
+      [
+       "Not a date",
+       "2026-13-45"
+      ],
+      [
+       "A year",
+       "2026"
+      ]
+     ],
+     "replaces": "b1100dhn"
+    }
+   ]
+  }
+ },
+ "rv53_very_long_text_in_one_field": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Very long text in one field",
+  "summary": "3 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Title",
+     "Body"
+    ],
+    "rows": [
+     [
+      "Short",
+      "A short note."
+     ],
+     [
+      "Long",
+      "This paragraph repeats to make a very long cell. This paragraph repeats to make a very long cell. This paragraph repeats to make a very long cell. This…"
+     ],
+     [
+      "One long word",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv54_very_wide_records_45_keys": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Very wide records: 45 keys",
+  "summary": "4 results.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total country",
+      "value": "30"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Name",
+     "Email",
+     "Plan",
+     "Field 05",
+     "Field 07",
+     "Field 08"
+    ],
+    "rows": [
+     [
+      "row1-val1",
+      "row1-val2",
+      "row1-val4",
+      "row1-val5",
+      "row1-val7",
+      "row1-val8"
+     ],
+     [
+      "row2-val1",
+      "row2-val2",
+      "row2-val4",
+      "row2-val5",
+      "row2-val7",
+      "row2-val8"
+     ],
+     [
+      "row3-val1",
+      "row3-val2",
+      "row3-val4",
+      "row3-val5",
+      "row3-val7",
+      "row3-val8"
+     ],
+     [
+      "row4-val1",
+      "row4-val2",
+      "row4-val4",
+      "row4-val5",
+      "row4-val7",
+      "row4-val8"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv57_records_that_are_mostly_null": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Records that are mostly null",
+  "summary": "4 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Name",
+     "Email",
+     "Company"
+    ],
+    "rows": [
+     [
+      "Ana Ruiz",
+      "",
+      ""
+     ],
+     [
+      "Li Wei",
+      "li@globex.example",
+      ""
+     ],
+     [
+      "",
+      "",
+      ""
+     ],
+     [
+      "Sam Okoro",
+      "",
+      "Initech"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv58_one_field_with_a_different_type_in_every_row": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "One field with a different type in every row",
+  "summary": "8 results.",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     "Item",
+     "Value"
+    ],
+    "rows": [
+     [
+      "A",
+      "12"
+     ],
+     [
+      "B",
+      "twelve"
+     ],
+     [
+      "C",
+      "12.5"
+     ],
+     [
+      "D",
+      ""
+     ],
+     [
+      "E",
+      "Yes"
+     ]
+    ],
+    "id": "bct19ry"
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "A",
+       "12"
+      ],
+      [
+       "B",
+       "twelve"
+      ],
+      [
+       "C",
+       "12.5"
+      ],
+      [
+       "D",
+       ""
+      ],
+      [
+       "E",
+       "Yes"
+      ],
+      [
+       "F",
+       "a, b"
+      ],
+      [
+       "G",
+       ""
+      ],
+      [
+       "H",
+       "12"
+      ]
+     ],
+     "replaces": "bct19ry"
+    }
+   ]
+  }
+ },
+ "rv59_numbers_at_the_extremes": {
+  "version": 2,
+  "kind": "numbers",
+  "title": "Numbers at the extremes",
+  "summary": "Zero 0, Negative -1,250.75, Tiny 0.0.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Zero",
+      "value": "0"
+     },
+     {
+      "label": "Negative",
+      "value": "-1,250.75"
+     },
+     {
+      "label": "Tiny",
+      "value": "0.0"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Huge",
+       "value": "98,765,432,109,876"
+      },
+      {
+       "label": "Float noise",
+       "value": "0.3"
+      },
+      {
+       "label": "Percent as fraction",
+       "value": "31.3%"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "ID that looks numeric",
+       "value": "00012345"
+      },
+      {
+       "label": "Year",
+       "value": "2026"
+      },
+      {
+       "label": "Zip",
+       "value": "02139"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv60_a_checklist_of_true_and_false": {
+  "version": 2,
+  "kind": "numbers",
+  "title": "A checklist of true and false",
+  "summary": "Passed 3, Failed 1, Unknown 1.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Passed",
+      "value": "3"
+     },
+     {
+      "label": "Failed",
+      "value": "1"
+     },
+     {
+      "label": "Unknown",
+      "value": "1"
+     }
+    ]
+   },
+   {
+    "type": "fields",
+    "title": "Checks",
+    "items": [
+     {
+      "label": "Has sitemap",
+      "value": "Yes"
+     },
+     {
+      "label": "Has robots txt",
+      "value": "Yes"
+     },
+     {
+      "label": "HTTPS",
+      "value": "Yes"
+     },
+     {
+      "label": "Mobile friendly",
+      "value": "No"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Site",
+       "value": "acme-coffee.example"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv61_keys_with_dots_spaces_slashes_and_symbols": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Keys with dots, spaces, slashes and symbols",
+  "summary": "3 rows.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total revenue ($)",
+      "value": "18,450.5"
+     },
+     {
+      "label": "Avg order value",
+      "value": "59.1"
+     },
+     {
+      "label": "Conversion rate %",
+      "value": "3.2"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Rows",
+    "columns": [
+     "Page URL",
+     "Bounce rate (%)",
+     "UTM source"
+    ],
+    "rows": [
+     [
+      "/pricing",
+      "41.2",
+      "newsletter"
+     ],
+     [
+      "/",
+      "38",
+      "search"
+     ],
+     [
+      "/blog",
+      "62.9",
+      ""
+     ]
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Path to page",
+       "value": "/pricing"
+      },
+      {
+       "label": "Padded",
+       "value": "spaces around"
+      },
+      {
+       "label": "日本語のキー",
+       "value": "non-English key"
+      },
+      {
+       "label": "B bold b",
+       "value": "markup in a key"
+      },
+      {
+       "label": "0",
+       "value": "numeric looking key"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv63_one_generated_file_plus_text": {
+  "version": 2,
+  "kind": "numbers",
+  "title": "One generated file plus text",
+  "summary": "The quarterly report is ready.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Pages",
+      "value": "14"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "File",
+       "value": "files.example/generated/q3-report.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv64_everything_under_one_wrapper_key_output": {
+  "version": 2,
+  "kind": "check",
+  "title": "Everything under one wrapper key: output",
+  "summary": "3 issues.",
+  "blocks": [
+   {
+    "type": "score",
+    "label": "Score",
+    "value": 71,
+    "max": 100
+   },
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Grade",
+      "value": "B"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Issues",
+    "columns": [
+     "Issue",
+     "Severity"
+    ],
+    "rows": [
+     [
+      "Slow first load",
+      {
+       "text": "High",
+       "tone": "plain"
+      }
+     ],
+     [
+      "No alt text on 4 images",
+      {
+       "text": "Medium",
+       "tone": "plain"
+      }
+     ],
+     [
+      "Long title",
+      {
+       "text": "Low",
+       "tone": "plain"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "rv65_a_list_under_one_wrapper_key_result": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "A list under one wrapper key: result",
+  "summary": "4 keywords.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Result",
+      "value": "4"
+     },
+     {
+      "label": "Total volume",
+      "value": "19,780"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "Keyword",
+     "Volume",
+     "Difficulty"
+    ],
+    "rows": [
+     [
+      "coffee subscription",
+      "9,900",
+      "41"
+     ],
+     [
+      "coffee beans online",
+      "6,600",
+      "55"
+     ],
+     [
+      "decaf coffee beans",
+      "2,400",
+      "28"
+     ],
+     [
+      "office coffee delivery",
+      "880",
+      "19"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv66_api_style_envelope_data_meta_and_pagination": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "API style envelope: data, meta and pagination",
+  "summary": "3 data items.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Average price",
+      "value": "12.58"
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "title": "By in stock",
+    "items": [
+     {
+      "label": "Yes",
+      "value": 2
+     },
+     {
+      "label": "No",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Data items",
+    "columns": [
+     "Name",
+     "Price",
+     "In stock"
+    ],
+    "rows": [
+     [
+      "Widget",
+      "9.99",
+      "Yes"
+     ],
+     [
+      "Gadget",
+      "24.5",
+      "No"
+     ],
+     [
+      "Doohickey",
+      "3.25",
+      "Yes"
+     ]
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Status",
+       "value": "200"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv67_non_english_text": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Non-English text",
+  "summary": "4 results.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total จำนวน",
+      "value": "4,400"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     "ภาษา",
+     "จำนวน"
+    ],
+    "rows": [
+     [
+      {
+       "text": "ไทย",
+       "sub": "รายงานประจำสัปดาห์พร้อมแล้ว ยอดขายเพิ่มขึ้นร้อยละสิบสอง"
+      },
+      "1,250"
+     ],
+     [
+      {
+       "text": "日本語",
+       "sub": "週次レポートの準備ができました。売上は12%増加しました。"
+      },
+      "980"
+     ],
+     [
+      {
+       "text": "Español",
+       "sub": "El informe semanal está listo. Las ventas subieron un 12 %."
+      },
+      "1,410"
+     ],
+     [
+      {
+       "text": "Deutsch",
+       "sub": "Der Wochenbericht ist fertig. Der Umsatz stieg um zwölf Prozent."
+      },
+      "760"
+     ]
+    ]
+   }
+  ]
+ },
+ "rv68_right_to_left_text": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Right-to-left text",
+  "summary": "ارتفعت المبيعات بنسبة 12% هذا الأسبوع مقارنة بالأسبوع الماضي.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total الكمية",
+      "value": "245"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Rows",
+    "columns": [
+     "المنتج",
+     "الكمية",
+     "Note"
+    ],
+    "rows": [
+     [
+      "قهوة",
+      "120",
+      "מוצר חדש"
+     ],
+     [
+      "شاي",
+      "80",
+      "mixed עברית and English"
+     ],
+     [
+      "سكر",
+      "45",
+      ""
+     ]
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Title",
+       "value": "تقرير المبيعات الأسبوعي"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv69_emoji_and_symbols": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Emoji and symbols",
+  "summary": "3 items.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Total votes",
+      "value": "68"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Items",
+    "columns": [
+     "Name",
+     "Votes",
+     "Trend"
+    ],
+    "rows": [
+     [
+      "Launch 🚀",
+      "42",
+      "📈"
+     ],
+     [
+      "Bug 🐛",
+      "7",
+      "📉"
+     ],
+     [
+      "Idea 💡",
+      "19",
+      "➡️"
+     ]
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Status",
+       "value": "✅ All good"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Mood",
+       "value": "🚀🔥"
+      },
+      {
+       "label": "Family",
+       "value": "👨‍👩‍👧‍👦"
+      },
+      {
+       "label": "Flag",
+       "value": "🇹🇭"
+      },
+      {
+       "label": "Math",
+       "value": "∑ ≤ ∞ ½ ±"
+      },
+      {
+       "label": "Zero width",
+       "value": "zero​width"
+      },
+      {
+       "label": "Combining",
+       "value": "é"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv70_html_and_script_inside_strings": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "HTML and script inside strings",
+  "summary": "<img src=x onerror=alert(1)> Sales rose <b>12%</b>. <a href=\"javascript:alert(1)\">click</a>",
+  "blocks": [
+   {
+    "type": "doc",
+    "sections": [
+     {
+      "heading": "Heading",
+      "text": "<script>alert(1)</script>"
+     },
+     {
+      "text": "a link)"
+     },
+     {
+      "text": "<iframe src=\"https://evil.example\"></iframe>"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Rows",
+    "columns": [
+     "Name",
+     "URL",
+     "Site"
+    ],
+    "rows": [
+     [
+      "<b>Bold</b> name",
+      "javascript:alert(1)",
+      "data:text/html,<script>alert(1)</script>"
+     ],
+     [
+      "Normal name",
+      "https://safe.example/page",
+      "http://plain.example"
+     ],
+     [
+      "\"><svg onload=alert(1)>",
+      "//protocol-relative.example",
+      "ftp://old.example/file"
+     ]
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Title",
+       "value": "<script>alert('xss')</script>"
+      },
+      {
+       "label": "Img src=x onerror=alert(1)",
+       "value": "markup in a key"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv71_markdown_fields_inside_an_object": {
+  "version": 2,
+  "kind": "written_piece",
+  "title": "Markdown fields inside an object",
+  "summary": "They are hiring a receptionist, which suggests enquiries are piling up.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Fit score",
+      "value": "8"
+     }
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Why now",
+    "items": [
+     "6 services listed",
+     "No online booking"
+    ]
+   },
+   {
+    "type": "doc",
+    "sections": [
+     {
+      "text": "Hi Dr Shah,"
+     },
+     {
+      "text": "I noticed Harbour Dental answers every enquiry by hand."
+     },
+     {
+      "text": "Best,\nAlex"
+     }
+    ],
+    "title": "Email draft"
+   },
+   {
+    "type": "list",
+    "title": "Next steps",
+    "items": [
+     "Send the email",
+     "Follow up in 3 days"
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Company",
+       "value": "Harbour Dental"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv72_nested_sections_each_with_its_own_list": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Nested sections, each with its own list",
+  "summary": "3 sales top products and 3 support by priority.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Sales",
+      "value": "18,450.5"
+     },
+     {
+      "label": "Sales orders",
+      "value": "312"
+     },
+     {
+      "label": "Support open tickets",
+      "value": "14"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Sales top products",
+    "columns": [
+     "Product",
+     "Units",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "House blend",
+      "140",
+      "2,380"
+     ],
+     [
+      "Decaf",
+      "61",
+      "1,037"
+     ],
+     [
+      "Espresso roast",
+      "98",
+      "1,764"
+     ]
+    ]
+   },
+   {
+    "type": "bars",
+    "title": "Count by priority",
+    "items": [
+     {
+      "label": "Normal",
+      "value": 7,
+      "text": "7"
+     },
+     {
+      "label": "High",
+      "value": 5,
+      "text": "5"
+     },
+     {
+      "label": "Urgent",
+      "value": 2,
+      "text": "2"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Support median reply minutes",
+       "value": "38"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Report date",
+       "value": "10 Nov 2026"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv73_agent_reply_lead_research_as_json_text": {
+  "version": 2,
+  "kind": "check",
+  "title": "Agent reply: lead research as JSON text, as stored",
+  "summary": "6 leads.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Qualified",
+      "value": "4"
+     },
+     {
+      "label": "Average fit score",
+      "value": "65.83"
+     }
+    ]
+   },
+   {
+    "type": "tally",
+    "title": "By status",
+    "items": [
+     {
+      "label": "Qualified",
+      "value": 4,
+      "tone": "plain"
+     },
+     {
+      "label": "Rejected",
+      "value": 2,
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Leads",
+    "columns": [
+     "Company",
+     "Website",
+     "Employees"
+    ],
+    "rows": [
+     [
+      {
+       "text": "Northgate Roasters",
+       "sub": "Runs a wholesale programme and is hiring a sales lead."
+      },
+      "northgate-roasters.example",
+      "42"
+     ],
+     [
+      {
+       "text": "Harbour Bean Co",
+       "sub": "Supplies forty cafes and has no CRM listed."
+      },
+      "harbour-bean.example",
+      "18"
+     ],
+     [
+      {
+       "text": "Field and Flame",
+       "sub": "Opened a second roastery this year."
+      },
+      "field-and-flame.example",
+      "65"
+     ],
+     [
+      {
+       "text": "Tin Cup Coffee",
+       "sub": "Small, but growing its office delivery service."
+      },
+      "tin-cup.example",
+      "9"
+     ],
+     [
+      {
+       "text": "Loom Street Coffee",
+       "sub": "Retail only, no wholesale."
+      },
+      "loom-street.example",
+      "6"
+     ]
+    ],
+    "id": "b1ly0d7d"
+   },
+   {
+    "type": "list",
+    "title": "Next steps",
+    "items": [
+     "Email the four qualified roasters this week.",
+     "Find a named contact at Tin Cup Coffee."
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Leads",
+     "columns": [
+      "Company",
+      "Website",
+      "Employees",
+      "Fit score",
+      "Status",
+      "Contact email"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Northgate Roasters",
+        "sub": "Runs a wholesale programme and is hiring a sales lead."
+       },
+       "northgate-roasters.example",
+       "42",
+       "88",
+       {
+        "text": "Qualified",
+        "tone": "plain"
+       },
+       "trade@northgate-roasters.example"
+      ],
+      [
+       {
+        "text": "Harbour Bean Co",
+        "sub": "Supplies forty cafes and has no CRM listed."
+       },
+       "harbour-bean.example",
+       "18",
+       "81",
+       {
+        "text": "Qualified",
+        "tone": "plain"
+       },
+       "hello@harbour-bean.example"
+      ],
+      [
+       {
+        "text": "Field and Flame",
+        "sub": "Opened a second roastery this year."
+       },
+       "field-and-flame.example",
+       "65",
+       "77",
+       {
+        "text": "Qualified",
+        "tone": "plain"
+       },
+       "wholesale@field-and-flame.example"
+      ],
+      [
+       {
+        "text": "Tin Cup Coffee",
+        "sub": "Small, but growing its office delivery service."
+       },
+       "tin-cup.example",
+       "9",
+       "70",
+       {
+        "text": "Qualified",
+        "tone": "plain"
+       },
+       ""
+      ],
+      [
+       {
+        "text": "Loom Street Coffee",
+        "sub": "Retail only, no wholesale."
+       },
+       "loom-street.example",
+       "6",
+       "41",
+       {
+        "text": "Rejected",
+        "tone": "bad"
+       },
+       ""
+      ],
+      [
+       {
+        "text": "Brass Kettle",
+        "sub": "Owned by a group with its own tooling."
+       },
+       "brass-kettle.example",
+       "120",
+       "38",
+       {
+        "text": "Rejected",
+        "tone": "bad"
+       },
+       "info@brass-kettle.example"
+      ]
+     ],
+     "replaces": "b1ly0d7d"
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Query",
+       "value": "UK coffee roasters with a wholesale programme"
+      },
+      {
+       "label": "Searched at",
+       "value": "10 Nov 2026, 09:30"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv74_agent_reply_support_ticket_triage": {
+  "version": 2,
+  "kind": "written_piece",
+  "title": "Agent reply: support ticket triage, one record and no list",
+  "summary": "The customer was charged twice for the November invoice and wants one charge refunded before the end of the week.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Priority",
+      "value": "High"
+     },
+     {
+      "label": "Needs human",
+      "value": "Yes"
+     },
+     {
+      "label": "Confidence",
+      "value": "91%"
+     }
+    ]
+   },
+   {
+    "type": "doc",
+    "sections": [
+     {
+      "text": "Hello Dana,"
+     },
+     {
+      "text": "I am sorry about the double charge. I have asked our billing team to refund the second payment, and you will see it within three working days."
+     },
+     {
+      "text": "Kind regards,\nSupport"
+     }
+    ],
+    "title": "Suggested reply"
+   },
+   {
+    "type": "fields",
+    "title": "Entities",
+    "items": [
+     {
+      "label": "Customer",
+      "value": "Dana Okafor"
+     },
+     {
+      "label": "Plan",
+      "value": "Growth"
+     },
+     {
+      "label": "Invoice",
+      "value": "INV-2026-1107"
+     },
+     {
+      "label": "Currency",
+      "value": "USD"
+     }
+    ]
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "fields",
+     "title": "More",
+     "items": [
+      {
+       "label": "Entities",
+       "value": "199"
+      },
+      {
+       "label": "Sentiment",
+       "value": "Frustrated"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Category",
+       "value": "billing"
+      },
+      {
+       "label": "Language",
+       "value": "en"
+      },
+      {
+       "label": "Escalate to",
+       "value": "billing"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rv75_agent_data_artifact_summary_and_first_rows": {
+  "version": 2,
+  "kind": "shortlist",
+  "title": "Agent data artifact: the saved summary and first rows of a large table",
+  "summary": "5 preview.",
+  "blocks": [
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Item count",
+      "value": "22,140"
+     },
+     {
+      "label": "Total employees",
+      "value": "254"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Preview",
+    "columns": [
+     "Full name",
+     "Title",
+     "Company",
+     "Email"
+    ],
+    "rows": [
+     [
+      "Ana Ribeiro",
+      "Head of Operations",
+      "Northgate Roasters",
+      "ana@northgate-roasters.example"
+     ],
+     [
+      "Li Wei",
+      "Founder",
+      "Harbour Bean Co",
+      "li@harbour-bean.example"
+     ],
+     [
+      "Sam Okoro",
+      "Wholesale Manager",
+      "Field and Flame",
+      "sam@field-and-flame.example"
+     ],
+     [
+      "Priya Nair",
+      "Managing Director",
+      "Tin Cup Coffee",
+      "priya@tin-cup.example"
+     ],
+     [
+      "Tomas Berg",
+      "Sales Lead",
+      "Brass Kettle",
+      "tomas@brass-kettle.example"
+     ]
+    ],
+    "id": "b1em4dhx"
+   },
+   {
+    "type": "list",
+    "title": "Columns",
+    "items": [
+     "full_name",
+     "title",
+     "company",
+     "email",
+     "country"
+    ],
+    "id": "bzpkzxd"
+   }
+  ],
+  "more": {
+   "label": "Show more",
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Preview",
+     "columns": [
+      "Full name",
+      "Title",
+      "Company",
+      "Email",
+      "Country",
+      "Employees"
+     ],
+     "rows": [
+      [
+       "Ana Ribeiro",
+       "Head of Operations",
+       "Northgate Roasters",
+       "ana@northgate-roasters.example",
+       "GB",
+       "42"
+      ],
+      [
+       "Li Wei",
+       "Founder",
+       "Harbour Bean Co",
+       "li@harbour-bean.example",
+       "GB",
+       "18"
+      ],
+      [
+       "Sam Okoro",
+       "Wholesale Manager",
+       "Field and Flame",
+       "sam@field-and-flame.example",
+       "IE",
+       "65"
+      ],
+      [
+       "Priya Nair",
+       "Managing Director",
+       "Tin Cup Coffee",
+       "priya@tin-cup.example",
+       "GB",
+       "9"
+      ],
+      [
+       "Tomas Berg",
+       "Sales Lead",
+       "Brass Kettle",
+       "tomas@brass-kettle.example",
+       "SE",
+       "120"
+      ]
+     ],
+     "replaces": "b1em4dhx"
+    },
+    {
+     "type": "list",
+     "title": "Columns",
+     "items": [
+      "full_name",
+      "title",
+      "company",
+      "email",
+      "country",
+      "employees"
+     ],
+     "replaces": "bzpkzxd"
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "label": "Type",
+       "value": "people"
+      },
+      {
+       "label": "Name",
+       "value": "UK coffee roaster contacts"
+      },
+      {
+       "label": "Description",
+       "value": "Decision makers at UK and Irish coffee roasters with a wholesale programme."
+      },
+      {
+       "label": "Expires at",
+       "value": "10 Dec 2026, 09:30"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "lang_every_block": {
+  "version": 2,
+  "kind": "check",
+  "title": "Every block in one report",
+  "summary": "Checked 12 parts of the language; 10 passed and 2 need a look.",
+  "blocks": [
+   {
+    "type": "score",
+    "label": "Language score",
+    "value": 83,
+    "max": 100
+   },
+   {
+    "type": "stats",
+    "items": [
+     {
+      "label": "Blocks",
+      "value": "12"
+     },
+     {
+      "label": "Kits",
+      "value": "3",
+      "change": "+1",
+      "tone": "good"
+     },
+     {
+      "label": "Broken",
+      "value": "0",
+      "change": "-4",
+      "tone": "good"
+     }
+    ]
+   },
+   {
+    "type": "tally",
+    "title": "Checks",
+    "items": [
+     {
+      "label": "passed",
+      "value": 10,
+      "tone": "good"
+     },
+     {
+      "label": "need a look",
+      "value": 2,
+      "tone": "warn"
+     },
+     {
+      "label": "failed",
+      "value": 0,
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "type": "meter",
+    "label": "Pages indexed",
+    "value": 1026,
+    "of": 1124,
+    "text": "1,026 of 1,124"
+   }
+  ],
+  "more": {
+   "label": "Show every part",
+   "blocks": [
+    {
+     "type": "bars",
+     "title": "Mentions by engine",
+     "items": [
+      {
+       "label": "ChatGPT",
+       "value": 14,
+       "text": "14"
+      },
+      {
+       "label": "Google AI Overviews with a very long engine label that should not push the bar off the card",
+       "value": 9,
+       "text": "9"
+      },
+      {
+       "label": "Perplexity",
+       "value": 0,
+       "text": "0"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Pages",
+     "columns": [
+      "Page",
+      "Status",
+      "Visits"
+     ],
+     "rows": [
+      [
+       {
+        "text": "Pricing",
+        "sub": "https://example.com/pricing-and-plans-for-teams-and-enterprises-with-a-long-address"
+       },
+       {
+        "text": "Good",
+        "tone": "good"
+       },
+       "1,204"
+      ],
+      [
+       {
+        "text": "Blog"
+       },
+       {
+        "text": "Slow",
+        "tone": "warn"
+       },
+       "88"
+      ],
+      [
+       "Docs",
+       {
+        "text": "Broken",
+        "tone": "bad"
+       },
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Next steps",
+     "tone": "warn",
+     "items": [
+      "Fix the docs page",
+      "Add a sources list to cited answers"
+     ]
+    },
+    {
+     "type": "doc",
+     "title": "What the answer engines say",
+     "sections": [
+      {
+       "heading": "ChatGPT",
+       "text": "Acme is named as a no-code agent builder.\nIt is listed beside two rivals.",
+       "sources": [
+        1,
+        2
+       ]
+      },
+      {
+       "heading": "Gemini",
+       "text": "Not named.",
+       "sources": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "title": "About the run",
+     "items": [
+      {
+       "label": "Domain",
+       "value": "example.com"
+      },
+      {
+       "label": "Market",
+       "value": "United Kingdom"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "label": "Not found",
+     "text": "No Bing results for this question.",
+     "tone": "warn"
+    },
+    {
+     "type": "action",
+     "title": "Posted the summary to Slack",
+     "detail": "#marketing",
+     "link": {
+      "label": "Open in Slack",
+      "url": "https://slack.com/app"
+     }
+    },
+    {
+     "type": "group",
+     "blocks": [
+      {
+       "type": "list",
+       "title": "Strengths",
+       "tone": "good",
+       "items": [
+        "Fast",
+        "Cheap"
+       ]
+      },
+      {
+       "type": "list",
+       "title": "Gaps",
+       "tone": "bad",
+       "items": [
+        "No reviews"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sources": [
+   {
+    "title": "What is Acme? (ChatGPT answer)",
+    "url": "https://chatgpt.com/share/abc"
+   },
+   {
+    "url": "https://acme.example/"
+   },
+   {
+    "title": "Gemini answer",
+    "url": "https://gemini.google.com/share/xyz"
+   }
+  ],
+  "source": {
+   "name": "Language test",
+   "type": "workflow",
+   "cost": "$0.04",
+   "ran_at": "2026-11-29T20:00:00Z"
+  }
+ },
+ "lang_cited_no_fold": {
+  "version": 2,
+  "kind": "written_piece",
+  "title": "Cited answer",
+  "summary": "Two sources agree that the import keeps your folders.",
+  "blocks": [
+   {
+    "type": "doc",
+    "sections": [
+     {
+      "text": "OneDrive's built-in import copies your Google Drive folders as they are.",
+      "sources": [
+       1
+      ]
+     },
+     {
+      "text": "A manual download turns folders into ZIP files.",
+      "sources": [
+       2,
+       9
+      ]
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "Microsoft support",
+    "url": "https://support.microsoft.com/import"
+   },
+   {
+    "url": "https://support.google.com/drive/answer/2423534"
+   }
+  ]
+ }
+}
