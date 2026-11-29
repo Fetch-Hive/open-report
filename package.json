@@ -2,13 +2,14 @@
   "name": "@fetch-hive/open-report",
   "version": "0.1.0",
   "description": "Open Report by Fetch Hive: turn any agent answer into a clean report card in your own UI. A small JSON report language with renderers for React, plain HTML, Tailwind and Bootstrap.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
   "files": [
     "dist",
     "styles",
-    "schema.json"
+    "schema.json",
+    "NOTICE"
   ],
   "exports": {
     ".": {

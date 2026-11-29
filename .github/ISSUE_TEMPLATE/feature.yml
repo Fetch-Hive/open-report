@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a new block, a kit or a renderer change
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: The answer you could not show well, with an example.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: The report still says what things mean, not how they look (no colours, sizes or layout in the JSON)
+        - label: This does not need a Fetch Hive account or hosted APIs

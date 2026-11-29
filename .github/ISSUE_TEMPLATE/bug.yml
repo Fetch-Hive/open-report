@@ -1,0 +1,33 @@
+name: Bug report
+description: Something does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first. Security reports go to SECURITY.md, not here.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: A screenshot helps when a card looks wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: The report JSON (remove anything private), the kit (plain, tailwind, bootstrap or your own), and React or HTML.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "@fetch-hive/open-report version"
+    validations:
+      required: true
