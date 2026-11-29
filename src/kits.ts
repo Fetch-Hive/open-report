@@ -1,4 +1,4 @@
-import type { ReportTone } from "./types";
+import type { ReportTone } from "./types.js";
 
 /**
  * A kit is the class names each part of a card gets. The report holds meaning only (a score, a tone),

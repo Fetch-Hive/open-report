@@ -1,5 +1,5 @@
-import { type DrawOptions, type Element, type Node, drawReport } from "./tree";
-import type { Report } from "./types";
+import { type DrawOptions, type Element, type Node, drawReport } from "./tree.js";
+import type { Report } from "./types.js";
 
 const VOID = new Set(["br", "hr", "img", "input", "meta", "link"]);
 

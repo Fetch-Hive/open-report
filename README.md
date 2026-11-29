@@ -109,6 +109,22 @@ Your own components, per block type (React):
 
 Details: [Kits and components](docs/kits.md).
 
+## Already have JSON?
+
+Your agent or API returns its own JSON and you do not want to change it?
+`fromJson()` turns any JSON, or a text answer, into a report with rules
+alone: no AI, no cost, and the same input always gives the same card.
+
+```ts
+import { fromJson, renderReport } from "@fetch-hive/open-report";
+
+const report = fromJson(output, { title: "Keyword ideas" });
+const html = report ? renderReport(report, { kit: "tailwind" }) : null;
+```
+
+It returns `null` when a card would say less than the raw output. Details:
+[Any JSON to a report](docs/from-json.md).
+
 ## The blocks
 
 `score` · `stats` · `tally` · `meter` · `bars` · `table` · `list` · `doc` ·
@@ -126,7 +142,7 @@ npx esbuild dist/index.js --bundle --format=iife --global-name=OpenReport --outf
 npx serve .   # then open /examples/playground.html
 ```
 
-Paste a report and see it checked and drawn in plain CSS, Tailwind and
+Paste a report, or any JSON, and see it checked (or turned into a report) and drawn in plain CSS, Tailwind and
 Bootstrap side by side.
 
 ## Security
@@ -138,6 +154,7 @@ vulnerabilities to tom@fetchhive.com. See `SECURITY.md`.
 
 - [The report language](docs/language.md)
 - [Kits and components](docs/kits.md)
+- [Any JSON to a report](docs/from-json.md)
 - [JSON Schema](src/schema.json)
 - [Contributing](CONTRIBUTING.md)
 - [Governance](GOVERNANCE.md)

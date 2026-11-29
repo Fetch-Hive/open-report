@@ -1,7 +1,7 @@
 import { type ComponentType, type CSSProperties, type ReactNode, createElement, useMemo } from "react";
-import { type Kit, kits } from "./kits";
-import { type DrawOptions, type Element, type Node, drawReport } from "./tree";
-import type { Block, Report } from "./types";
+import { type Kit, kits } from "./kits.js";
+import { type DrawOptions, type Element, type Node, drawReport } from "./tree.js";
+import type { Block, Report } from "./types.js";
 
 /** Your own component for one block type. It gets the block and the kit the card uses. */
 export type BlockComponent<B extends Block = Block> = ComponentType<{ block: B; kit: Kit }>;

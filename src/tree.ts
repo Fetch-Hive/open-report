@@ -1,5 +1,5 @@
-import { type Kit, type KitName, kits } from "./kits";
-import type { Block, Report, ReportSource, ReportTone, TableBlock } from "./types";
+import { type Kit, type KitName, kits } from "./kits.js";
+import type { Block, Report, ReportSource, ReportTone, TableBlock } from "./types.js";
 
 /**
  * One drawing of a report as a small tree of elements. The HTML renderer and the React renderer both

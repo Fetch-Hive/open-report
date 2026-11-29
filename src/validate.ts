@@ -1,5 +1,5 @@
-import schemaJson from "./schema.json";
-import type { Report } from "./types";
+import schemaJson from "./schema.json" with { type: "json" };
+import type { Report } from "./types.js";
 
 /** One thing wrong with a report: where (a path such as "blocks[2].rows[0]") and what. */
 export type ReportProblem = { path: string; message: string };
