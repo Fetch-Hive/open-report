@@ -1,0 +1,680 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Report (version 2)",
+  "description": "A finished report: one answer with every value filled in, ready to draw. It says what each thing means (a score, a tally, a tone) and never how it looks, so any UI kit can draw it. A producer writes only the block types below; a reader skips a block type it does not know. Uses only keywords shared by JSON Schema draft-04 and draft-07.",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "summary",
+    "blocks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "enum": [
+        2
+      ]
+    },
+    "kind": {
+      "enum": [
+        "written_piece",
+        "shortlist",
+        "check",
+        "numbers",
+        "record",
+        "receipt"
+      ],
+      "description": "A hint only."
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "The answer in one sentence. Always shown first."
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/block"
+      },
+      "description": "Shown at once."
+    },
+    "more": {
+      "type": "object",
+      "required": [
+        "label",
+        "blocks"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/block"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "description": "The places the report quotes. A doc section's sources are numbers into this list, counted from 1.",
+      "items": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "workflow",
+            "agent"
+          ]
+        },
+        "cost": {
+          "type": "string"
+        },
+        "ran_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The footer: the workflow's or agent's name (left out when the title already says it), what the run cost, when it ended."
+    }
+  },
+  "definitions": {
+    "tone": {
+      "enum": [
+        "good",
+        "warn",
+        "bad",
+        "plain"
+      ]
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "label",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "score"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "value": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "description": "One big number out of a maximum (100 when max is left out), such as 70 / 100."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "stats"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "value": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "change": {
+                    "type": "string"
+                  },
+                  "tone": {
+                    "enum": [
+                      "good",
+                      "warn",
+                      "bad",
+                      "plain"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Up to three headline numbers. value is already written as it should read; change is a short text such as -18%."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "tally"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "value",
+                  "tone"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "value": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "tone": {
+                    "enum": [
+                      "good",
+                      "warn",
+                      "bad",
+                      "plain"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Counts by tone, such as 16 passed, 7 warnings, 2 failed."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "label",
+            "value",
+            "of"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "meter"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "value": {
+              "type": "number"
+            },
+            "of": {
+              "type": "number",
+              "minimum": 0
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "One share of a whole, such as 1,026 of 1,124."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "bars"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "A short ranked list of amounts, biggest first. text is the amount as it should read."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "columns",
+            "rows"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "table"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "text"
+                      ],
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        },
+                        "sub": {
+                          "type": "string"
+                        },
+                        "tone": {
+                          "enum": [
+                            "good",
+                            "warn",
+                            "bad",
+                            "plain"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Rows of cells. A cell is a text, or an object with text, an optional sub line and an optional tone (drawn as a pill)."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "list"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "tone": {
+              "enum": [
+                "good",
+                "warn",
+                "bad",
+                "plain"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Short lines of text."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "sections"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "doc"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "sections": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "A written piece in short headed sections. Text is plain: line breaks are kept, no markup. sources are numbers into the report's sources list."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "fields"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Label and value pairs about one thing."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "label",
+            "text"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "note"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tone": {
+              "enum": [
+                "good",
+                "warn",
+                "bad",
+                "plain"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "A short remark, such as what was not found or is still needed (tone warn when left out)."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "title"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "action"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "link": {
+              "type": "object",
+              "required": [
+                "label",
+                "url"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "description": "Something the run did in another app, with an optional link to it."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "blocks"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "group"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "blocks": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/block"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Blocks drawn side by side on a wide screen and one under the other on a phone."
+        }
+      ]
+    }
+  },
+  "$id": "https://unpkg.com/@fetch-hive/open-report/schema.json"
+}

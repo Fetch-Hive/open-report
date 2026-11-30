@@ -1,4 +1,4 @@
 node_modules
 dist
-schema.json
+/schema.json
 examples/open-report.js
