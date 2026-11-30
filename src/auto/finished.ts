@@ -21,6 +21,17 @@ const MORE_ROWS = 50;
 const SUMMARY_MAX = 320;
 const CELL_MAX = 160;
 const SUB_MAX = 240;
+// A column that ranks the rows: the row with the most (or, for a rank, the least) is the top pick.
+const PICK_LABEL = /score|rating|\bfit\b|relevance|confidence|match|quality|volume|traffic|clicks|visits|mentions|visibility|votes|downloads|stars|revenue|sales|impressions|citations|followers|likes|views|population|\brank\b|position/i;
+const LOW_IS_BEST = /\brank\b|position/i;
+const NUMBER_FORMATS = ["number", "percent", "currency", "integer"];
+// Tones from worst to best, for putting what needs fixing first.
+const TONE_ORDER: Record<string, number> = { bad: 0, warn: 1 };
+// How a count of a check result reads in a sentence: "2 failed", "3 warnings".
+const RESULT_WORDS: Record<string, [string, string]> = {
+  fail: ["failed", "failed"], failed: ["failed", "failed"], error: ["error", "errors"], warning: ["warning", "warnings"], warn: ["warning", "warnings"],
+  issue: ["issue", "issues"], problem: ["problem", "problems"], critical: ["critical", "critical"], invalid: ["invalid", "invalid"],
+};
 // Scraped text often arrives with its HTML escapes still in it ("Grab &amp; Skip").
 const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'", "&#39;": "'", "&#x27;": "'", "&nbsp;": " " };
 const ENTITY = /&(?:amp|lt|gt|quot|apos|nbsp|#39|#x27);/g;
@@ -216,6 +227,11 @@ function labelText(value: unknown): string | null {
   return chars[0].toUpperCase() + chars.slice(1).join("");
 }
 
+// "Search volume" reads "search volume" inside a sentence; "CTR" stays as it is.
+function lowerFirst(label: string): string {
+  return /^\p{Lu}\p{Ll}/u.test(label) ? label.replace(/^\p{Lu}/u, (c) => c.toLowerCase()) : label;
+}
+
 function readable(shown: string): string {
   return ENUM_VALUE.test(shown) && len(shown) <= 32 ? labelText(shown)! : shown;
 }
@@ -262,6 +278,7 @@ class Maker {
   private pieces: Piece[] = [];
   private sentences: string[] = [];
   private counts: [number, string][] = [];
+  private pick: Obj | null = null;
   private document: { title: string | null; summary: string | null } | null = null;
   private summary: string | null = null;
 
@@ -276,6 +293,8 @@ class Maker {
       if (this.root.includes("```") || lstrip(this.root).startsWith("<")) return null;
       this.pieces.push({ kind: "text", title: null, body: this.root, first: true });
     }
+    this.worstFirst();
+    this.pick = this.document ? null : this.topPick();
     this.summary = this.pickSummary();
     if (this.summary === null) return null;
     const [main, rest] = this.layOut();
@@ -466,7 +485,7 @@ class Maker {
     let sub = columns.find((column) => column.hidden && column.format === "text" && this.longText(column, rows)) ?? null;
     if (sub === null && shown.length >= 3) sub = shown.slice(1).find((column) => column.format === "text" && this.longText(column, rows)) ?? null;
     if (sub) shown = without(shown, [sub]);
-    this.pieces.push({ kind: "table", title, columns: shown, sub, rows: rows.slice(0, MORE_ROWS), total: rows.length, charted, rows_path: block.rows_path });
+    this.pieces.push({ kind: "table", title, columns: shown, sub, rows: rows.slice(0, MORE_ROWS), all: rows, total: rows.length, charted, rows_path: block.rows_path });
   }
 
   // ---- the sentence at the top ----
@@ -497,8 +516,124 @@ class Maker {
     return sentence;
   }
 
+  // "Highest score: Acme (92). 12 companies in all." or "2 failed and 5 warnings in 33 checks. First to fix: Title tag."
+  private foundSummary(): string | null {
+    const tally = this.pieces.find((piece) => piece.kind === "bars" && piece.counted && piece.items.some((item: Obj) => item.tone));
+    if (tally) {
+      const total = tally.items.reduce((sum: number, item: Obj) => sum + (numeric(item.value) ?? 0), 0);
+      let issues = tally.items.filter((item: Obj) => item.tone === "bad").concat(tally.items.filter((item: Obj) => item.tone === "warn"));
+      // Not a check (leads qualified or rejected, orders shipped or late): say the biggest groups.
+      if (!issues.some((item: Obj) => RESULT_WORDS[String(item.label).toLowerCase()])) issues = tally.items.slice(0, 3);
+      const words = issues.slice(0, 2).map((item: Obj) => {
+        const word = String(item.label).toLowerCase();
+        const forms = RESULT_WORDS[word];
+        return `${grouped(item.value)} ${forms ? forms[item.value === 1 ? 0 : 1] : word}`;
+      });
+      const counted = this.counts.find(([size]) => size === total);
+      const of = counted ? `in ${grouped(total)} ${String(counted[1]).toLowerCase()}` : `out of ${grouped(total)}`;
+      const head = words.length === 0 ? `Nothing to fix ${of.replace(/^out of/, "in")}.` : `${sentenceOf(words)} ${of}.`;
+      const fix = words.length > 0 ? this.firstToFix() : null;
+      return clip(fix ? `${head.slice(0, -1)}. First to fix: ${fix}.` : head, SUMMARY_MAX);
+    }
+    if (this.pick) {
+      const [size, title] = this.counts.find(([, name]) => name === this.pick!.noun) ?? [this.pick.of, this.pick.noun];
+      const all = size > 1 ? ` ${grouped(size)} ${String(title).toLowerCase()} in all.` : "";
+      return clip(`${this.pick.label}: ${this.pick.title} (${this.pick.value}).${all}`, SUMMARY_MAX);
+    }
+    return null;
+  }
+
+  // The name of the first row a check table marks as failed.
+  private firstToFix(): string | null {
+    for (const piece of this.pieces) {
+      if (piece.kind !== "table") continue;
+      const badge = piece.columns.find((column: Obj) => column.badge);
+      if (!badge || !this.checks(piece, badge)) continue;
+      const row = piece.rows.find(([, value]: Row) => this.toneOf(badge, value) === "bad") ?? piece.rows.find(([, value]: Row) => this.toneOf(badge, value) === "warn");
+      if (!row) continue;
+      const name = this.nameOf(piece.columns[0], row);
+      if (name !== null) return name;
+    }
+    return null;
+  }
+
+  // A row's name as a sentence can say it: words, not a number, a date or a result word.
+  private nameOf(column: Obj, [key, row]: Row): string | null {
+    if (column.format !== "text") return null;
+    const name = formatted(column.key ? key : at(row, column.path), column.format, column.currency_code);
+    if (name === null || len(name) > 80 || !/\p{L}/u.test(name) || TONE_WORDS[name.toLowerCase()] || /^\d{1,2} \p{L}{3} \d{4}/u.test(name)) return null;
+    return readable(name);
+  }
+
+  // A table of check results: some row failed, gave an error or a warning. A list of leads with some rejected is not one.
+  private checks(piece: Piece, column: Obj): boolean {
+    return piece.all.some(([, row]: Row) => {
+      const shown = formatted(at(row, column.path), column.format, column.currency_code);
+      return shown !== null && /^(?:fail(?:ed)?|error|warn(?:ing)?|critical)$/i.test(shown);
+    });
+  }
+
+  private toneOf(column: Obj, row: Json): string {
+    const shown = formatted(at(row, column.path), column.format, column.currency_code);
+    return shown === null ? "plain" : (TONE_WORDS[shown.toLowerCase()] ?? "plain");
+  }
+
+  // A check table lists what failed first, then the warnings, then the rest, each in its own order.
+  private worstFirst() {
+    for (const piece of this.pieces) {
+      if (piece.kind !== "table") continue;
+      const badge = piece.columns.find((column: Obj) => column.badge);
+      if (!badge || !this.checks(piece, badge)) continue;
+      const rank = (row: Row) => TONE_ORDER[this.toneOf(badge, row[1])] ?? 2;
+      const ordered = piece.all.map((row: Row, index: number) => [row, index] as const).sort((a: readonly [Row, number], b: readonly [Row, number]) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([row]: readonly [Row, number]) => row);
+      piece.all = ordered;
+      piece.rows = ordered.slice(0, MORE_ROWS);
+    }
+  }
+
+  // The row a shortlist ranks first: the most of its main measure (the least, for a rank).
+  private topPick(): Obj | null {
+    // A check card leads with what failed, not with its best part.
+    if (this.pieces.some((piece) => piece.kind === "bars" && piece.counted && piece.items.some((item: Obj) => item.tone))) return null;
+    const tables = this.pieces.filter((piece) => piece.kind === "table");
+    if (tables.some((piece) => piece.columns.some((column: Obj) => column.badge && piece.all.some(([, row]: Row) => this.toneOf(column, row) !== "plain")))) return null;
+    const table = tables.find((piece) => !piece.details && piece.total >= 3);
+    if (!table) return null;
+    const name = table.columns[0];
+    const measure = table.columns.slice(1).find((column: Obj) => NUMBER_FORMATS.includes(column.format) && PICK_LABEL.test(String(column.label ?? "")));
+    if (!name || !measure) return null;
+    const values = table.all.map(([, row]: Row) => numeric(at(row, measure.path)));
+    const found = values.filter((value: number | null) => value !== null);
+    if (found.length < table.all.length * 0.8 || new Set(found).size < 2) return null;
+    const low = LOW_IS_BEST.test(String(measure.label));
+    let best = -1;
+    values.forEach((value: number | null, index: number) => {
+      if (value !== null && (best < 0 || (low ? value < values[best]! : value > values[best]!))) best = index;
+    });
+    const [key, row] = table.all[best] as Row;
+    const title = this.nameOf(name, [key, row]);
+    const value = formatted(at(row, measure.path), measure.format, measure.currency_code);
+    if (title === null || value === null) return null;
+    const facts = table.columns
+      .filter((column: Obj) => column !== name && column !== measure)
+      .flatMap((column: Obj) => {
+        const shown = formatted(at(row, column.path), column.format, column.currency_code);
+        return shown === null || len(shown) > 40 || technical(column.label, shown) ? [] : [{ label: clip(String(column.label ?? ""), 40), value: column.badge ? labelText(shown)! : readable(shown) }];
+      })
+      .filter((fact: Obj) => fact.label !== "")
+      .slice(0, 3);
+    const sub = table.sub ? clip(flat(show(at(row, table.sub.path))), SUB_MAX) : null;
+    // The list already starts with the top pick: the card shows it once, as the highlight.
+    if (best === 0) table.picked = true;
+    const said = lowerFirst(String(measure.label));
+    const label = low ? `Top ${said}` : `Highest ${said}`;
+    return { label, title, value, facts, sub, of: table.total, noun: table.title ?? countedAs(name) };
+  }
+
   // "12 results and 5 competitors. Visibility score 62, mentions 14."
   private countedSummary(): string | null {
+    const found = this.foundSummary();
+    if (found !== null) return found;
     const lists = uniq(this.counts)
       .slice(0, 3)
       .map(([size, title]) => `${grouped(size)} ${size === 1 ? one(title.toLowerCase()) : title.toLowerCase()}`);
@@ -536,6 +671,7 @@ class Maker {
         (stat) => !((sizes.some((size) => size === stat.raw) && COUNT_LABEL.test(stat.label)) || named.some(([size, name]) => size === (stat.raw ?? undefined) && name === stat.label.toLowerCase())),
       );
     }
+    if (this.pick) main.push(compactObj({ type: "highlight", label: this.pick.label, title: this.pick.title, value: this.pick.value, sub: this.pick.sub, facts: this.pick.facts.length > 0 ? this.pick.facts : null }));
     const stats = this.stats.map((stat) => ({ label: stat.label, value: stat.value }));
     if (stats.length > 0) main.push({ type: "stats", items: stats.slice(0, VISIBLE_STATS) });
     const extras = [...stats.slice(VISIBLE_STATS), ...this.extras];
@@ -611,7 +747,7 @@ class Maker {
     const full = this.gridOf(piece, piece.columns.slice(0, MORE_COLUMNS), piece.rows);
     let front = piece.columns.slice(0, piece.sub ? MAIN_COLUMNS - 1 : MAIN_COLUMNS);
     if (this.narrow(piece)) front = piece.columns.slice(0, MORE_COLUMNS);
-    const shown = this.gridOf(piece, front, piece.rows.slice(0, VISIBLE_ROWS));
+    const shown = this.gridOf(piece, front, piece.rows.slice(piece.picked ? 1 : 0, VISIBLE_ROWS + (piece.picked ? 1 : 0)));
     if (shown === null) return [null, full];
     // "Show more" puts the whole table in the place of the card's table.
     return standIn(shown, full);

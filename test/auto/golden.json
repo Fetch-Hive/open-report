@@ -14750,7 +14750,7 @@
    "version": 2,
    "kind": "check",
    "title": "A JSON object stored as a string",
-   "summary": "3 checks.",
+   "summary": "1 failed in 3 checks. First to fix: Meta description.",
    "blocks": [
     {
      "type": "stats",
@@ -14790,17 +14790,17 @@
      ],
      "rows": [
       [
-       "Title tag",
-       {
-        "text": "Pass",
-        "tone": "good"
-       }
-      ],
-      [
        "Meta description",
        {
         "text": "Fail",
         "tone": "bad"
+       }
+      ],
+      [
+       "Title tag",
+       {
+        "text": "Pass",
+        "tone": "good"
        }
       ],
       [
@@ -16811,8 +16811,28 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Records with nested objects and nested lists",
-   "summary": "3 companies.",
+   "summary": "Highest score fit: Northwind Traders (8). 3 companies in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest score fit",
+     "title": "Northwind Traders",
+     "value": "8",
+     "facts": [
+      {
+       "label": "Contact name",
+       "value": "Ana Ruiz"
+      },
+      {
+       "label": "Contact email",
+       "value": "ana@northwind.example"
+      },
+      {
+       "label": "Score intent",
+       "value": "6"
+      }
+     ]
+    },
     {
      "type": "table",
      "columns": [
@@ -16823,13 +16843,6 @@
       "Score intent"
      ],
      "rows": [
-      [
-       "Northwind Traders",
-       "Ana Ruiz",
-       "ana@northwind.example",
-       "8",
-       "6"
-      ],
       [
        "Globex",
        "Li Wei",
@@ -16844,9 +16857,49 @@
        "7",
        "-"
       ]
-     ]
+     ],
+     "id": "bnqkchj"
     }
-   ]
+   ],
+   "more": {
+    "label": "Show more",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Company",
+       "Contact name",
+       "Contact email",
+       "Score fit",
+       "Score intent"
+      ],
+      "rows": [
+       [
+        "Northwind Traders",
+        "Ana Ruiz",
+        "ana@northwind.example",
+        "8",
+        "6"
+       ],
+       [
+        "Globex",
+        "Li Wei",
+        "li@globex.example",
+        "5",
+        "9"
+       ],
+       [
+        "Initech",
+        "-",
+        "-",
+        "7",
+        "-"
+       ]
+      ],
+      "replaces": "bnqkchj"
+     }
+    ]
+   }
   }
  },
  "out_rv48_an_object_used_as_a_map_data_in_the_keys": {
@@ -21648,8 +21701,20 @@
    "version": 2,
    "kind": "shortlist",
    "title": "A list under one wrapper key: result",
-   "summary": "4 keywords.",
+   "summary": "Highest volume: coffee subscription (9,900). 4 keywords in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest volume",
+     "title": "coffee subscription",
+     "value": "9,900",
+     "facts": [
+      {
+       "label": "Difficulty",
+       "value": "41"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -21672,11 +21737,6 @@
      ],
      "rows": [
       [
-       "coffee subscription",
-       "9,900",
-       "41"
-      ],
-      [
        "coffee beans online",
        "6,600",
        "55"
@@ -21691,9 +21751,46 @@
        "880",
        "19"
       ]
-     ]
+     ],
+     "id": "b19di4p6"
     }
-   ]
+   ],
+   "more": {
+    "label": "Show more",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Keyword",
+       "Volume",
+       "Difficulty"
+      ],
+      "rows": [
+       [
+        "coffee subscription",
+        "9,900",
+        "41"
+       ],
+       [
+        "coffee beans online",
+        "6,600",
+        "55"
+       ],
+       [
+        "decaf coffee beans",
+        "2,400",
+        "28"
+       ],
+       [
+        "office coffee delivery",
+        "880",
+        "19"
+       ]
+      ],
+      "replaces": "b19di4p6"
+     }
+    ]
+   }
   }
  },
  "out_rv66_api_style_envelope_data_meta_and_pagination": {
@@ -22935,8 +23032,20 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Emoji and symbols",
-   "summary": "3 items.",
+   "summary": "Highest votes: Launch 🚀 (42). 3 items in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest votes",
+     "title": "Launch 🚀",
+     "value": "42",
+     "facts": [
+      {
+       "label": "Trend",
+       "value": "📈"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -22956,11 +23065,6 @@
      ],
      "rows": [
       [
-       "Launch 🚀",
-       "42",
-       "📈"
-      ],
-      [
        "Bug 🐛",
        "7",
        "📉"
@@ -22970,7 +23074,8 @@
        "19",
        "➡️"
       ]
-     ]
+     ],
+     "id": "b8ztf5b"
     }
    ],
    "more": {
@@ -22985,6 +23090,33 @@
         "value": "✅ All good"
        }
       ]
+     },
+     {
+      "type": "table",
+      "title": "Items",
+      "columns": [
+       "Name",
+       "Votes",
+       "Trend"
+      ],
+      "rows": [
+       [
+        "Launch 🚀",
+        "42",
+        "📈"
+       ],
+       [
+        "Bug 🐛",
+        "7",
+        "📉"
+       ],
+       [
+        "Idea 💡",
+        "19",
+        "➡️"
+       ]
+      ],
+      "replaces": "b8ztf5b"
      },
      {
       "type": "fields",
@@ -23925,8 +24057,20 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Nested sections, each with its own list",
-   "summary": "3 sales top products and 3 support by priority.",
+   "summary": "Highest revenue: House blend (2,380). 3 sales top products in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest revenue",
+     "title": "House blend",
+     "value": "2,380",
+     "facts": [
+      {
+       "label": "Units",
+       "value": "140"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -23954,11 +24098,6 @@
      ],
      "rows": [
       [
-       "House blend",
-       "140",
-       "2,380"
-      ],
-      [
        "Decaf",
        "61",
        "1,037"
@@ -23968,7 +24107,8 @@
        "98",
        "1,764"
       ]
-     ]
+     ],
+     "id": "b7g58mj"
     },
     {
      "type": "bars",
@@ -24004,6 +24144,33 @@
         "value": "38"
        }
       ]
+     },
+     {
+      "type": "table",
+      "title": "Sales top products",
+      "columns": [
+       "Product",
+       "Units",
+       "Revenue"
+      ],
+      "rows": [
+       [
+        "House blend",
+        "140",
+        "2,380"
+       ],
+       [
+        "Decaf",
+        "61",
+        "1,037"
+       ],
+       [
+        "Espresso roast",
+        "98",
+        "1,764"
+       ]
+      ],
+      "replaces": "b7g58mj"
      },
      {
       "type": "fields",
@@ -24383,7 +24550,7 @@
    "version": 2,
    "kind": "check",
    "title": "Agent reply: lead research as JSON text, as stored",
-   "summary": "6 leads.",
+   "summary": "4 qualified and 2 rejected in 6 leads.",
    "blocks": [
     {
      "type": "stats",
@@ -30288,8 +30455,29 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Crates search",
-   "summary": "6 crates.",
+   "summary": "Highest downloads: serde (1,806,928,662). 6 crates in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest downloads",
+     "title": "serde",
+     "value": "1,806,928,662",
+     "sub": "A generic serialization/deserialization framework",
+     "facts": [
+      {
+       "label": "Recent downloads",
+       "value": "473,371,866"
+      },
+      {
+       "label": "Default version",
+       "value": "1.0.229"
+      },
+      {
+       "label": "Num versions",
+       "value": "316"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -30308,14 +30496,6 @@
       "Recent downloads"
      ],
      "rows": [
-      [
-       {
-        "text": "serde",
-        "sub": "A generic serialization/deserialization framework"
-       },
-       "1,806,928,662",
-       "473,371,866"
-      ],
       [
        {
         "text": "serde-saphyr",
@@ -30347,6 +30527,14 @@
        },
        "5,412,197",
        "1,226,565"
+      ],
+      [
+       {
+        "text": "Serde toon format",
+        "sub": "Serde-compatible TOON v4.1 encoder/decoder"
+       },
+       "448,989",
+       "297,353"
       ]
      ],
      "id": "b1kqvcft"
@@ -36348,8 +36536,29 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Crates versions",
-   "summary": "5 versions.",
+   "summary": "Highest downloads: Flexible concrete Error type built on std::error::Error (221,814,603). 5 versions in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest downloads",
+     "title": "Flexible concrete Error type built on std::error::Error",
+     "value": "221,814,603",
+     "sub": "/api/v1/crates/anyhow/1.0.102/dependencies",
+     "facts": [
+      {
+       "label": "Num",
+       "value": "1.0.102"
+      },
+      {
+       "label": "Dl path",
+       "value": "/api/v1/crates/anyhow/1.0.102/download"
+      },
+      {
+       "label": "Readme path",
+       "value": "/api/v1/crates/anyhow/1.0.102/readme"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -37294,8 +37503,20 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Datamuse means",
-   "summary": "15 words.",
+   "summary": "Highest score: pipeline (25,000). 15 words in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest score",
+     "title": "pipeline",
+     "value": "25,000",
+     "facts": [
+      {
+       "label": "Tags",
+       "value": "n, v, results_type:primary_rel"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -37314,11 +37535,6 @@
      ],
      "rows": [
       [
-       "pipeline",
-       "25,000",
-       "n, v, results_type:primary_rel"
-      ],
-      [
        "sequence",
        "24,999",
        "n, v"
@@ -37336,6 +37552,11 @@
       [
        "process",
        "24,996",
+       "n"
+      ],
+      [
+       "procedure",
+       "24,995",
        "n"
       ]
      ],
@@ -37640,8 +37861,20 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Datamuse rhymes",
-   "summary": "15 words.",
+   "summary": "Highest score: snort (61,046). 15 words in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest score",
+     "title": "snort",
+     "value": "61,046",
+     "facts": [
+      {
+       "label": "Num syllables",
+       "value": "1"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -37659,11 +37892,6 @@
       "Num syllables"
      ],
      "rows": [
-      [
-       "snort",
-       "61,046",
-       "1"
-      ],
       [
        "support",
        "51,065",
@@ -37683,6 +37911,11 @@
        "court",
        "26,069",
        "1"
+      ],
+      [
+       "distort",
+       "26,035",
+       "2"
       ]
      ],
      "id": "b18ryp1l"
@@ -42343,8 +42576,24 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Dummy comments",
-   "summary": "10 comments.",
+   "summary": "Highest likes: You are showing excellent understanding! (5). 10 comments in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest likes",
+     "title": "You are showing excellent understanding!",
+     "value": "5",
+     "facts": [
+      {
+       "label": "User username",
+       "value": "danielt"
+      },
+      {
+       "label": "User full name",
+       "value": "Daniel Taylor"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -43217,8 +43466,25 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Dummy posts",
-   "summary": "10 posts.",
+   "summary": "Highest reactions likes: Dave watched as the forest burned up on the hill. (1,448). 10 posts in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest reactions likes",
+     "title": "Dave watched as the forest burned up on the hill.",
+     "value": "1,448",
+     "sub": "Dave watched as the forest burned up on the hill, only a few miles from her house. The car had been hastily packed and Marta was inside trying to round up the last of the pets. Dave went through his mental list of the most important…",
+     "facts": [
+      {
+       "label": "Reactions dislikes",
+       "value": "39"
+      },
+      {
+       "label": "Views",
+       "value": "4,152"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -60333,8 +60599,28 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Musicbrainz",
-   "summary": "5 artists.",
+   "summary": "Highest score: Radiohead (100). 5 artists in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest score",
+     "title": "Radiohead",
+     "value": "100",
+     "facts": [
+      {
+       "label": "Type",
+       "value": "Group"
+      },
+      {
+       "label": "Sort name",
+       "value": "Radiohead"
+      },
+      {
+       "label": "Country",
+       "value": "GB"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -60356,24 +60642,9 @@
       "Type",
       "Score",
       "Sort name",
-      "Country",
       "Area type"
      ],
      "rows": [
-      [
-       "Radiohead",
-       {
-        "text": "Group",
-        "tone": "plain"
-       },
-       "100",
-       "Radiohead",
-       "GB",
-       {
-        "text": "Country",
-        "tone": "plain"
-       }
-      ],
       [
        "On a Friday",
        {
@@ -60382,7 +60653,6 @@
        },
        "64",
        "On a Friday",
-       "-",
        {
         "text": "City",
         "tone": "plain"
@@ -60393,7 +60663,6 @@
        "-",
        "62",
        "radiohead 3",
-       "-",
        "-"
       ],
       [
@@ -60401,7 +60670,6 @@
        "-",
        "62",
        "Radiohead, DJ",
-       "-",
        "-"
       ],
       [
@@ -60409,15 +60677,82 @@
        "-",
        "62",
        "Radiohead 2",
-       "-",
        "-"
       ]
-     ]
+     ],
+     "id": "b1be6ow"
     }
    ],
    "more": {
     "label": "Show more",
     "blocks": [
+     {
+      "type": "table",
+      "title": "Artists",
+      "columns": [
+       "Name",
+       "Type",
+       "Score",
+       "Sort name",
+       "Country",
+       "Area type"
+      ],
+      "rows": [
+       [
+        "Radiohead",
+        {
+         "text": "Group",
+         "tone": "plain"
+        },
+        "100",
+        "Radiohead",
+        "GB",
+        {
+         "text": "Country",
+         "tone": "plain"
+        }
+       ],
+       [
+        "On a Friday",
+        {
+         "text": "Group",
+         "tone": "plain"
+        },
+        "64",
+        "On a Friday",
+        "-",
+        {
+         "text": "City",
+         "tone": "plain"
+        }
+       ],
+       [
+        "radiohead 3",
+        "-",
+        "62",
+        "radiohead 3",
+        "-",
+        "-"
+       ],
+       [
+        "DJ Radiohead",
+        "-",
+        "62",
+        "Radiohead, DJ",
+        "-",
+        "-"
+       ],
+       [
+        "Radiohead 2",
+        "-",
+        "62",
+        "Radiohead 2",
+        "-",
+        "-"
+       ]
+      ],
+      "replaces": "b1be6ow"
+     },
      {
       "type": "fields",
       "items": [
@@ -159251,7 +159586,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 002",
-   "summary": "10 dates.",
+   "summary": "4 errors and 1 failed out of 9.",
    "blocks": [
     {
      "type": "stats",
@@ -159336,22 +159671,19 @@
       ],
       [
        {
-        "text": "15 Oct 2026",
-        "sub": "Quartz Orbit juniper kettle quartz indigo river. Kettle kettle bravo lumen juniper kettle. quartz Indigo indigo coffee orbit lumen river."
+        "text": "18 Sep 2026",
+        "sub": "Delta Orbit orbit juniper north bravo orbit. Bravo echo harbour bravo indigo echo. orbit Meadow juniper river bravo echo orbit."
        },
        "3",
        "Yes"
       ],
       [
-       {
-        "text": "16 Jul 2026",
-        "sub": "Delta Alpha indigo delta meadow delta meadow. Kettle bravo north harbour pine bravo. coffee Juniper indigo alpha juniper pine pine."
-       },
-       "31",
-       "Yes"
+       "5 Mar 2026",
+       "83",
+       "No"
       ]
      ],
-     "id": "b1gltsa8"
+     "id": "b1nbfd6d"
     }
    ],
    "more": {
@@ -159412,45 +159744,6 @@
        ],
        [
         {
-         "text": "15 Oct 2026",
-         "sub": "Quartz Orbit juniper kettle quartz indigo river. Kettle kettle bravo lumen juniper kettle. quartz Indigo indigo coffee orbit lumen river."
-        },
-        "3",
-        "Yes",
-        "1,152",
-        "Orbit north orbit quartz coffee bravo bravo.",
-        {
-         "text": "Pass",
-         "tone": "good"
-        }
-       ],
-       [
-        {
-         "text": "16 Jul 2026",
-         "sub": "Delta Alpha indigo delta meadow delta meadow. Kettle bravo north harbour pine bravo. coffee Juniper indigo alpha juniper pine pine."
-        },
-        "31",
-        "Yes",
-        "2,641",
-        "Echo orbit river harbour river harbour bravo.",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        }
-       ],
-       [
-        {
-         "text": "18 May 2026",
-         "sub": "Alpha Pine pine echo echo alpha kettle. Bravo pine meadow bravo harbour meadow. quartz Echo kettle pine indigo meadow kettle."
-        },
-        "31",
-        "-",
-        "153",
-        "Meadow coffee echo quartz.",
-        "-"
-       ],
-       [
-        {
          "text": "18 Sep 2026",
          "sub": "Delta Orbit orbit juniper north bravo orbit. Bravo echo harbour bravo indigo echo. orbit Meadow juniper river bravo echo orbit."
         },
@@ -159472,6 +159765,20 @@
         {
          "text": "Error",
          "tone": "bad"
+        }
+       ],
+       [
+        {
+         "text": "16 Jul 2026",
+         "sub": "Delta Alpha indigo delta meadow delta meadow. Kettle bravo north harbour pine bravo. coffee Juniper indigo alpha juniper pine pine."
+        },
+        "31",
+        "Yes",
+        "2,641",
+        "Echo orbit river harbour river harbour bravo.",
+        {
+         "text": "Pending",
+         "tone": "warn"
         }
        ],
        [
@@ -159501,9 +159808,34 @@
          "text": "Pending",
          "tone": "warn"
         }
+       ],
+       [
+        {
+         "text": "15 Oct 2026",
+         "sub": "Quartz Orbit juniper kettle quartz indigo river. Kettle kettle bravo lumen juniper kettle. quartz Indigo indigo coffee orbit lumen river."
+        },
+        "3",
+        "Yes",
+        "1,152",
+        "Orbit north orbit quartz coffee bravo bravo.",
+        {
+         "text": "Pass",
+         "tone": "good"
+        }
+       ],
+       [
+        {
+         "text": "18 May 2026",
+         "sub": "Alpha Pine pine echo echo alpha kettle. Bravo pine meadow bravo harbour meadow. quartz Echo kettle pine indigo meadow kettle."
+        },
+        "31",
+        "-",
+        "153",
+        "Meadow coffee echo quartz.",
+        "-"
        ]
       ],
-      "replaces": "b1gltsa8"
+      "replaces": "b1nbfd6d"
      }
     ]
    }
@@ -160667,7 +160999,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 004",
-   "summary": "27 results.",
+   "summary": "4 errors and 2 failed out of 26. First to fix: Coffee Lumen.",
    "blocks": [
     {
      "type": "tally",
@@ -160715,58 +161047,61 @@
      "rows": [
       [
        {
-        "text": "Quartz Bravo",
-        "sub": "delta indigo bravo river north delta kettle north orbit delta harbour delta kettle bravo indigo orbit north quartz orbit juniper coffee indigo quartz alpha juniper alpha indigo harbour quartz coffee orbit indigo echo alpha coffee kettle…"
+        "text": "Coffee Lumen",
+        "sub": "river juniper pine pine alpha kettle harbour coffee echo alpha alpha lumen kettle coffee quartz alpha bravo delta bravo quartz quartz bravo kettle alpha river echo juniper river echo juniper quartz pine indigo pine juniper kettle bravo…"
        },
        {
-        "text": "Pending",
-        "tone": "warn"
+        "text": "Error",
+        "tone": "bad"
        },
-       "North kettle kettle pine bravo coffee."
+       "North indigo juniper coffee kettle meadow bravo."
       ],
       [
        {
-        "text": "Kettle Juniper",
-        "sub": "bravo kettle quartz indigo orbit north bravo indigo north orbit juniper juniper pine meadow river coffee pine pine bravo kettle bravo bravo bravo coffee quartz orbit kettle lumen pine meadow pine echo river river pine quartz bravo juniper…"
+        "text": "North Echo",
+        "sub": "quartz indigo river juniper orbit lumen meadow coffee meadow alpha lumen delta delta indigo river pine quartz indigo indigo orbit juniper delta delta orbit harbour lumen north echo echo river orbit kettle coffee alpha lumen pine river…"
        },
        {
-        "text": "Warning",
-        "tone": "warn"
+        "text": "Error",
+        "tone": "bad"
        },
-       "Coffee river kettle meadow orbit kettle lumen lumen echo harbour harbour."
+       "Meadow river echo echo lumen indigo juniper indigo north north."
       ],
       [
        {
-        "text": "Lumen Coffee",
-        "sub": "alpha alpha indigo juniper bravo bravo bravo juniper river indigo quartz indigo meadow alpha kettle pine echo echo pine delta harbour echo coffee pine coffee juniper kettle quartz pine coffee lumen orbit meadow echo orbit kettle pine pine…"
+        "text": "Meadow Juniper",
+        "sub": "quartz alpha orbit indigo meadow juniper quartz north delta indigo pine pine alpha harbour quartz echo orbit alpha alpha indigo juniper north quartz pine indigo coffee juniper north juniper bravo juniper coffee pine meadow pine bravo…"
        },
        {
-        "text": "Pending",
-        "tone": "warn"
+        "text": "Fail",
+        "tone": "bad"
        },
-       "Bravo lumen quartz echo."
+       "Quartz alpha lumen echo lumen indigo orbit harbour echo bravo."
       ],
       [
        {
-        "text": "Juniper Pine",
-        "sub": "river pine bravo quartz juniper kettle lumen pine north pine orbit quartz indigo juniper north lumen bravo juniper kettle echo lumen indigo echo kettle echo harbour delta coffee meadow echo delta river juniper juniper pine river river bravo"
+        "text": "Echo Kettle",
+        "sub": "orbit lumen pine pine quartz harbour pine meadow pine lumen river meadow bravo meadow quartz lumen meadow meadow pine lumen orbit pine bravo meadow indigo lumen lumen north delta harbour north alpha pine indigo river alpha kettle pine…"
        },
        {
-        "text": "Ok",
-        "tone": "good"
+        "text": "Error",
+        "tone": "bad"
        },
-       "Kettle kettle echo pine lumen lumen."
+       "Lumen quartz alpha delta bravo lumen bravo bravo quartz kettle bravo pine."
       ],
       [
-       "Orbit Alpha",
        {
-        "text": "Done",
-        "tone": "plain"
+        "text": "Kettle Alpha",
+        "sub": "bravo echo delta delta quartz alpha alpha alpha juniper quartz meadow coffee pine north kettle meadow kettle river north echo delta meadow river kettle kettle kettle coffee quartz delta quartz kettle north alpha quartz meadow bravo delta…"
        },
-       "Juniper harbour alpha pine indigo quartz."
+       {
+        "text": "Error",
+        "tone": "bad"
+       },
+       "Echo indigo harbour bravo."
       ]
      ],
-     "id": "bsq9wuv"
+     "id": "bdy0v36"
     }
    ],
    "more": {
@@ -160783,6 +161118,90 @@
        "Change"
       ],
       "rows": [
+       [
+        {
+         "text": "Coffee Lumen",
+         "sub": "river juniper pine pine alpha kettle harbour coffee echo alpha alpha lumen kettle coffee quartz alpha bravo delta bravo quartz quartz bravo kettle alpha river echo juniper river echo juniper quartz pine indigo pine juniper kettle bravo…"
+        },
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "North indigo juniper coffee kettle meadow bravo.",
+        "20 Aug 2026",
+        "pine@bravo.example",
+        "-"
+       ],
+       [
+        {
+         "text": "North Echo",
+         "sub": "quartz indigo river juniper orbit lumen meadow coffee meadow alpha lumen delta delta indigo river pine quartz indigo indigo orbit juniper delta delta orbit harbour lumen north echo echo river orbit kettle coffee alpha lumen pine river…"
+        },
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "Meadow river echo echo lumen indigo juniper indigo north north.",
+        "17 Mar 2026",
+        "juniper@indigo.example",
+        "50.5%"
+       ],
+       [
+        {
+         "text": "Meadow Juniper",
+         "sub": "quartz alpha orbit indigo meadow juniper quartz north delta indigo pine pine alpha harbour quartz echo orbit alpha alpha indigo juniper north quartz pine indigo coffee juniper north juniper bravo juniper coffee pine meadow pine bravo…"
+        },
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "Quartz alpha lumen echo lumen indigo orbit harbour echo bravo.",
+        "14 May 2026",
+        "pine@alpha.example",
+        "31.7%"
+       ],
+       [
+        {
+         "text": "Echo Kettle",
+         "sub": "orbit lumen pine pine quartz harbour pine meadow pine lumen river meadow bravo meadow quartz lumen meadow meadow pine lumen orbit pine bravo meadow indigo lumen lumen north delta harbour north alpha pine indigo river alpha kettle pine…"
+        },
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "Lumen quartz alpha delta bravo lumen bravo bravo quartz kettle bravo pine.",
+        "9 Jun 2026",
+        "north@indigo.example",
+        "-"
+       ],
+       [
+        {
+         "text": "Kettle Alpha",
+         "sub": "bravo echo delta delta quartz alpha alpha alpha juniper quartz meadow coffee pine north kettle meadow kettle river north echo delta meadow river kettle kettle kettle coffee quartz delta quartz kettle north alpha quartz meadow bravo delta…"
+        },
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "Echo indigo harbour bravo.",
+        "11 Apr 2026",
+        "pine@echo.example",
+        "31.3%"
+       ],
+       [
+        {
+         "text": "North River",
+         "sub": "meadow alpha juniper juniper meadow bravo kettle kettle indigo pine bravo juniper meadow kettle delta coffee juniper indigo juniper alpha north echo harbour delta lumen alpha river north pine river orbit echo orbit quartz"
+        },
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "Echo river river indigo orbit coffee meadow juniper.",
+        "16 Jun 2026",
+        "-",
+        "53.2%"
+       ],
        [
         {
          "text": "Quartz Bravo",
@@ -160824,6 +161243,76 @@
         "6 Jun 2026",
         "juniper@river.example",
         "52.4%"
+       ],
+       [
+        {
+         "text": "Kettle Juniper",
+         "sub": "harbour delta indigo quartz echo kettle indigo coffee bravo coffee echo delta delta kettle north pine harbour harbour coffee alpha kettle kettle bravo orbit quartz bravo kettle orbit bravo delta coffee lumen river"
+        },
+        {
+         "text": "Pending",
+         "tone": "warn"
+        },
+        "Lumen river coffee meadow echo echo river quartz orbit.",
+        "10 Oct 2026",
+        "-",
+        "-"
+       ],
+       [
+        {
+         "text": "Pine Meadow",
+         "sub": "juniper coffee echo pine juniper orbit indigo river indigo kettle lumen pine meadow orbit river delta kettle quartz lumen north coffee juniper bravo coffee harbour quartz juniper orbit pine meadow delta orbit north kettle alpha bravo…"
+        },
+        {
+         "text": "Pending",
+         "tone": "warn"
+        },
+        "Juniper harbour indigo echo indigo echo north juniper.",
+        "20 Aug 2026",
+        "river@river.example",
+        "96.4%"
+       ],
+       [
+        {
+         "text": "Quartz Lumen",
+         "sub": "north delta lumen coffee delta juniper juniper orbit juniper coffee harbour kettle river harbour orbit juniper orbit meadow echo harbour indigo quartz juniper kettle pine river delta coffee river echo kettle harbour quartz delta quartz…"
+        },
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "Pine delta pine meadow indigo river indigo.",
+        "28 Nov 2026",
+        "lumen@lumen.example",
+        "15.8%"
+       ],
+       [
+        {
+         "text": "Harbour Harbour",
+         "sub": "echo juniper kettle north lumen lumen juniper delta bravo indigo pine harbour alpha indigo coffee coffee north river quartz coffee echo delta coffee bravo bravo indigo river lumen meadow bravo juniper north echo river lumen kettle harbour…"
+        },
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "Kettle coffee kettle.",
+        "22 Sep 2026",
+        "orbit@harbour.example",
+        "34.4%"
+       ],
+       [
+        {
+         "text": "Alpha Harbour",
+         "sub": "alpha lumen indigo lumen kettle orbit meadow juniper coffee north north bravo coffee alpha delta juniper alpha pine coffee river river pine delta orbit quartz alpha quartz harbour quartz lumen"
+        },
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "North quartz alpha harbour harbour kettle.",
+        "8 Jan 2026",
+        "harbour@orbit.example",
+        "36.2%"
        ],
        [
         {
@@ -160891,20 +161380,6 @@
        ],
        [
         {
-         "text": "Coffee Lumen",
-         "sub": "river juniper pine pine alpha kettle harbour coffee echo alpha alpha lumen kettle coffee quartz alpha bravo delta bravo quartz quartz bravo kettle alpha river echo juniper river echo juniper quartz pine indigo pine juniper kettle bravo…"
-        },
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "North indigo juniper coffee kettle meadow bravo.",
-        "20 Aug 2026",
-        "pine@bravo.example",
-        "-"
-       ],
-       [
-        {
          "text": "Kettle Bravo",
          "sub": "orbit meadow bravo indigo coffee kettle lumen orbit delta quartz echo kettle north coffee kettle echo north coffee quartz juniper indigo lumen juniper meadow delta bravo river quartz north lumen echo echo echo pine orbit indigo orbit kettle"
         },
@@ -160915,62 +161390,6 @@
         "-",
         "7 Dec 2026",
         "-",
-        "-"
-       ],
-       [
-        {
-         "text": "North Echo",
-         "sub": "quartz indigo river juniper orbit lumen meadow coffee meadow alpha lumen delta delta indigo river pine quartz indigo indigo orbit juniper delta delta orbit harbour lumen north echo echo river orbit kettle coffee alpha lumen pine river…"
-        },
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "Meadow river echo echo lumen indigo juniper indigo north north.",
-        "17 Mar 2026",
-        "juniper@indigo.example",
-        "50.5%"
-       ],
-       [
-        {
-         "text": "Kettle Juniper",
-         "sub": "harbour delta indigo quartz echo kettle indigo coffee bravo coffee echo delta delta kettle north pine harbour harbour coffee alpha kettle kettle bravo orbit quartz bravo kettle orbit bravo delta coffee lumen river"
-        },
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "Lumen river coffee meadow echo echo river quartz orbit.",
-        "10 Oct 2026",
-        "-",
-        "-"
-       ],
-       [
-        {
-         "text": "Meadow Juniper",
-         "sub": "quartz alpha orbit indigo meadow juniper quartz north delta indigo pine pine alpha harbour quartz echo orbit alpha alpha indigo juniper north quartz pine indigo coffee juniper north juniper bravo juniper coffee pine meadow pine bravo…"
-        },
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "Quartz alpha lumen echo lumen indigo orbit harbour echo bravo.",
-        "14 May 2026",
-        "pine@alpha.example",
-        "31.7%"
-       ],
-       [
-        {
-         "text": "Echo Kettle",
-         "sub": "orbit lumen pine pine quartz harbour pine meadow pine lumen river meadow bravo meadow quartz lumen meadow meadow pine lumen orbit pine bravo meadow indigo lumen lumen north delta harbour north alpha pine indigo river alpha kettle pine…"
-        },
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "Lumen quartz alpha delta bravo lumen bravo bravo quartz kettle bravo pine.",
-        "9 Jun 2026",
-        "north@indigo.example",
         "-"
        ],
        [
@@ -160989,20 +161408,6 @@
        ],
        [
         {
-         "text": "Pine Meadow",
-         "sub": "juniper coffee echo pine juniper orbit indigo river indigo kettle lumen pine meadow orbit river delta kettle quartz lumen north coffee juniper bravo coffee harbour quartz juniper orbit pine meadow delta orbit north kettle alpha bravo…"
-        },
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "Juniper harbour indigo echo indigo echo north juniper.",
-        "20 Aug 2026",
-        "river@river.example",
-        "96.4%"
-       ],
-       [
-        {
          "text": "Orbit Indigo",
          "sub": "bravo delta orbit kettle orbit quartz harbour north harbour lumen coffee bravo orbit north pine quartz harbour alpha harbour coffee juniper indigo indigo coffee lumen echo lumen echo quartz north echo juniper coffee harbour alpha meadow…"
         },
@@ -161014,34 +161419,6 @@
         "6 May 2026",
         "meadow@bravo.example",
         "20.7%"
-       ],
-       [
-        {
-         "text": "Kettle Alpha",
-         "sub": "bravo echo delta delta quartz alpha alpha alpha juniper quartz meadow coffee pine north kettle meadow kettle river north echo delta meadow river kettle kettle kettle coffee quartz delta quartz kettle north alpha quartz meadow bravo delta…"
-        },
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "Echo indigo harbour bravo.",
-        "11 Apr 2026",
-        "pine@echo.example",
-        "31.3%"
-       ],
-       [
-        {
-         "text": "Quartz Lumen",
-         "sub": "north delta lumen coffee delta juniper juniper orbit juniper coffee harbour kettle river harbour orbit juniper orbit meadow echo harbour indigo quartz juniper kettle pine river delta coffee river echo kettle harbour quartz delta quartz…"
-        },
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "Pine delta pine meadow indigo river indigo.",
-        "28 Nov 2026",
-        "lumen@lumen.example",
-        "15.8%"
        ],
        [
         {
@@ -161059,34 +161436,6 @@
        ],
        [
         {
-         "text": "North River",
-         "sub": "meadow alpha juniper juniper meadow bravo kettle kettle indigo pine bravo juniper meadow kettle delta coffee juniper indigo juniper alpha north echo harbour delta lumen alpha river north pine river orbit echo orbit quartz"
-        },
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "Echo river river indigo orbit coffee meadow juniper.",
-        "16 Jun 2026",
-        "-",
-        "53.2%"
-       ],
-       [
-        {
-         "text": "Harbour Harbour",
-         "sub": "echo juniper kettle north lumen lumen juniper delta bravo indigo pine harbour alpha indigo coffee coffee north river quartz coffee echo delta coffee bravo bravo indigo river lumen meadow bravo juniper north echo river lumen kettle harbour…"
-        },
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "Kettle coffee kettle.",
-        "22 Sep 2026",
-        "orbit@harbour.example",
-        "34.4%"
-       ],
-       [
-        {
          "text": "Echo Echo",
          "sub": "orbit kettle juniper coffee alpha pine bravo north kettle meadow pine bravo meadow north echo quartz indigo orbit river pine alpha orbit quartz delta orbit coffee north bravo orbit meadow bravo coffee delta kettle delta lumen coffee…"
         },
@@ -161098,20 +161447,6 @@
         "12 Dec 2026",
         "pine@harbour.example",
         "44.4%"
-       ],
-       [
-        {
-         "text": "Alpha Harbour",
-         "sub": "alpha lumen indigo lumen kettle orbit meadow juniper coffee north north bravo coffee alpha delta juniper alpha pine coffee river river pine delta orbit quartz alpha quartz harbour quartz lumen"
-        },
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "North quartz alpha harbour harbour kettle.",
-        "8 Jan 2026",
-        "harbour@orbit.example",
-        "36.2%"
        ],
        [
         {
@@ -161156,7 +161491,7 @@
         "71.0%"
        ]
       ],
-      "replaces": "bsq9wuv"
+      "replaces": "bdy0v36"
      }
     ]
    }
@@ -163020,8 +163355,28 @@
    "version": 2,
    "kind": "shortlist",
    "title": "Synthetic 010",
-   "summary": "11 results.",
+   "summary": "Highest score: Harbour Bravo (87). 11 results in all.",
    "blocks": [
+    {
+     "type": "highlight",
+     "label": "Highest score",
+     "title": "Harbour Bravo",
+     "value": "87",
+     "facts": [
+      {
+       "label": "Price",
+       "value": "$1,124"
+      },
+      {
+       "label": "Email",
+       "value": "echo@meadow.example"
+      },
+      {
+       "label": "URL",
+       "value": "pine.example/river"
+      }
+     ]
+    },
     {
      "type": "stats",
      "items": [
@@ -163516,7 +163871,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 011",
-   "summary": "17 results.",
+   "summary": "3 errors and 2 failed in 17 results. First to fix: Harbour Coffee.",
    "blocks": [
     {
      "type": "stats",
@@ -163575,28 +163930,6 @@
      ],
      "rows": [
       [
-       "Meadow Pine",
-       "2030",
-       "5 Mar 2026, 13:11",
-       {
-        "text": "Ok",
-        "tone": "good"
-       },
-       "-",
-       "2,194"
-      ],
-      [
-       "Quartz Indigo",
-       "2029",
-       "15 Apr 2026, 07:09",
-       {
-        "text": "Completed",
-        "tone": "good"
-       },
-       "$5,528",
-       "38"
-      ],
-      [
        "Harbour Coffee",
        "2020",
        "3 Apr 2026, 03:16",
@@ -163608,29 +163941,51 @@
        "-"
       ],
       [
-       "Juniper Bravo",
-       "1995",
-       "9 Jan 2026, 02:12",
+       "-",
+       "2003",
+       "-",
        {
-        "text": "Ok",
-        "tone": "good"
+        "text": "Fail",
+        "tone": "bad"
        },
-       "$2,402",
-       "4,364"
+       "$2,178",
+       "106"
       ],
       [
-       "-",
-       "-",
-       "10 May 2026, 12:51",
+       "Juniper Kettle",
+       "2028",
+       "3 Oct 2026, 18:12",
        {
-        "text": "Warning",
-        "tone": "warn"
+        "text": "Error",
+        "tone": "bad"
        },
        "-",
-       "4,944"
+       "1,878"
+      ],
+      [
+       "Indigo River",
+       "1993",
+       "24 Mar 2026, 23:47",
+       {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       "-",
+       "4,209"
+      ],
+      [
+       "Orbit Kettle",
+       "1994",
+       "3 Feb 2026, 15:26",
+       {
+        "text": "Error",
+        "tone": "bad"
+       },
+       "$1,572",
+       "601"
       ]
      ],
-     "id": "bo9k6ge"
+     "id": "bjjugil"
     }
    ],
    "more": {
@@ -163647,6 +164002,105 @@
        "Count"
       ],
       "rows": [
+       [
+        "Harbour Coffee",
+        "2020",
+        "3 Apr 2026, 03:16",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "$6,682",
+        "-"
+       ],
+       [
+        "-",
+        "2003",
+        "-",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "$2,178",
+        "106"
+       ],
+       [
+        "Juniper Kettle",
+        "2028",
+        "3 Oct 2026, 18:12",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "-",
+        "1,878"
+       ],
+       [
+        "Indigo River",
+        "1993",
+        "24 Mar 2026, 23:47",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "-",
+        "4,209"
+       ],
+       [
+        "Orbit Kettle",
+        "1994",
+        "3 Feb 2026, 15:26",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "$1,572",
+        "601"
+       ],
+       [
+        "-",
+        "-",
+        "10 May 2026, 12:51",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "-",
+        "4,944"
+       ],
+       [
+        "Juniper Quartz",
+        "1994",
+        "24 Mar 2026, 02:42",
+        {
+         "text": "Pending",
+         "tone": "warn"
+        },
+        "$2,596",
+        "1,644"
+       ],
+       [
+        "Orbit Indigo",
+        "2006",
+        "28 May 2026, 11:59",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "$8,463",
+        "4,353"
+       ],
+       [
+        "Harbour Coffee",
+        "1995",
+        "19 Mar 2026, 03:55",
+        {
+         "text": "Pending",
+         "tone": "warn"
+        },
+        "$4,434",
+        "542"
+       ],
        [
         "Meadow Pine",
         "2030",
@@ -163670,17 +164124,6 @@
         "38"
        ],
        [
-        "Harbour Coffee",
-        "2020",
-        "3 Apr 2026, 03:16",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "$6,682",
-        "-"
-       ],
-       [
         "Juniper Bravo",
         "1995",
         "9 Jan 2026, 02:12",
@@ -163690,28 +164133,6 @@
         },
         "$2,402",
         "4,364"
-       ],
-       [
-        "-",
-        "-",
-        "10 May 2026, 12:51",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "-",
-        "4,944"
-       ],
-       [
-        "-",
-        "2003",
-        "-",
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "$2,178",
-        "106"
        ],
        [
         "Alpha Delta",
@@ -163747,39 +164168,6 @@
         "187"
        ],
        [
-        "Juniper Quartz",
-        "1994",
-        "24 Mar 2026, 02:42",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "$2,596",
-        "1,644"
-       ],
-       [
-        "Juniper Kettle",
-        "2028",
-        "3 Oct 2026, 18:12",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "-",
-        "1,878"
-       ],
-       [
-        "Indigo River",
-        "1993",
-        "24 Mar 2026, 23:47",
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "-",
-        "4,209"
-       ],
-       [
         "Lumen Pine",
         "2026",
         "3 Mar 2026, 11:47",
@@ -163789,39 +164177,6 @@
         },
         "$2,587",
         "1,626"
-       ],
-       [
-        "Orbit Indigo",
-        "2006",
-        "28 May 2026, 11:59",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "$8,463",
-        "4,353"
-       ],
-       [
-        "Harbour Coffee",
-        "1995",
-        "19 Mar 2026, 03:55",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "$4,434",
-        "542"
-       ],
-       [
-        "Orbit Kettle",
-        "1994",
-        "3 Feb 2026, 15:26",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "$1,572",
-        "601"
        ],
        [
         "North Coffee",
@@ -163835,7 +164190,7 @@
         "4,061"
        ]
       ],
-      "replaces": "bo9k6ge"
+      "replaces": "bjjugil"
      }
     ]
    }
@@ -166845,7 +167200,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 021",
-   "summary": "24 counts.",
+   "summary": "3 errors and 3 failed out of 21.",
    "blocks": [
     {
      "type": "stats",
@@ -166901,44 +167256,47 @@
      ],
      "rows": [
       [
-       "-",
-       "30.46",
-       "orbit@coffee.example"
-      ],
-      [
-       {
-        "text": "1,547",
-        "sub": "Lumen indigo lumen."
-       },
-       "97.74",
-       "kettle@echo.example"
-      ],
-      [
-       {
-        "text": "4,071",
-        "sub": "River alpha meadow lumen alpha bravo."
-       },
-       "-",
-       "orbit@lumen.example"
-      ],
-      [
-       {
-        "text": "2,254",
-        "sub": "Indigo orbit pine echo."
-       },
-       "36.77",
-       "river@harbour.example"
-      ],
-      [
        {
         "text": "4,250",
         "sub": "Bravo coffee delta."
        },
        "27.35",
        "bravo@echo.example"
+      ],
+      [
+       {
+        "text": "2,146",
+        "sub": "Alpha meadow alpha lumen north meadow delta river harbour indigo river."
+       },
+       "92.71",
+       "juniper@delta.example"
+      ],
+      [
+       {
+        "text": "4,747",
+        "sub": "Bravo pine indigo pine bravo."
+       },
+       "96.15",
+       "juniper@coffee.example"
+      ],
+      [
+       {
+        "text": "786",
+        "sub": "North north meadow harbour juniper quartz harbour kettle alpha indigo delta indigo."
+       },
+       "99.19",
+       "-"
+      ],
+      [
+       {
+        "text": "2,939",
+        "sub": "Quartz quartz delta pine delta pine indigo kettle."
+       },
+       "96.87",
+       "coffee@kettle.example"
       ]
      ],
-     "id": "bb9h2f7"
+     "id": "b16ezm11"
     }
    ],
    "more": {
@@ -166955,14 +167313,82 @@
       ],
       "rows": [
        [
-        "-",
-        "30.46",
-        "orbit@coffee.example",
         {
-         "text": "Ok",
-         "tone": "good"
+         "text": "4,250",
+         "sub": "Bravo coffee delta."
         },
-        "28.6%"
+        "27.35",
+        "bravo@echo.example",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "82.2%"
+       ],
+       [
+        {
+         "text": "2,146",
+         "sub": "Alpha meadow alpha lumen north meadow delta river harbour indigo river."
+        },
+        "92.71",
+        "juniper@delta.example",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "18.8%"
+       ],
+       [
+        {
+         "text": "4,747",
+         "sub": "Bravo pine indigo pine bravo."
+        },
+        "96.15",
+        "juniper@coffee.example",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "56.9%"
+       ],
+       [
+        {
+         "text": "786",
+         "sub": "North north meadow harbour juniper quartz harbour kettle alpha indigo delta indigo."
+        },
+        "99.19",
+        "-",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "-"
+       ],
+       [
+        {
+         "text": "2,939",
+         "sub": "Quartz quartz delta pine delta pine indigo kettle."
+        },
+        "96.87",
+        "coffee@kettle.example",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "86.4%"
+       ],
+       [
+        {
+         "text": "868",
+         "sub": "Juniper kettle kettle."
+        },
+        "38.04",
+        "alpha@bravo.example",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "54.7%"
        ],
        [
         {
@@ -166976,6 +167402,81 @@
          "tone": "warn"
         },
         "63.7%"
+       ],
+       [
+        {
+         "text": "4,126",
+         "sub": "Alpha harbour bravo orbit orbit indigo juniper coffee."
+        },
+        "96.9",
+        "juniper@orbit.example",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "59.2%"
+       ],
+       [
+        {
+         "text": "2,433",
+         "sub": "Alpha coffee pine echo pine delta river meadow kettle alpha delta river."
+        },
+        "18.74",
+        "echo@harbour.example",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "93.3%"
+       ],
+       [
+        {
+         "text": "4,480",
+         "sub": "Echo lumen bravo meadow pine bravo harbour juniper juniper."
+        },
+        "93.72",
+        "delta@bravo.example",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "96.7%"
+       ],
+       [
+        {
+         "text": "1,110",
+         "sub": "Coffee orbit coffee delta harbour indigo bravo."
+        },
+        "6.79",
+        "echo@alpha.example",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "55.4%"
+       ],
+       [
+        {
+         "text": "1,977",
+         "sub": "North coffee juniper kettle meadow juniper."
+        },
+        "10.23",
+        "-",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "92.6%"
+       ],
+       [
+        "-",
+        "30.46",
+        "orbit@coffee.example",
+        {
+         "text": "Ok",
+         "tone": "good"
+        },
+        "28.6%"
        ],
        [
         {
@@ -167002,45 +167503,6 @@
          "tone": "good"
         },
         "67.6%"
-       ],
-       [
-        {
-         "text": "4,250",
-         "sub": "Bravo coffee delta."
-        },
-        "27.35",
-        "bravo@echo.example",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "82.2%"
-       ],
-       [
-        {
-         "text": "4,126",
-         "sub": "Alpha harbour bravo orbit orbit indigo juniper coffee."
-        },
-        "96.9",
-        "juniper@orbit.example",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "59.2%"
-       ],
-       [
-        {
-         "text": "2,146",
-         "sub": "Alpha meadow alpha lumen north meadow delta river harbour indigo river."
-        },
-        "92.71",
-        "juniper@delta.example",
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "18.8%"
        ],
        [
         {
@@ -167089,19 +167551,6 @@
         "43.9%"
        ],
        [
-        {
-         "text": "2,433",
-         "sub": "Alpha coffee pine echo pine delta river meadow kettle alpha delta river."
-        },
-        "18.74",
-        "echo@harbour.example",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "93.3%"
-       ],
-       [
         "963",
         "42.08",
         "coffee@river.example",
@@ -167110,19 +167559,6 @@
          "tone": "good"
         },
         "6.4%"
-       ],
-       [
-        {
-         "text": "4,747",
-         "sub": "Bravo pine indigo pine bravo."
-        },
-        "96.15",
-        "juniper@coffee.example",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "56.9%"
        ],
        [
         "2,830",
@@ -167136,32 +167572,6 @@
        ],
        [
         {
-         "text": "786",
-         "sub": "North north meadow harbour juniper quartz harbour kettle alpha indigo delta indigo."
-        },
-        "99.19",
-        "-",
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "-"
-       ],
-       [
-        {
-         "text": "4,480",
-         "sub": "Echo lumen bravo meadow pine bravo harbour juniper juniper."
-        },
-        "93.72",
-        "delta@bravo.example",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "96.7%"
-       ],
-       [
-        {
          "text": "1,817",
          "sub": "Indigo river delta quartz alpha harbour harbour meadow coffee."
         },
@@ -167169,58 +167579,6 @@
         "delta@north.example",
         "-",
         "-"
-       ],
-       [
-        {
-         "text": "1,110",
-         "sub": "Coffee orbit coffee delta harbour indigo bravo."
-        },
-        "6.79",
-        "echo@alpha.example",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "55.4%"
-       ],
-       [
-        {
-         "text": "1,977",
-         "sub": "North coffee juniper kettle meadow juniper."
-        },
-        "10.23",
-        "-",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "92.6%"
-       ],
-       [
-        {
-         "text": "2,939",
-         "sub": "Quartz quartz delta pine delta pine indigo kettle."
-        },
-        "96.87",
-        "coffee@kettle.example",
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "86.4%"
-       ],
-       [
-        {
-         "text": "868",
-         "sub": "Juniper kettle kettle."
-        },
-        "38.04",
-        "alpha@bravo.example",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "54.7%"
        ],
        [
         {
@@ -167246,7 +167604,7 @@
         "99.7%"
        ]
       ],
-      "replaces": "bb9h2f7"
+      "replaces": "b16ezm11"
      }
     ]
    }
@@ -169555,7 +169913,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 026",
-   "summary": "25 statuses.",
+   "summary": "3 failed and 2 errors out of 21.",
    "blocks": [
     {
      "type": "tally",
@@ -169601,8 +169959,20 @@
      "rows": [
       [
        {
-        "text": "Done",
-        "tone": "plain"
+        "text": "Error",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "text": "Fail",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "text": "Fail",
+        "tone": "bad"
        }
       ],
       [
@@ -169613,24 +169983,12 @@
       ],
       [
        {
-        "text": "Pending",
-        "tone": "warn"
-       }
-      ],
-      [
-       {
-        "text": "Ok",
-        "tone": "good"
-       }
-      ],
-      [
-       {
         "text": "Fail",
         "tone": "bad"
        }
       ]
      ],
-     "id": "b398dgh"
+     "id": "b691owi"
     }
    ],
    "more": {
@@ -169644,8 +170002,20 @@
       "rows": [
        [
         {
-         "text": "Done",
-         "tone": "plain"
+         "text": "Error",
+         "tone": "bad"
+        }
+       ],
+       [
+        {
+         "text": "Fail",
+         "tone": "bad"
+        }
+       ],
+       [
+        {
+         "text": "Fail",
+         "tone": "bad"
         }
        ],
        [
@@ -169656,8 +170026,44 @@
        ],
        [
         {
+         "text": "Fail",
+         "tone": "bad"
+        }
+       ],
+       [
+        {
          "text": "Pending",
          "tone": "warn"
+        }
+       ],
+       [
+        {
+         "text": "Warning",
+         "tone": "warn"
+        }
+       ],
+       [
+        {
+         "text": "Warning",
+         "tone": "warn"
+        }
+       ],
+       [
+        {
+         "text": "Pending",
+         "tone": "warn"
+        }
+       ],
+       [
+        {
+         "text": "Warning",
+         "tone": "warn"
+        }
+       ],
+       [
+        {
+         "text": "Done",
+         "tone": "plain"
         }
        ],
        [
@@ -169668,18 +170074,6 @@
        ],
        [
         {
-         "text": "Fail",
-         "tone": "bad"
-        }
-       ],
-       [
-        {
-         "text": "Warning",
-         "tone": "warn"
-        }
-       ],
-       [
-        {
          "text": "Completed",
          "tone": "good"
         }
@@ -169707,24 +170101,6 @@
        ],
        [
         {
-         "text": "Fail",
-         "tone": "bad"
-        }
-       ],
-       [
-        {
-         "text": "Error",
-         "tone": "bad"
-        }
-       ],
-       [
-        {
-         "text": "Warning",
-         "tone": "warn"
-        }
-       ],
-       [
-        {
          "text": "Done",
          "tone": "plain"
         }
@@ -169736,19 +170112,7 @@
         }
        ],
        [
-        {
-         "text": "Pending",
-         "tone": "warn"
-        }
-       ],
-       [
         "-"
-       ],
-       [
-        {
-         "text": "Fail",
-         "tone": "bad"
-        }
        ],
        [
         {
@@ -169764,12 +170128,6 @@
        ],
        [
         "-"
-       ],
-       [
-        {
-         "text": "Warning",
-         "tone": "warn"
-        }
        ],
        [
         "-"
@@ -169781,7 +170139,7 @@
         }
        ]
       ],
-      "replaces": "b398dgh"
+      "replaces": "b691owi"
      }
     ]
    }
@@ -170970,7 +171328,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 030",
-   "summary": "25 results.",
+   "summary": "5 errors and 2 failed out of 23. First to fix: Lumen Harbour.",
    "blocks": [
     {
      "type": "stats",
@@ -171041,40 +171399,46 @@
      "rows": [
       [
        {
-        "text": "Indigo Coffee",
-        "sub": "pine echo echo pine orbit harbour kettle echo echo quartz north juniper coffee orbit delta lumen north delta lumen north echo lumen bravo kettle juniper delta pine meadow juniper river orbit alpha orbit delta kettle echo orbit bravo…"
-       },
-       "$3,951",
-       "71"
-      ],
-      [
-       "Harbour North",
-       "$3,823",
-       "47"
-      ],
-      [
-       "-",
-       "$6,511",
-       "66"
-      ],
-      [
-       {
-        "text": "Delta Bravo",
-        "sub": "coffee juniper alpha indigo pine juniper alpha indigo river meadow coffee alpha coffee meadow bravo quartz river orbit juniper alpha juniper juniper quartz river orbit meadow indigo pine north orbit coffee quartz orbit north echo coffee…"
-       },
-       "$5,586",
-       "53"
-      ],
-      [
-       {
         "text": "Lumen Harbour",
         "sub": "river north quartz juniper quartz river north orbit delta pine echo juniper lumen harbour river river indigo juniper river river pine echo indigo bravo delta alpha orbit meadow harbour lumen juniper"
        },
        "-",
        "25"
+      ],
+      [
+       {
+        "text": "Echo Echo",
+        "sub": "echo harbour orbit pine kettle bravo lumen bravo quartz bravo pine bravo harbour alpha north delta pine pine lumen alpha indigo orbit quartz pine river north harbour river juniper delta juniper alpha quartz river indigo indigo bravo…"
+       },
+       "$9,158",
+       "44"
+      ],
+      [
+       {
+        "text": "Harbour Echo",
+        "sub": "pine north bravo bravo quartz river north harbour coffee delta orbit alpha kettle delta pine harbour pine lumen river coffee delta echo alpha bravo meadow pine quartz meadow bravo pine"
+       },
+       "$4,550",
+       "38"
+      ],
+      [
+       {
+        "text": "Echo Harbour",
+        "sub": "lumen delta north bravo bravo river juniper quartz bravo kettle bravo lumen quartz bravo indigo quartz pine harbour echo lumen quartz coffee juniper orbit indigo coffee bravo harbour juniper lumen north orbit coffee quartz kettle harbour"
+       },
+       "$1,198",
+       "89"
+      ],
+      [
+       {
+        "text": "North Orbit",
+        "sub": "north river alpha echo harbour kettle lumen alpha meadow river bravo river pine coffee alpha orbit alpha echo quartz quartz juniper meadow indigo bravo meadow quartz kettle pine alpha coffee lumen lumen kettle lumen river indigo juniper…"
+       },
+       "$1,757",
+       "99"
       ]
      ],
-     "id": "b9szm6r"
+     "id": "b121i9lv"
     }
    ],
    "more": {
@@ -171091,6 +171455,171 @@
        "Active"
       ],
       "rows": [
+       [
+        {
+         "text": "Lumen Harbour",
+         "sub": "river north quartz juniper quartz river north orbit delta pine echo juniper lumen harbour river river indigo juniper river river pine echo indigo bravo delta alpha orbit meadow harbour lumen juniper"
+        },
+        "-",
+        "25",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "2014",
+        "Yes"
+       ],
+       [
+        {
+         "text": "Echo Echo",
+         "sub": "echo harbour orbit pine kettle bravo lumen bravo quartz bravo pine bravo harbour alpha north delta pine pine lumen alpha indigo orbit quartz pine river north harbour river juniper delta juniper alpha quartz river indigo indigo bravo…"
+        },
+        "$9,158",
+        "44",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "2019",
+        "Yes"
+       ],
+       [
+        {
+         "text": "Harbour Echo",
+         "sub": "pine north bravo bravo quartz river north harbour coffee delta orbit alpha kettle delta pine harbour pine lumen river coffee delta echo alpha bravo meadow pine quartz meadow bravo pine"
+        },
+        "$4,550",
+        "38",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "2008",
+        "Yes"
+       ],
+       [
+        {
+         "text": "Echo Harbour",
+         "sub": "lumen delta north bravo bravo river juniper quartz bravo kettle bravo lumen quartz bravo indigo quartz pine harbour echo lumen quartz coffee juniper orbit indigo coffee bravo harbour juniper lumen north orbit coffee quartz kettle harbour"
+        },
+        "$1,198",
+        "89",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "2020",
+        "Yes"
+       ],
+       [
+        {
+         "text": "North Orbit",
+         "sub": "north river alpha echo harbour kettle lumen alpha meadow river bravo river pine coffee alpha orbit alpha echo quartz quartz juniper meadow indigo bravo meadow quartz kettle pine alpha coffee lumen lumen kettle lumen river indigo juniper…"
+        },
+        "$1,757",
+        "99",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "1993",
+        "No"
+       ],
+       [
+        {
+         "text": "Delta Coffee",
+         "sub": "quartz echo lumen indigo kettle quartz quartz kettle indigo lumen echo lumen lumen pine quartz alpha coffee harbour juniper echo lumen meadow pine orbit orbit echo alpha orbit river coffee echo indigo indigo coffee juniper juniper delta…"
+        },
+        "$6,987",
+        "70",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "2008",
+        "No"
+       ],
+       [
+        {
+         "text": "Coffee Pine",
+         "sub": "echo alpha quartz indigo indigo pine alpha coffee pine coffee bravo orbit lumen echo delta coffee river orbit meadow indigo pine quartz bravo indigo north alpha coffee river quartz juniper indigo kettle orbit bravo meadow kettle north…"
+        },
+        "$9,361",
+        "75",
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "2000",
+        "No"
+       ],
+       [
+        {
+         "text": "Delta Bravo",
+         "sub": "coffee juniper alpha indigo pine juniper alpha indigo river meadow coffee alpha coffee meadow bravo quartz river orbit juniper alpha juniper juniper quartz river orbit meadow indigo pine north orbit coffee quartz orbit north echo coffee…"
+        },
+        "$5,586",
+        "53",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "2017",
+        "No"
+       ],
+       [
+        {
+         "text": "Orbit Indigo",
+         "sub": "bravo delta indigo echo alpha quartz quartz lumen alpha coffee indigo river echo bravo quartz delta pine echo quartz quartz meadow bravo north coffee coffee river kettle meadow pine orbit alpha meadow river harbour coffee orbit alpha…"
+        },
+        "$6,141",
+        "74",
+        {
+         "text": "Pending",
+         "tone": "warn"
+        },
+        "2027",
+        "-"
+       ],
+       [
+        {
+         "text": "Harbour Meadow",
+         "sub": "pine bravo juniper pine alpha juniper meadow kettle harbour kettle delta alpha harbour coffee indigo coffee coffee juniper quartz orbit lumen quartz lumen north quartz bravo pine indigo north north orbit indigo harbour kettle pine orbit…"
+        },
+        "$3,190",
+        "70",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "-",
+        "-"
+       ],
+       [
+        {
+         "text": "Delta Alpha",
+         "sub": "pine meadow indigo orbit river north bravo river river kettle north meadow orbit north north indigo quartz alpha echo north delta pine bravo harbour echo coffee delta lumen pine alpha indigo orbit delta alpha kettle bravo coffee"
+        },
+        "$5,685",
+        "47",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "2018",
+        "No"
+       ],
+       [
+        "River Bravo",
+        "$5,718",
+        "27",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "-",
+        "Yes"
+       ],
        [
         {
          "text": "Indigo Coffee",
@@ -171128,34 +171657,6 @@
         "Yes"
        ],
        [
-        {
-         "text": "Delta Bravo",
-         "sub": "coffee juniper alpha indigo pine juniper alpha indigo river meadow coffee alpha coffee meadow bravo quartz river orbit juniper alpha juniper juniper quartz river orbit meadow indigo pine north orbit coffee quartz orbit north echo coffee…"
-        },
-        "$5,586",
-        "53",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "2017",
-        "No"
-       ],
-       [
-        {
-         "text": "Lumen Harbour",
-         "sub": "river north quartz juniper quartz river north orbit delta pine echo juniper lumen harbour river river indigo juniper river river pine echo indigo bravo delta alpha orbit meadow harbour lumen juniper"
-        },
-        "-",
-        "25",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "2014",
-        "Yes"
-       ],
-       [
         "Coffee Juniper",
         "$6,143",
         "82",
@@ -171165,34 +171666,6 @@
         },
         "2011",
         "Yes"
-       ],
-       [
-        {
-         "text": "Echo Echo",
-         "sub": "echo harbour orbit pine kettle bravo lumen bravo quartz bravo pine bravo harbour alpha north delta pine pine lumen alpha indigo orbit quartz pine river north harbour river juniper delta juniper alpha quartz river indigo indigo bravo…"
-        },
-        "$9,158",
-        "44",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "2019",
-        "Yes"
-       ],
-       [
-        {
-         "text": "Orbit Indigo",
-         "sub": "bravo delta indigo echo alpha quartz quartz lumen alpha coffee indigo river echo bravo quartz delta pine echo quartz quartz meadow bravo north coffee coffee river kettle meadow pine orbit alpha meadow river harbour coffee orbit alpha…"
-        },
-        "$6,141",
-        "74",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "2027",
-        "-"
        ],
        [
         {
@@ -171223,20 +171696,6 @@
         "-"
        ],
        [
-        {
-         "text": "Harbour Echo",
-         "sub": "pine north bravo bravo quartz river north harbour coffee delta orbit alpha kettle delta pine harbour pine lumen river coffee delta echo alpha bravo meadow pine quartz meadow bravo pine"
-        },
-        "$4,550",
-        "38",
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "2008",
-        "Yes"
-       ],
-       [
         "-",
         "$8,685",
         "51",
@@ -171246,34 +171705,6 @@
         },
         "2015",
         "No"
-       ],
-       [
-        {
-         "text": "Echo Harbour",
-         "sub": "lumen delta north bravo bravo river juniper quartz bravo kettle bravo lumen quartz bravo indigo quartz pine harbour echo lumen quartz coffee juniper orbit indigo coffee bravo harbour juniper lumen north orbit coffee quartz kettle harbour"
-        },
-        "$1,198",
-        "89",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "2020",
-        "Yes"
-       ],
-       [
-        {
-         "text": "Harbour Meadow",
-         "sub": "pine bravo juniper pine alpha juniper meadow kettle harbour kettle delta alpha harbour coffee indigo coffee coffee juniper quartz orbit lumen quartz lumen north quartz bravo pine indigo north north orbit indigo harbour kettle pine orbit…"
-        },
-        "$3,190",
-        "70",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "-",
-        "-"
        ],
        [
         {
@@ -171287,34 +171718,6 @@
          "tone": "good"
         },
         "2022",
-        "No"
-       ],
-       [
-        {
-         "text": "North Orbit",
-         "sub": "north river alpha echo harbour kettle lumen alpha meadow river bravo river pine coffee alpha orbit alpha echo quartz quartz juniper meadow indigo bravo meadow quartz kettle pine alpha coffee lumen lumen kettle lumen river indigo juniper…"
-        },
-        "$1,757",
-        "99",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "1993",
-        "No"
-       ],
-       [
-        {
-         "text": "Delta Coffee",
-         "sub": "quartz echo lumen indigo kettle quartz quartz kettle indigo lumen echo lumen lumen pine quartz alpha coffee harbour juniper echo lumen meadow pine orbit orbit echo alpha orbit river coffee echo indigo indigo coffee juniper juniper delta…"
-        },
-        "$6,987",
-        "70",
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "2008",
         "No"
        ],
        [
@@ -171380,48 +171783,9 @@
         "-",
         "1990",
         "No"
-       ],
-       [
-        {
-         "text": "Coffee Pine",
-         "sub": "echo alpha quartz indigo indigo pine alpha coffee pine coffee bravo orbit lumen echo delta coffee river orbit meadow indigo pine quartz bravo indigo north alpha coffee river quartz juniper indigo kettle orbit bravo meadow kettle north…"
-        },
-        "$9,361",
-        "75",
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "2000",
-        "No"
-       ],
-       [
-        {
-         "text": "Delta Alpha",
-         "sub": "pine meadow indigo orbit river north bravo river river kettle north meadow orbit north north indigo quartz alpha echo north delta pine bravo harbour echo coffee delta lumen pine alpha indigo orbit delta alpha kettle bravo coffee"
-        },
-        "$5,685",
-        "47",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "2018",
-        "No"
-       ],
-       [
-        "River Bravo",
-        "$5,718",
-        "27",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "-",
-        "Yes"
        ]
       ],
-      "replaces": "b9szm6r"
+      "replaces": "b121i9lv"
      }
     ]
    }
@@ -171721,7 +172085,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 031",
-   "summary": "17 scores.",
+   "summary": "2 errors and 1 failed out of 15.",
    "blocks": [
     {
      "type": "stats",
@@ -171778,30 +172142,6 @@
      "rows": [
       [
        {
-        "text": "67",
-        "sub": "north kettle indigo meadow harbour quartz bravo meadow quartz kettle meadow kettle meadow quartz indigo orbit orbit meadow indigo alpha delta pine orbit harbour meadow meadow orbit juniper coffee orbit river coffee quartz juniper juniper…"
-       },
-       "river@meadow.example",
-       "25 May 2026"
-      ],
-      [
-       {
-        "text": "19",
-        "sub": "river indigo delta lumen coffee north quartz orbit alpha alpha river juniper juniper north harbour delta kettle indigo kettle meadow lumen juniper lumen bravo lumen indigo river orbit delta pine coffee meadow alpha meadow harbour coffee…"
-       },
-       "delta@orbit.example",
-       "3 Oct 2026"
-      ],
-      [
-       {
-        "text": "6",
-        "sub": "bravo echo pine quartz north kettle lumen lumen kettle meadow pine quartz alpha indigo juniper juniper coffee meadow orbit kettle coffee juniper juniper lumen indigo alpha harbour delta meadow juniper river lumen pine alpha juniper indigo…"
-       },
-       "harbour@harbour.example",
-       "19 Jan 2026"
-      ],
-      [
-       {
         "text": "33",
         "sub": "alpha alpha quartz pine orbit alpha harbour lumen quartz harbour indigo river harbour north harbour indigo indigo orbit juniper harbour river orbit meadow kettle river harbour juniper bravo juniper juniper north delta quartz indigo pine"
        },
@@ -171810,14 +172150,32 @@
       ],
       [
        {
-        "text": "97",
-        "sub": "north meadow quartz bravo harbour harbour quartz echo meadow meadow north river bravo river bravo bravo indigo harbour echo juniper lumen indigo coffee quartz meadow harbour lumen harbour quartz coffee bravo juniper indigo harbour quartz…"
+        "text": "82",
+        "sub": "echo echo alpha echo lumen quartz coffee alpha orbit coffee meadow river delta indigo delta meadow coffee orbit meadow echo indigo meadow echo river harbour lumen meadow meadow harbour bravo alpha indigo orbit harbour lumen meadow orbit…"
        },
-       "harbour@lumen.example",
-       "1 Jan 2026"
+       "-",
+       "21 Apr 2026"
+      ],
+      [
+       "-",
+       "pine@coffee.example",
+       "7 Dec 2026"
+      ],
+      [
+       "-",
+       "alpha@echo.example",
+       "25 Oct 2026"
+      ],
+      [
+       {
+        "text": "71",
+        "sub": "juniper echo indigo delta indigo river echo delta indigo coffee quartz meadow quartz coffee bravo juniper bravo delta delta bravo indigo pine coffee bravo pine pine indigo juniper quartz echo indigo alpha north echo lumen indigo pine…"
+       },
+       "north@juniper.example",
+       "19 May 2026"
       ]
      ],
-     "id": "b1a57tj6"
+     "id": "bynwi2e"
     }
    ],
    "more": {
@@ -171832,6 +172190,69 @@
        "Status"
       ],
       "rows": [
+       [
+        {
+         "text": "33",
+         "sub": "alpha alpha quartz pine orbit alpha harbour lumen quartz harbour indigo river harbour north harbour indigo indigo orbit juniper harbour river orbit meadow kettle river harbour juniper bravo juniper juniper north delta quartz indigo pine"
+        },
+        "meadow@orbit.example",
+        "13 Jul 2026",
+        {
+         "text": "Error",
+         "tone": "bad"
+        }
+       ],
+       [
+        {
+         "text": "82",
+         "sub": "echo echo alpha echo lumen quartz coffee alpha orbit coffee meadow river delta indigo delta meadow coffee orbit meadow echo indigo meadow echo river harbour lumen meadow meadow harbour bravo alpha indigo orbit harbour lumen meadow orbit…"
+        },
+        "-",
+        "21 Apr 2026",
+        {
+         "text": "Error",
+         "tone": "bad"
+        }
+       ],
+       [
+        "-",
+        "pine@coffee.example",
+        "7 Dec 2026",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        }
+       ],
+       [
+        "-",
+        "alpha@echo.example",
+        "25 Oct 2026",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        }
+       ],
+       [
+        {
+         "text": "71",
+         "sub": "juniper echo indigo delta indigo river echo delta indigo coffee quartz meadow quartz coffee bravo juniper bravo delta delta bravo indigo pine coffee bravo pine pine indigo juniper quartz echo indigo alpha north echo lumen indigo pine…"
+        },
+        "north@juniper.example",
+        "19 May 2026",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        }
+       ],
+       [
+        "26",
+        "harbour@delta.example",
+        "10 Nov 2026",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        }
+       ],
        [
         {
          "text": "67",
@@ -171870,33 +172291,12 @@
        ],
        [
         {
-         "text": "33",
-         "sub": "alpha alpha quartz pine orbit alpha harbour lumen quartz harbour indigo river harbour north harbour indigo indigo orbit juniper harbour river orbit meadow kettle river harbour juniper bravo juniper juniper north delta quartz indigo pine"
-        },
-        "meadow@orbit.example",
-        "13 Jul 2026",
-        {
-         "text": "Error",
-         "tone": "bad"
-        }
-       ],
-       [
-        {
          "text": "97",
          "sub": "north meadow quartz bravo harbour harbour quartz echo meadow meadow north river bravo river bravo bravo indigo harbour echo juniper lumen indigo coffee quartz meadow harbour lumen harbour quartz coffee bravo juniper indigo harbour quartz…"
         },
         "harbour@lumen.example",
         "1 Jan 2026",
         "-"
-       ],
-       [
-        "-",
-        "alpha@echo.example",
-        "25 Oct 2026",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        }
        ],
        [
         {
@@ -171906,18 +172306,6 @@
         "bravo@river.example",
         "27 Feb 2026",
         "-"
-       ],
-       [
-        {
-         "text": "82",
-         "sub": "echo echo alpha echo lumen quartz coffee alpha orbit coffee meadow river delta indigo delta meadow coffee orbit meadow echo indigo meadow echo river harbour lumen meadow meadow harbour bravo alpha indigo orbit harbour lumen meadow orbit…"
-        },
-        "-",
-        "21 Apr 2026",
-        {
-         "text": "Error",
-         "tone": "bad"
-        }
        ],
        [
         "51",
@@ -171941,42 +172329,12 @@
         }
        ],
        [
-        {
-         "text": "71",
-         "sub": "juniper echo indigo delta indigo river echo delta indigo coffee quartz meadow quartz coffee bravo juniper bravo delta delta bravo indigo pine coffee bravo pine pine indigo juniper quartz echo indigo alpha north echo lumen indigo pine…"
-        },
-        "north@juniper.example",
-        "19 May 2026",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        }
-       ],
-       [
-        "26",
-        "harbour@delta.example",
-        "10 Nov 2026",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        }
-       ],
-       [
         "2",
         "river@delta.example",
         "9 May 2026",
         {
          "text": "Done",
          "tone": "plain"
-        }
-       ],
-       [
-        "-",
-        "pine@coffee.example",
-        "7 Dec 2026",
-        {
-         "text": "Fail",
-         "tone": "bad"
         }
        ],
        [
@@ -172016,7 +172374,7 @@
         }
        ]
       ],
-      "replaces": "b1a57tj6"
+      "replaces": "bynwi2e"
      }
     ]
    }
@@ -172607,7 +172965,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 033",
-   "summary": "13 years.",
+   "summary": "1 error and 2 warnings out of 11.",
    "blocks": [
     {
      "type": "tally",
@@ -172664,6 +173022,39 @@
      "rows": [
       [
        {
+        "text": "1990",
+        "sub": "lumen bravo orbit coffee juniper quartz bravo pine kettle alpha echo pine pine harbour lumen coffee indigo harbour coffee quartz indigo quartz coffee coffee indigo indigo harbour north orbit quartz north coffee juniper pine lumen indigo…"
+       },
+       {
+        "text": "Error",
+        "tone": "bad"
+       },
+       "$1,636"
+      ],
+      [
+       {
+        "text": "2022",
+        "sub": "coffee quartz meadow north north bravo juniper indigo kettle indigo orbit meadow meadow indigo coffee delta lumen north river pine quartz bravo kettle alpha echo quartz pine echo quartz harbour orbit orbit bravo north alpha meadow indigo…"
+       },
+       {
+        "text": "Warning",
+        "tone": "warn"
+       },
+       "$5,949"
+      ],
+      [
+       {
+        "text": "2002",
+        "sub": "lumen echo pine bravo echo quartz alpha orbit indigo north river alpha river coffee kettle juniper indigo delta coffee kettle alpha meadow coffee indigo lumen river harbour quartz alpha orbit harbour kettle pine river pine juniper orbit…"
+       },
+       {
+        "text": "Warning",
+        "tone": "warn"
+       },
+       "$8,296"
+      ],
+      [
+       {
         "text": "1992",
         "sub": "coffee lumen orbit meadow quartz meadow meadow indigo echo echo echo kettle indigo meadow meadow juniper bravo pine meadow indigo kettle north pine harbour meadow bravo north lumen lumen delta indigo quartz orbit kettle pine bravo indigo…"
        },
@@ -172683,36 +173074,9 @@
         "tone": "good"
        },
        "$8,721"
-      ],
-      [
-       {
-        "text": "1995",
-        "sub": "orbit indigo pine kettle delta meadow bravo alpha kettle juniper delta river indigo pine river coffee alpha alpha harbour echo orbit bravo north lumen lumen meadow kettle delta quartz bravo echo quartz alpha bravo coffee bravo indigo…"
-       },
-       "-",
-       "$1,800"
-      ],
-      [
-       {
-        "text": "1992",
-        "sub": "orbit river orbit coffee bravo bravo delta lumen north lumen river echo alpha echo pine quartz bravo kettle north meadow orbit coffee harbour harbour bravo quartz river bravo kettle coffee echo harbour kettle pine river alpha bravo…"
-       },
-       "-",
-       "$7,828"
-      ],
-      [
-       {
-        "text": "2003",
-        "sub": "indigo kettle river alpha orbit bravo meadow harbour river alpha indigo bravo bravo river harbour alpha quartz north indigo quartz alpha lumen bravo north kettle harbour bravo orbit river lumen kettle bravo"
-       },
-       {
-        "text": "Ok",
-        "tone": "good"
-       },
-       "$1,602"
       ]
      ],
-     "id": "b7e7vmh"
+     "id": "bsapapg"
     }
    ],
    "more": {
@@ -172728,6 +173092,45 @@
        "Active"
       ],
       "rows": [
+       [
+        {
+         "text": "1990",
+         "sub": "lumen bravo orbit coffee juniper quartz bravo pine kettle alpha echo pine pine harbour lumen coffee indigo harbour coffee quartz indigo quartz coffee coffee indigo indigo harbour north orbit quartz north coffee juniper pine lumen indigo…"
+        },
+        {
+         "text": "Error",
+         "tone": "bad"
+        },
+        "$1,636",
+        "-",
+        "No"
+       ],
+       [
+        {
+         "text": "2022",
+         "sub": "coffee quartz meadow north north bravo juniper indigo kettle indigo orbit meadow meadow indigo coffee delta lumen north river pine quartz bravo kettle alpha echo quartz pine echo quartz harbour orbit orbit bravo north alpha meadow indigo…"
+        },
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "$5,949",
+        "9.5%",
+        "Yes"
+       ],
+       [
+        {
+         "text": "2002",
+         "sub": "lumen echo pine bravo echo quartz alpha orbit indigo north river alpha river coffee kettle juniper indigo delta coffee kettle alpha meadow coffee indigo lumen river harbour quartz alpha orbit harbour kettle pine river pine juniper orbit…"
+        },
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "$8,296",
+        "26.5%",
+        "-"
+       ],
        [
         {
          "text": "1992",
@@ -172789,19 +173192,6 @@
        ],
        [
         {
-         "text": "2022",
-         "sub": "coffee quartz meadow north north bravo juniper indigo kettle indigo orbit meadow meadow indigo coffee delta lumen north river pine quartz bravo kettle alpha echo quartz pine echo quartz harbour orbit orbit bravo north alpha meadow indigo…"
-        },
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "$5,949",
-        "9.5%",
-        "Yes"
-       ],
-       [
-        {
          "text": "2016",
          "sub": "river alpha bravo indigo coffee kettle lumen harbour coffee river alpha meadow quartz indigo north delta lumen pine juniper meadow lumen meadow orbit delta pine harbour alpha delta echo echo alpha pine coffee coffee coffee river pine…"
         },
@@ -172824,32 +173214,6 @@
         },
         "$3,793",
         "80.6%",
-        "No"
-       ],
-       [
-        {
-         "text": "2002",
-         "sub": "lumen echo pine bravo echo quartz alpha orbit indigo north river alpha river coffee kettle juniper indigo delta coffee kettle alpha meadow coffee indigo lumen river harbour quartz alpha orbit harbour kettle pine river pine juniper orbit…"
-        },
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "$8,296",
-        "26.5%",
-        "-"
-       ],
-       [
-        {
-         "text": "1990",
-         "sub": "lumen bravo orbit coffee juniper quartz bravo pine kettle alpha echo pine pine harbour lumen coffee indigo harbour coffee quartz indigo quartz coffee coffee indigo indigo harbour north orbit quartz north coffee juniper pine lumen indigo…"
-        },
-        {
-         "text": "Error",
-         "tone": "bad"
-        },
-        "$1,636",
-        "-",
         "No"
        ],
        [
@@ -172892,7 +173256,7 @@
         "Yes"
        ]
       ],
-      "replaces": "b7e7vmh"
+      "replaces": "bsapapg"
      }
     ]
    }
@@ -173242,7 +173606,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 034",
-   "summary": "9 counts.",
+   "summary": "2 warnings and 1 pending out of 7.",
    "blocks": [
     {
      "type": "stats",
@@ -173316,6 +173680,16 @@
       ],
       [
        "-",
+       "Yes",
+       "$7,153"
+      ],
+      [
+       "-",
+       "-",
+       "$2,885"
+      ],
+      [
+       "-",
        "No",
        "$9,792"
       ],
@@ -173326,22 +173700,9 @@
        },
        "No",
        "$2,714"
-      ],
-      [
-       "1,899",
-       "Yes",
-       "$9,371"
-      ],
-      [
-       {
-        "text": "4,119",
-        "sub": "Lumen Pine quartz north quartz quartz north. Alpha bravo alpha quartz lumen lumen. indigo Echo juniper bravo river alpha orbit."
-       },
-       "No",
-       "$5,321"
       ]
      ],
-     "id": "b1bvcryz"
+     "id": "bqmuxnv"
     }
    ],
    "more": {
@@ -173371,6 +173732,28 @@
         },
         "37.03",
         "24.3%"
+       ],
+       [
+        "-",
+        "Yes",
+        "$7,153",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "19.93",
+        "19.6%"
+       ],
+       [
+        "-",
+        "-",
+        "$2,885",
+        {
+         "text": "Warning",
+         "tone": "warn"
+        },
+        "61.06",
+        "60.9%"
        ],
        [
         "-",
@@ -173434,17 +173817,6 @@
         "67.0%"
        ],
        [
-        "-",
-        "Yes",
-        "$7,153",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "19.93",
-        "19.6%"
-       ],
-       [
         {
          "text": "2,432",
          "sub": "Echo Lumen meadow alpha bravo meadow orbit. Delta delta orbit lumen meadow north. north North juniper indigo harbour delta pine."
@@ -173454,20 +173826,9 @@
         "-",
         "-",
         "84.7%"
-       ],
-       [
-        "-",
-        "-",
-        "$2,885",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "61.06",
-        "60.9%"
        ]
       ],
-      "replaces": "b1bvcryz"
+      "replaces": "bqmuxnv"
      }
     ]
    }
@@ -174988,7 +175349,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 037",
-   "summary": "8 notes.",
+   "summary": "1 failed and 3 warnings in 8 notes.",
    "blocks": [
     {
      "type": "stats",
@@ -175040,22 +175401,10 @@
      ],
      "rows": [
       [
-       "Meadow bravo orbit echo pine juniper north.",
-       "26 Jun 2026",
-       "lumen@north.example",
-       "-"
-      ],
-      [
-       "Harbour kettle kettle meadow meadow juniper pine.",
-       "14 Aug 2026",
-       "lumen@orbit.example",
-       "57.2%"
-      ],
-      [
-       "Indigo harbour lumen orbit quartz kettle.",
+       "North harbour coffee quartz delta kettle coffee north juniper river echo harbour.",
        "-",
-       "delta@north.example",
-       "39.5%"
+       "-",
+       "79.5%"
       ],
       [
        "-",
@@ -175068,9 +175417,21 @@
        "10 Dec 2026",
        "delta@coffee.example",
        "22.3%"
+      ],
+      [
+       "Coffee north lumen river lumen indigo delta orbit juniper echo lumen.",
+       "26 Dec 2026",
+       "lumen@lumen.example",
+       "39.6%"
+      ],
+      [
+       "Echo coffee north alpha meadow bravo indigo pine coffee meadow meadow.",
+       "22 Dec 2026",
+       "delta@juniper.example",
+       "26.9%"
       ]
      ],
-     "id": "b13nznyf"
+     "id": "b16sys4w"
     }
    ],
    "more": {
@@ -175088,36 +175449,14 @@
       ],
       "rows": [
        [
-        "Meadow bravo orbit echo pine juniper north.",
-        "26 Jun 2026",
-        "lumen@north.example",
+        "North harbour coffee quartz delta kettle coffee north juniper river echo harbour.",
         "-",
-        "89031",
-        {
-         "text": "Pass",
-         "tone": "good"
-        }
-       ],
-       [
-        "Harbour kettle kettle meadow meadow juniper pine.",
-        "14 Aug 2026",
-        "lumen@orbit.example",
-        "57.2%",
-        "62033",
-        {
-         "text": "Pass",
-         "tone": "good"
-        }
-       ],
-       [
-        "Indigo harbour lumen orbit quartz kettle.",
         "-",
-        "delta@north.example",
-        "39.5%",
-        "70551",
+        "79.5%",
+        "30873",
         {
-         "text": "Completed",
-         "tone": "good"
+         "text": "Fail",
+         "tone": "bad"
         }
        ],
        [
@@ -175165,18 +175504,40 @@
         }
        ],
        [
-        "North harbour coffee quartz delta kettle coffee north juniper river echo harbour.",
+        "Meadow bravo orbit echo pine juniper north.",
+        "26 Jun 2026",
+        "lumen@north.example",
         "-",
-        "-",
-        "79.5%",
-        "30873",
+        "89031",
         {
-         "text": "Fail",
-         "tone": "bad"
+         "text": "Pass",
+         "tone": "good"
+        }
+       ],
+       [
+        "Harbour kettle kettle meadow meadow juniper pine.",
+        "14 Aug 2026",
+        "lumen@orbit.example",
+        "57.2%",
+        "62033",
+        {
+         "text": "Pass",
+         "tone": "good"
+        }
+       ],
+       [
+        "Indigo harbour lumen orbit quartz kettle.",
+        "-",
+        "delta@north.example",
+        "39.5%",
+        "70551",
+        {
+         "text": "Completed",
+         "tone": "good"
         }
        ]
       ],
-      "replaces": "b13nznyf"
+      "replaces": "b16sys4w"
      }
     ]
    }
@@ -176955,10 +177316,10 @@
      "rows": [
       [
        {
-        "text": "Completed",
-        "tone": "good"
+        "text": "Error",
+        "tone": "bad"
        },
-       "-",
+       "13 Jan 2026",
        "-"
       ],
       [
@@ -176971,10 +177332,10 @@
       ],
       [
        {
-        "text": "Error",
-        "tone": "bad"
+        "text": "Completed",
+        "tone": "good"
        },
-       "13 Jan 2026",
+       "-",
        "-"
       ],
       [
@@ -176988,7 +177349,7 @@
        "-"
       ]
      ],
-     "id": "b1nfgg6v"
+     "id": "bljwqrw"
     },
     {
      "type": "list",
@@ -177014,10 +177375,10 @@
       "rows": [
        [
         {
-         "text": "Completed",
-         "tone": "good"
+         "text": "Error",
+         "tone": "bad"
         },
-        "-",
+        "13 Jan 2026",
         "-",
         "-",
         "-"
@@ -177034,10 +177395,10 @@
        ],
        [
         {
-         "text": "Error",
-         "tone": "bad"
+         "text": "Completed",
+         "tone": "good"
         },
-        "13 Jan 2026",
+        "-",
         "-",
         "-",
         "-"
@@ -177112,7 +177473,7 @@
         "-"
        ]
       ],
-      "replaces": "b1nfgg6v"
+      "replaces": "bljwqrw"
      },
      {
       "type": "fields",
@@ -178864,7 +179225,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 045",
-   "summary": "13 items.",
+   "summary": "1 failed and 1 pending out of 4.",
    "blocks": [
     {
      "type": "tally",
@@ -178897,6 +179258,22 @@
      ],
      "rows": [
       [
+       "-",
+       "47.4%",
+       {
+        "text": "Fail",
+        "tone": "bad"
+       }
+      ],
+      [
+       "-",
+       "-",
+       {
+        "text": "Pending",
+        "tone": "warn"
+       }
+      ],
+      [
        {
         "text": "7 Oct 2026",
         "sub": "bravo lumen indigo orbit delta harbour indigo juniper juniper alpha kettle alpha north coffee bravo echo indigo quartz echo river harbour delta pine harbour lumen meadow echo meadow lumen echo lumen indigo delta quartz orbit kettle bravo…"
@@ -178916,22 +179293,9 @@
         "text": "Pass",
         "tone": "good"
        }
-      ],
-      [
-       "-",
-       "47.4%",
-       {
-        "text": "Fail",
-        "tone": "bad"
-       }
-      ],
-      [
-       "-",
-       "-",
-       "-"
       ]
      ],
-     "id": "bs0wya"
+     "id": "bzvvrkb"
     },
     {
      "type": "list",
@@ -178960,6 +179324,24 @@
       ],
       "rows": [
        [
+        "-",
+        "47.4%",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "-"
+       ],
+       [
+        "-",
+        "-",
+        {
+         "text": "Pending",
+         "tone": "warn"
+        },
+        "-"
+       ],
+       [
         {
          "text": "7 Oct 2026",
          "sub": "bravo lumen indigo orbit delta harbour indigo juniper juniper alpha kettle alpha north coffee bravo echo indigo quartz echo river harbour delta pine harbour lumen meadow echo meadow lumen echo lumen indigo delta quartz orbit kettle bravo…"
@@ -178980,15 +179362,6 @@
         {
          "text": "Pass",
          "tone": "good"
-        },
-        "-"
-       ],
-       [
-        "-",
-        "47.4%",
-        {
-         "text": "Fail",
-         "tone": "bad"
         },
         "-"
        ],
@@ -179022,15 +179395,6 @@
        [
         "-",
         "-",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "-"
-       ],
-       [
-        "-",
-        "-",
         "-",
         "-"
        ],
@@ -179053,7 +179417,7 @@
         "-"
        ]
       ],
-      "replaces": "bs0wya"
+      "replaces": "bzvvrkb"
      },
      {
       "type": "list",
@@ -180209,6 +180573,11 @@
      ],
      "rows": [
       [
+       "harbour@kettle.example",
+       "-",
+       "-"
+      ],
+      [
        {
         "text": "north@north.example",
         "sub": "delta orbit echo juniper bravo bravo alpha harbour meadow echo indigo river echo meadow meadow bravo orbit river delta lumen bravo delta alpha echo north river alpha coffee north delta indigo harbour coffee harbour juniper delta harbour…"
@@ -180230,14 +180599,9 @@
        "river@echo.example",
        "-",
        "-"
-      ],
-      [
-       "-",
-       "-",
-       "-"
       ]
      ],
-     "id": "b1uzhafd"
+     "id": "bkknrvx"
     },
     {
      "type": "list",
@@ -180262,6 +180626,17 @@
        "Status"
       ],
       "rows": [
+       [
+        "harbour@kettle.example",
+        "-",
+        "-",
+        "-",
+        "-",
+        {
+         "text": "Fail",
+         "tone": "bad"
+        }
+       ],
        [
         {
          "text": "north@north.example",
@@ -180382,20 +180757,9 @@
          "text": "Pass",
          "tone": "good"
         }
-       ],
-       [
-        "harbour@kettle.example",
-        "-",
-        "-",
-        "-",
-        "-",
-        {
-         "text": "Fail",
-         "tone": "bad"
-        }
        ]
       ],
-      "replaces": "b1uzhafd"
+      "replaces": "bkknrvx"
      },
      {
       "type": "fields",
@@ -182331,7 +182695,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 052",
-   "summary": "11 items.",
+   "summary": "1 error and 1 pending out of 4.",
    "blocks": [
     {
      "type": "tally",
@@ -182362,6 +182726,18 @@
      ],
      "rows": [
       [
+       {
+        "text": "Error",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "text": "Pending",
+        "tone": "warn"
+       }
+      ],
+      [
        "-"
       ],
       [
@@ -182372,18 +182748,9 @@
         "text": "Completed",
         "tone": "good"
        }
-      ],
-      [
-       {
-        "text": "Completed",
-        "tone": "good"
-       }
-      ],
-      [
-       "-"
       ]
      ],
-     "id": "b1p12806"
+     "id": "bh55jon"
     },
     {
      "type": "list",
@@ -182416,31 +182783,10 @@
       ],
       "rows": [
        [
-        "-"
-       ],
-       [
-        "-"
-       ],
-       [
         {
-         "text": "Completed",
-         "tone": "good"
+         "text": "Error",
+         "tone": "bad"
         }
-       ],
-       [
-        {
-         "text": "Completed",
-         "tone": "good"
-        }
-       ],
-       [
-        "-"
-       ],
-       [
-        "-"
-       ],
-       [
-        "-"
        ],
        [
         {
@@ -182449,10 +182795,31 @@
         }
        ],
        [
+        "-"
+       ],
+       [
+        "-"
+       ],
+       [
         {
-         "text": "Error",
-         "tone": "bad"
+         "text": "Completed",
+         "tone": "good"
         }
+       ],
+       [
+        {
+         "text": "Completed",
+         "tone": "good"
+        }
+       ],
+       [
+        "-"
+       ],
+       [
+        "-"
+       ],
+       [
+        "-"
        ],
        [
         "-"
@@ -182461,7 +182828,7 @@
         "-"
        ]
       ],
-      "replaces": "b1p12806"
+      "replaces": "bh55jon"
      },
      {
       "type": "fields",
@@ -186143,18 +186510,18 @@
      "rows": [
       [
        {
-        "text": "Pending",
-        "tone": "warn"
-       },
-       "-",
-       "-"
-      ],
-      [
-       {
         "text": "Error",
         "tone": "bad"
        },
        "54749",
+       "-"
+      ],
+      [
+       {
+        "text": "Pending",
+        "tone": "warn"
+       },
+       "-",
        "-"
       ],
       [
@@ -186176,7 +186543,7 @@
        "82"
       ]
      ],
-     "id": "b15lhzop"
+     "id": "b1phymr"
     },
     {
      "type": "list",
@@ -186206,20 +186573,20 @@
       "rows": [
        [
         {
-         "text": "Pending",
-         "tone": "warn"
+         "text": "Error",
+         "tone": "bad"
         },
-        "-",
+        "54749",
         "-",
         "-",
         "-"
        ],
        [
         {
-         "text": "Error",
-         "tone": "bad"
+         "text": "Pending",
+         "tone": "warn"
         },
-        "54749",
+        "-",
         "-",
         "-",
         "-"
@@ -186322,7 +186689,7 @@
         "-"
        ]
       ],
-      "replaces": "b15lhzop"
+      "replaces": "b1phymr"
      },
      {
       "type": "fields",
@@ -189163,6 +189530,14 @@
       ],
       [
        {
+        "text": "Fail",
+        "tone": "bad"
+       },
+       "-",
+       "-"
+      ],
+      [
+       {
         "text": "Warning",
         "tone": "warn"
        },
@@ -189181,14 +189556,9 @@
        "-",
        "-",
        "-"
-      ],
-      [
-       "-",
-       "-",
-       "19 Sep 2026"
       ]
      ],
-     "id": "b1qagwge"
+     "id": "b1jvjvdo"
     }
    ],
    "more": {
@@ -189225,6 +189595,17 @@
         "-",
         "-",
         "-",
+        "-"
+       ],
+       [
+        {
+         "text": "Fail",
+         "tone": "bad"
+        },
+        "-",
+        "-",
+        "-",
+        "39947",
         "-"
        ],
        [
@@ -189274,17 +189655,6 @@
         "37.72"
        ],
        [
-        {
-         "text": "Fail",
-         "tone": "bad"
-        },
-        "-",
-        "-",
-        "-",
-        "39947",
-        "-"
-       ],
-       [
         "-",
         "-",
         "-",
@@ -189301,7 +189671,7 @@
         "-"
        ]
       ],
-      "replaces": "b1qagwge"
+      "replaces": "b1jvjvdo"
      },
      {
       "type": "fields",
@@ -191179,7 +191549,7 @@
    "version": 2,
    "kind": "check",
    "title": "Synthetic 072",
-   "summary": "6 results.",
+   "summary": "3 pending and 1 warning in 6 results.",
    "blocks": [
     {
      "type": "stats",
@@ -191226,15 +191596,6 @@
      ],
      "rows": [
       [
-       "indigo.example",
-       "78.82",
-       {
-        "text": "Pass",
-        "tone": "good"
-       },
-       "echo@pine.example"
-      ],
-      [
        "lumen.example",
        "25.85",
        {
@@ -191269,9 +191630,18 @@
         "tone": "warn"
        },
        "pine@echo.example"
+      ],
+      [
+       "indigo.example",
+       "78.82",
+       {
+        "text": "Pass",
+        "tone": "good"
+       },
+       "echo@pine.example"
       ]
      ],
-     "id": "bw2k7ir"
+     "id": "bs0q86i"
     }
    ],
    "more": {
@@ -191286,15 +191656,6 @@
        "Email"
       ],
       "rows": [
-       [
-        "indigo.example",
-        "78.82",
-        {
-         "text": "Pass",
-         "tone": "good"
-        },
-        "echo@pine.example"
-       ],
        [
         "lumen.example",
         "25.85",
@@ -191332,6 +191693,15 @@
         "pine@echo.example"
        ],
        [
+        "indigo.example",
+        "78.82",
+        {
+         "text": "Pass",
+         "tone": "good"
+        },
+        "echo@pine.example"
+       ],
+       [
         "juniper.example",
         "78.18",
         {
@@ -191341,7 +191711,7 @@
         "pine@coffee.example"
        ]
       ],
-      "replaces": "bw2k7ir"
+      "replaces": "bs0q86i"
      }
     ]
    }
@@ -195390,6 +195760,22 @@
      ],
      "rows": [
       [
+       "-",
+       "14 May 2026",
+       {
+        "text": "Error",
+        "tone": "bad"
+       }
+      ],
+      [
+       "-",
+       "1 Jul 2026",
+       {
+        "text": "Pending",
+        "tone": "warn"
+       }
+      ],
+      [
        {
         "text": "50.5%",
         "sub": "bravo quartz river echo harbour indigo juniper indigo river alpha meadow meadow alpha indigo delta quartz bravo pine harbour echo pine orbit indigo quartz river indigo meadow harbour delta lumen echo indigo meadow bravo lumen river orbit…"
@@ -195404,24 +195790,11 @@
       ],
       [
        "-",
-       "1 Jul 2026",
-       {
-        "text": "Pending",
-        "tone": "warn"
-       }
-      ],
-      [
-       "-",
-       "-",
-       "-"
-      ],
-      [
-       "76.4%",
        "-",
        "-"
       ]
      ],
-     "id": "boksthu"
+     "id": "bf934fu"
     }
    ],
    "more": {
@@ -195435,6 +195808,22 @@
        "Status"
       ],
       "rows": [
+       [
+        "-",
+        "14 May 2026",
+        {
+         "text": "Error",
+         "tone": "bad"
+        }
+       ],
+       [
+        "-",
+        "1 Jul 2026",
+        {
+         "text": "Pending",
+         "tone": "warn"
+        }
+       ],
        [
         {
          "text": "50.5%",
@@ -195450,14 +195839,6 @@
        ],
        [
         "-",
-        "1 Jul 2026",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        }
-       ],
-       [
-        "-",
         "-",
         "-"
        ],
@@ -195465,17 +195846,9 @@
         "76.4%",
         "-",
         "-"
-       ],
-       [
-        "-",
-        "14 May 2026",
-        {
-         "text": "Error",
-         "tone": "bad"
-        }
        ]
       ],
-      "replaces": "boksthu"
+      "replaces": "bf934fu"
      }
     ]
    }
@@ -201566,20 +201939,20 @@
      ],
      "rows": [
       [
-       "-",
-       "54174",
-       "2029"
-      ],
-      [
        {
         "text": "Indigo Lumen",
         "sub": "north echo indigo juniper echo juniper harbour meadow echo north harbour meadow bravo kettle coffee meadow quartz quartz orbit alpha juniper indigo kettle meadow alpha kettle lumen bravo coffee pine orbit echo indigo alpha delta harbour…"
        },
        "-",
        "-"
+      ],
+      [
+       "-",
+       "54174",
+       "2029"
       ]
      ],
-     "id": "b1ake3n"
+     "id": "bsdco5j"
     }
    ],
    "more": {
@@ -201595,12 +201968,6 @@
       ],
       "rows": [
        [
-        "-",
-        "54174",
-        "2029",
-        "-"
-       ],
-       [
         {
          "text": "Indigo Lumen",
          "sub": "north echo indigo juniper echo juniper harbour meadow echo north harbour meadow bravo kettle coffee meadow quartz quartz orbit alpha juniper indigo kettle meadow alpha kettle lumen bravo coffee pine orbit echo indigo alpha delta harbour…"
@@ -201611,9 +201978,15 @@
          "text": "Fail",
          "tone": "bad"
         }
+       ],
+       [
+        "-",
+        "54174",
+        "2029",
+        "-"
        ]
       ],
-      "replaces": "b1ake3n"
+      "replaces": "bsdco5j"
      }
     ]
    }
@@ -203673,17 +204046,17 @@
      ],
      "rows": [
       [
+       "-",
+       "-",
+       "79.96"
+      ],
+      [
        {
         "text": "71.2%",
         "sub": "Pine Delta juniper river echo indigo bravo. River kettle harbour north juniper pine. kettle Juniper river orbit juniper harbour lumen."
        },
        "No",
        "-"
-      ],
-      [
-       "-",
-       "-",
-       "79.96"
       ],
       [
        "-",
@@ -203701,7 +204074,7 @@
        "-"
       ]
      ],
-     "id": "bu64qv8"
+     "id": "b9taim1"
     }
    ],
    "more": {
@@ -203719,17 +204092,6 @@
       ],
       "rows": [
        [
-        {
-         "text": "71.2%",
-         "sub": "Pine Delta juniper river echo indigo bravo. River kettle harbour north juniper pine. kettle Juniper river orbit juniper harbour lumen."
-        },
-        "No",
-        "-",
-        "-",
-        "-",
-        "-"
-       ],
-       [
         "-",
         "-",
         "79.96",
@@ -203737,6 +204099,17 @@
          "text": "Fail",
          "tone": "bad"
         },
+        "-",
+        "-"
+       ],
+       [
+        {
+         "text": "71.2%",
+         "sub": "Pine Delta juniper river echo indigo bravo. River kettle harbour north juniper pine. kettle Juniper river orbit juniper harbour lumen."
+        },
+        "No",
+        "-",
+        "-",
         "-",
         "-"
        ],
@@ -203765,7 +204138,7 @@
         "-"
        ]
       ],
-      "replaces": "bu64qv8"
+      "replaces": "b9taim1"
      }
     ]
    }

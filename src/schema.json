@@ -27,6 +27,16 @@
       ],
       "description": "A hint only."
     },
+    "layout": {
+      "enum": [
+        "ranking",
+        "check",
+        "numbers",
+        "document",
+        "record"
+      ],
+      "description": "Optional. Puts the blocks that lead this kind of card first: ranking a highlight, check a score or tally, numbers the stats, document the doc, record the fields. Left out, the card keeps its order."
+    },
     "title": {
       "type": "string",
       "pattern": "\\S"
@@ -150,6 +160,69 @@
           },
           "additionalProperties": false,
           "description": "One big number out of a maximum (100 when max is left out), such as 70 / 100."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "title"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "highlight"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "replaces": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "What makes it stand out, such as \"Highest score\"."
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "value": {
+              "type": "string",
+              "description": "Its main number as it should read, such as \"92\"."
+            },
+            "sub": {
+              "type": "string",
+              "description": "One or two lines about it."
+            },
+            "tone": {
+              "$ref": "#/definitions/tone"
+            },
+            "facts": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "The one thing to see first, such as the top pick of a shortlist: its name, its main number and up to four facts."
         },
         {
           "type": "object",

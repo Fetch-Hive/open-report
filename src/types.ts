@@ -8,8 +8,13 @@ export type ReportTone = "good" | "warn" | "bad" | "plain";
 
 export type ReportKind = "written_piece" | "shortlist" | "check" | "numbers" | "record" | "receipt";
 
+/** Which blocks lead the card: ranking a highlight, check a score or tally, numbers the stats, document the doc, record the fields. */
+export type ReportLayout = "ranking" | "check" | "numbers" | "document" | "record";
+
 /** One big number out of a maximum, such as "70 / 100". */
 export type ScoreBlock = { type: "score"; label: string; value: number; max?: number };
+/** The one thing to see first, such as the top pick of a shortlist: its name, its main number and up to four facts. */
+export type HighlightBlock = { type: "highlight"; label?: string; title: string; value?: string; sub?: string; tone?: ReportTone; facts?: { label: string; value: string }[] };
 /** Up to three headline numbers. `change` is a short text such as "-18%". */
 export type StatsBlock = { type: "stats"; items: { label: string; value: string; change?: string; tone?: ReportTone }[] };
 /** Counts by tone, such as 16 passed, 7 warnings, 2 failed. */
@@ -36,6 +41,7 @@ export type GroupBlock = { type: "group"; blocks: Block[] };
  */
 export type Block = (
   | ScoreBlock
+  | HighlightBlock
   | StatsBlock
   | TallyBlock
   | MeterBlock
@@ -54,6 +60,8 @@ export type ReportSource = { title?: string; url: string };
 export type Report = {
   version: 2;
   kind?: ReportKind;
+  /** Optional. Puts the blocks that lead this kind of card first. Left out, the card keeps its order. */
+  layout?: ReportLayout;
   title: string;
   /** The answer in one sentence. Always shown first. */
   summary: string;

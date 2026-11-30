@@ -16,7 +16,7 @@ export type Element = {
   block?: Block;
 };
 
-export const BLOCK_TYPES = ["score", "stats", "tally", "meter", "bars", "table", "list", "doc", "fields", "note", "action", "group"] as const;
+export const BLOCK_TYPES = ["score", "highlight", "stats", "tally", "meter", "bars", "table", "list", "doc", "fields", "note", "action", "group"] as const;
 
 export type DrawOptions = {
   /** A kit name or your own class map. Default "plain". */
@@ -173,6 +173,15 @@ function drawBlock(b: Block, ctx: Ctx, swaps?: Map<string, Block>): Element | nu
         el("div", { class: k.scoreSide }, [el("div", { class: k.scoreLabel }, [b.label]), el("div", { class: k.bar }, [bar(b.value, max, k)])]),
       ]);
     }
+    case "highlight":
+      return el("div", { class: cls(k.hl, k.hlTone[toneOf(b.tone)]) }, [
+        ...(b.label ? [el("div", { class: k.hlLabel }, [b.label])] : []),
+        el("div", { class: k.hlHead }, [el("div", { class: k.hlTitle, dir: "auto" }, linked(b.title, a), breaks(b.title)), ...(b.value ? [el("div", { class: k.hlValue }, [b.value])] : [])]),
+        ...(b.sub ? [el("div", { class: k.hlSub, dir: "auto" }, linked(b.sub, a), breaks(b.sub))] : []),
+        ...(b.facts?.length
+          ? [el("dl", { class: k.hlFacts }, b.facts.slice(0, 4).map((f) => el("div", { class: k.hlFact }, [el("dt", { class: k.hlFactLabel }, [f.label]), el("dd", { class: k.hlFactValue, dir: "auto" }, linked(f.value, a), breaks(f.value))])))]
+          : []),
+      ]);
     case "stats":
       return el(
         "div",
@@ -313,6 +322,21 @@ function drawSources(ctx: Ctx): Node[] {
   ];
 }
 
+/** The block types that lead each layout, in the order they go first. */
+const LEADS: Record<string, string[]> = { ranking: ["highlight"], check: ["score", "tally"], numbers: ["stats", "score"], document: ["doc"], record: ["fields"] };
+
+/** The card's blocks with the ones that lead its layout moved to the front, the rest in their own order. */
+export function laidOut(report: Report): Block[] {
+  const blocks = report.blocks ?? [];
+  const leads = report.layout ? LEADS[report.layout] : undefined;
+  if (!leads) return blocks;
+  const rank = (b: Block) => {
+    const i = leads.indexOf(b?.type);
+    return i < 0 ? leads.length : i;
+  };
+  return blocks.map((b, i) => [b, i] as const).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map(([b]) => b);
+}
+
 /** The whole card as a tree. Both renderers draw this. */
 export function drawReport(report: Report, options: DrawOptions = {}): Element {
   const k = typeof options.kit === "object" ? options.kit : kits[options.kit ?? "plain"];
@@ -326,11 +350,11 @@ export function drawReport(report: Report, options: DrawOptions = {}): Element {
   const source = report.source;
   const footParts = [source?.name, source?.cost].filter((part): part is string => !!part);
   const foot: Node[] = footParts.length ? [el("footer", { class: k.foot }, footParts.flatMap((part, i) => [...(i ? [el("span", {}, ["·"])] : []), el("span", {}, [part])]))] : [];
-  return el("article", { class: k.card, "data-rv-card": "", "data-kind": report.kind }, [
+  return el("article", { class: k.card, "data-rv-card": "", "data-kind": report.kind, "data-layout": report.layout }, [
     el("style", {}, [STACK_CSS + (whole.size ? SWAP_CSS : "")]),
     el("header", { class: k.head }, [el("h3", { class: k.title, dir: "auto" }, [report.title]), ...(source?.ran_at ? [el("span", { class: k.when }, [readableTime(source.ran_at)])] : [])]),
     el("p", { class: k.sum, dir: "auto" }, linked(report.summary, k.a)),
-    el("div", { class: k.body }, [...drawBlocks(report.blocks, ctx, undefined, whole), ...more]),
+    el("div", { class: k.body }, [...drawBlocks(laidOut(report), ctx, undefined, whole), ...more]),
     ...foot,
   ]);
 }

@@ -127,7 +127,7 @@ It returns `null` when a card would say less than the raw output. Details:
 
 ## The blocks
 
-`score` · `stats` · `tally` · `meter` · `bars` · `table` · `list` · `doc` ·
+`score` · `highlight` · `stats` · `tally` · `meter` · `bars` · `table` · `list` · `doc` ·
 `fields` · `note` · `action` · `group`
 
 Every report has a `title`, a one-sentence `summary` (the answer, always shown

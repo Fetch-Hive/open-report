@@ -33,8 +33,12 @@ output as it is in that case. This happens for:
 3. **Checks the layout against the data.** A block whose field is missing or
    the wrong type is dropped, and a column that is mostly empty is hidden.
 4. **Writes the card.** The summary is the output's own summary field, the
-   first sentence of a text answer, or a plain count ("12 keywords."). Never
-   a sentence made up by a model. Numbers, a score out of 100, counts by
+   first sentence of a text answer, or a sentence made from the data: the top
+   pick of a ranked list ("Highest score: Acme (92). 12 companies in all.") or
+   what a check found ("2 failed and 5 warnings in 33 checks. First to fix:
+   Title tag."). Never a sentence made up by a model. A ranked list leads
+   with its top pick as a `highlight`, and a list of check results shows what
+   failed first, then the warnings. Numbers, a score out of 100, counts by
    category, the main table and next steps go on the card; the rest goes
    under "Show more".
 
@@ -57,7 +61,7 @@ const { status, spec } = layoutFor(output);
 ## Tested
 
 The rules are a port of the engine behind Fetch Hive's automatic reports.
-The tests run both on 334 outputs (made-up ones and real responses from public APIs) and check every stage (shape,
+The tests run both on 341 outputs (made-up ones and real responses from public APIs) and check every stage (shape,
 layout and finished card) gives the same result, and that every card passes
 `validate()`. Two small known differences:
 

@@ -23,6 +23,7 @@ so any UI kit can draw it. The full rules are in [`src/schema.json`](../src/sche
 | Block | Means | Fields |
 | --- | --- | --- |
 | `score` | One number out of a maximum, such as 70 / 100 | `label`, `value`, `max?` (100) |
+| `highlight` | The one thing to see first, such as the top pick of a shortlist | `label?`, `title`, `value?`, `sub?`, `tone?`, `facts?: [{ label, value }]` (up to 4) |
 | `stats` | Up to three headline numbers | `items: [{ label, value, change?, tone? }]` |
 | `tally` | Counts by tone, such as 16 passed, 7 warnings, 2 failed | `title?`, `items: [{ label, value, tone }]` |
 | `meter` | One share of a whole, such as 1,026 of 1,124 | `label`, `value`, `of`, `text?` |
@@ -38,6 +39,22 @@ so any UI kit can draw it. The full rules are in [`src/schema.json`](../src/sche
 Any block can have an `id`. A block under `more` with `replaces` set to that id
 is the same block in full: when the fold opens, it is drawn in place of the
 short one, so a table grows where it stands and nothing is shown twice.
+
+## Layout
+
+A report can set `layout` to say what kind of card it is. A reader then puts
+the blocks that lead that kind first and keeps the rest in their order:
+
+| `layout` | Leads with |
+| --- | --- |
+| `ranking` | `highlight` |
+| `check` | `score`, `tally` |
+| `numbers` | `stats` |
+| `document` | `doc` |
+| `record` | `fields` |
+
+Left out, the card keeps the order of `blocks`. `laidOut(report)` gives the
+blocks in the order both renderers draw them.
 
 ## Tones
 
