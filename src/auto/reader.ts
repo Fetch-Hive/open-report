@@ -26,7 +26,7 @@ export function read(output: Json, mode: string | undefined): Json {
   return parsed === null ? output : parsed;
 }
 
-function parseContainer(text: string): Json | null {
+export function parseContainer(text: string): Json | null {
   if (bytesize(text) > MAX_PARSE_BYTES) return null;
   const trimmed = strip(text);
   if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) return null;

@@ -1,4 +1,5 @@
-import { read as readOutput } from "./reader.js";
+import { parseContainer, read as readOutput } from "./reader.js";
+import { label as fieldLabel } from "./labeler.js";
 import { TONE_WORDS, type Spec, type SpecBlock, type SpecSection } from "./compiler.js";
 import { dig, MISSING } from "./lint.js";
 import { type Json, isObj, len, head, strip } from "./util.js";
@@ -290,8 +291,16 @@ class Maker {
       (spec.sections ?? []).forEach((section, index) => this.readSection(section, index));
       this.leadWithDocument();
     } else if (typeof this.root === "string") {
-      if (this.root.includes("```") || lstrip(this.root).startsWith("<")) return null;
-      this.pieces.push({ kind: "text", title: null, body: this.root, first: true });
+      // A record saved as JSON text ('{"subject": ..., "body": ...}') reads as its fields, never as raw JSON.
+      const record = parseContainer(this.root);
+      if (record !== null) {
+        if (!isObj(record)) return null;
+        this.root = record;
+        this.readFields({ items: Object.keys(record).map((key) => ({ path: [key], label: fieldLabel(key) })) } as SpecBlock, null, true);
+      } else {
+        if (this.root.includes("```") || lstrip(this.root).startsWith("<")) return null;
+        this.pieces.push({ kind: "text", title: null, body: this.root, first: true });
+      }
     }
     this.worstFirst();
     this.pick = this.document ? null : this.topPick();
