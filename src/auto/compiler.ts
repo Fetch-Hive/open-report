@@ -16,7 +16,7 @@ export type CompileStatus = "report" | "plain" | "empty" | "not_applicable";
 export type Decision = { rule: string; path?: Path; block?: string; note?: string };
 export type Compiled = { status: CompileStatus; spec: Spec | null; decisions: Decision[] };
 
-export const COMPILER_VERSION = "rules-5";
+export const COMPILER_VERSION = "rules-6";
 
 export const LIMITS = {
   MAX_SECTIONS: 12,
@@ -62,7 +62,7 @@ const SAYS_TOTAL = /^(?:total|sum)\b/i;
 const SAYS_AVERAGE = /^(?:average|avg|mean)\b/i;
 
 // A measure with one of these names is averaged over the rows, not added up.
-const AVERAGE_KEY = /score|rating|rate|ratio|percent|pct|price|avg|average|mean|median|position|rank|age|duration|time|share|confidence|difficulty|cpc|ctr|density/i;
+const AVERAGE_KEY = /score|rating|rate|ratio|percent|pct|price|avg|average|mean|median|position|rank|age|duration|time|share|confidence|difficulty|cpc|ctr|density|relevance|quality|(?:^|_)(?:fit|signal)$/i;
 // A stat with one of these names already says how long its list is.
 const COUNT_KEY = /(?:count|total|length|size)$|^total/i;
 // A column with one of these names is the first choice for a breakdown.
@@ -73,7 +73,10 @@ const POSITIVE_KEY = /^(?:is_|has_)?(?:approved|passed|success|successful|ok|val
 const STRONG_NAME_KEY = /(?:^|_)(?:name|title)$/i;
 const NAME_KEY = /(?:^|_)(?:name|title|label|keyword|company|product|item|prompt|subject|theme|issue|check|task|city|plan|model|engine|category|description|term|domain|page|question|query)$/i;
 // Numbers that are positions or codes, not quantities: never a stat or a chart series.
-const NOT_A_QUANTITY = /(?:^|_)(?:id|rank|position|index|order|year|month|day|hour|week|quarter|zip|postcode|code|phone|lat|lng|latitude|longitude|version|page|per_page|limit|offset|ts|timestamp|status|level|tier|priority|severity|grade)$|(?:^|_)(?:rank|position|index)_/i;
+const NOT_A_QUANTITY = /(?:^|_)(?:id|rank|position|index|order|year|month|day|hour|week|quarter|zip|postcode|code|phone|lat|lng|latitude|longitude|version|page|per_page|limit|offset|ts|timestamp|status|level|tier|priority|severity|grade|step|season|episode|seq|sequence|skip|start|serial|revision|statuscode|status_code|items_per_page|num_found|took)$|(?:^|_)(?:rank|position|index)_/i;
+// A name such as userId or objectID: a code, not a quantity.
+const CAMEL_ID = /[a-z0-9](?:Id|ID)$/;
+const notAQuantity = (key: string): boolean => NOT_A_QUANTITY.test(key.replace(/-/g, "_")) || CAMEL_ID.test(key);
 // Top-level blocks that describe the request, not the result.
 const PLUMBING_KEY = /^(?:meta|pagination|paging|debug|headers|request_id|trace_id)$/i;
 const RECEIPT_KEY = /^(?:ok|success|sent|delivered|channel|channel_id|ts|thread_ts|message_id|message_ts|status|status_code)$/i;
@@ -355,7 +358,7 @@ class Compiler {
 
   private numberField(key: string, field: ShapeNode, path: Path, depth: number, parentKey: string | null, parent: ShapeNode, items: SpecBlock[]) {
     const hint = hintOf(field, key);
-    const quantity = !NOT_COUNTED_HINTS.includes(hint ?? "") && !NOT_A_QUANTITY.test(key);
+    const quantity = !NOT_COUNTED_HINTS.includes(hint ?? "") && !notAQuantity(key);
     const small = depth === 0 || (depth === 1 && fields(parent).filter(([, f]) => f.type === "number").length <= SMALL_RECORD_NUMBERS);
     if (quantity && small) {
       const block = { type: "stat", label: this.labelFor(key, depth === 0 ? null : parentKey), path, format: numberFormat(hint, key) };
@@ -701,7 +704,7 @@ class Compiler {
   private seriesFields(rows: ShapeNode): SpecBlock[] {
     const numbers = fields(rows).filter(([key, field]) => {
       if (!(this.usableKey(key) && field.type === "number" && presence(field, rows.n) >= 0.8)) return false;
-      if (NOT_A_QUANTITY.test(key)) return false;
+      if (notAQuantity(key)) return false;
       return !NOT_COUNTED_HINTS.includes(hintOf(field, key) ?? "");
     });
     const first = numbers.find(([key]) => TOTAL_KEY.test(key)) ?? numbers[0];
@@ -837,7 +840,7 @@ function column(text: string, path: Path, node: ShapeNode, key: string | null, p
     case "number": {
       const hint = hintOf(node, key);
       if (hint === "unix_seconds" || hint === "unix_ms") format = "datetime";
-      else format = hint === "id" || hint === "year" || NOT_A_QUANTITY.test(key ?? "") ? "text" : numberFormat(hint, key ?? "");
+      else format = hint === "id" || hint === "year" || notAQuantity(key ?? "") ? "text" : numberFormat(hint, key ?? "");
       break;
     }
     case "boolean":

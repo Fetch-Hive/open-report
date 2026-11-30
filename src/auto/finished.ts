@@ -52,7 +52,13 @@ const DOCUMENT_SUMMARY_KEY = rx("^(?:meta[_ ]?description|description|summary|ex
 const COUNT_LABEL = /\b(?:count|total|items|results|rows|found)\b/i;
 const SCORE_LABEL = /\bscore\b/i;
 // Labels that describe the data, not the result: left off the card.
-const TECHNICAL_LABEL = rx("^(?:(?:schema|compiler|api|format)\\s+version|version|schema|uuid|guid|id|.*\\sids?|short ref|content (?:format|type)|kind|limit|offset|page size|.*\\smode|api|status code|http status)$", "i");
+const TECHNICAL_LABEL = rx("^(?:(?:schema|compiler|api|format)\\s+version|version|schema|uuid|guid|id|.*\\sids?|short ref|content (?:format|type)|kind|limit|offset|page size|.*\\smode|api|status code|http status|ok|cursor|next cursor|num found exact|(?:first|last|next|prev(?:ious)?) page url)$", "i");
+// A paging number such as "Skip 0" or "Per page 20" says how the list was asked for, not what it holds.
+const PAGING_LABEL = /^(?:skip|start|offset|limit|per page|items per page|page|current page|last page|num found|took)$/i;
+// A raw value such as not_found or self_serve, shown as words.
+const ENUM_VALUE = /^[a-z]+(?:_[a-z]+)+$/;
+// Text that stands for no value.
+const NO_VALUE = /^(?:none|null|nil|undefined|nan)$/i;
 // An HTTP status such as 200 says the request worked, not what it found.
 const HTTP_STATUS = /^[1-5]\d\d$/;
 const DONE_WORD = /^(?:completed?|done|success(?:ful)?|succeeded|ok|finished|yes|true)$/i;
@@ -153,7 +159,7 @@ function standIn(shown: Obj | null, full: Obj | null): [Obj | null, Obj | null] 
 export function present(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const stripped = strip(decoded(value));
-  return stripped === "" ? null : stripped;
+  return stripped === "" || NO_VALUE.test(stripped) ? null : stripped;
 }
 
 function decoded(text: string): string {
@@ -208,6 +214,10 @@ function labelText(value: unknown): string | null {
   const squeezed = text.replace(/[_-]/g, " ").replace(/ +/g, " ");
   const chars = Array.from(squeezed);
   return chars[0].toUpperCase() + chars.slice(1).join("");
+}
+
+function readable(shown: string): string {
+  return ENUM_VALUE.test(shown) && len(shown) <= 32 ? labelText(shown)! : shown;
 }
 
 function firstSentence(value: unknown): string | null {
@@ -384,7 +394,8 @@ class Maker {
     const shown = typeof value === "string" ? labelText(value) : show(value);
     if (shown === null || technical(block.label, shown)) return;
     const item = { label: clip(String(block.label ?? ""), 60)!, value: clip(shown, 40)! };
-    if (len(shown) <= TILE_TEXT) this.stats.push(item);
+    // A Yes or No reads better in the list under the tiles than as a tile of its own.
+    if (len(shown) <= TILE_TEXT && !/^(?:yes|no)$/i.test(shown)) this.stats.push(item);
     else this.extras.push(item);
   }
 
@@ -408,7 +419,7 @@ class Maker {
       if (shown === null || name === "" || technical(name, shown)) continue;
       const sentence = first && typeof value === "string" && words(shown).length >= 5 && (SENTENCE_FIELD.test(name) || len(shown) >= 60);
       if (sentence) this.sentences.push(shown);
-      items.push({ label: clip(name, 80), value: clip(shown, ITEM_MAX), sentence });
+      items.push({ label: clip(name, 80), value: clip(readable(shown), ITEM_MAX), sentence });
     }
     if (items.length > 0) this.pieces.push({ kind: "fields", title: title === "Details" ? null : title, items, details: title === "Details" });
   }
@@ -621,7 +632,8 @@ class Maker {
     const cells = rows.map(([key, row]) => columns.map((column, index) => this.cellOf(column, key, row, index === 0 ? piece.sub : null)));
     const keep = columns.map((_, index) => index).filter((index) => cells.some((row) => row[index] !== ""));
     if (keep.length === 0 || cells.length === 0) return null;
-    return compactObj({ type: "table", title: piece.title, columns: keep.map((index) => String(columns[index].label ?? "")), rows: cells.map((row) => keep.map((index) => row[index])) });
+    // A gap in a column that has values elsewhere shows as a dash, not a blank.
+    return compactObj({ type: "table", title: piece.title, columns: keep.map((index) => String(columns[index].label ?? "")), rows: cells.map((row) => keep.map((index) => (row[index] === "" ? "-" : row[index]))) });
   }
 
   private cellOf(column: Obj, key: string | null, row: Json, sub: Obj | null): string | Obj {
@@ -630,7 +642,7 @@ class Maker {
     if (shown === "") return shown;
     if (column.badge && len(shown) <= 32) return { text: labelText(shown), tone: TONE_WORDS[shown.toLowerCase()] ?? "plain" };
     const below = sub ? clip(flat(show(at(row, sub.path))), SUB_MAX) : null;
-    return below ? { text: shown, sub: below } : shown;
+    return below ? { text: readable(shown), sub: below } : readable(shown);
   }
 
   private record(columns: Obj[], [key, row]: Row): Obj[] {
@@ -686,7 +698,7 @@ function at(value: Json, path: unknown): Json {
 
 function technical(name: unknown, shown: string): boolean {
   const text = strip(String(name ?? ""));
-  return TECHNICAL_LABEL.test(text) || (/^(?:status|state|success)$/i.test(text) && (DONE_WORD.test(shown) || HTTP_STATUS.test(shown)));
+  return TECHNICAL_LABEL.test(text) || (PAGING_LABEL.test(text) && /^[\d,]+$/.test(shown)) || (/^(?:status|state|success)$/i.test(text) && (DONE_WORD.test(shown) || HTTP_STATUS.test(shown)));
 }
 
 function documentIn(root: Json): [Obj, string] | null {
