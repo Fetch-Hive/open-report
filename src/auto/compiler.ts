@@ -16,7 +16,7 @@ export type CompileStatus = "report" | "plain" | "empty" | "not_applicable";
 export type Decision = { rule: string; path?: Path; block?: string; note?: string };
 export type Compiled = { status: CompileStatus; spec: Spec | null; decisions: Decision[] };
 
-export const COMPILER_VERSION = "rules-6";
+export const COMPILER_VERSION = "rules-7";
 
 export const LIMITS = {
   MAX_SECTIONS: 12,
@@ -62,6 +62,8 @@ const SAYS_TOTAL = /^(?:total|sum)\b/i;
 const SAYS_AVERAGE = /^(?:average|avg|mean)\b/i;
 
 // A measure with one of these names is averaged over the rows, not added up.
+// Per-item measures that do not add up across items: the search volume of ten keywords is not one total.
+const NOT_ADDITIVE = /volume|searches|followers|subscribers|population|stars|forks|watchers|likes|votes|reviews|downloads|backlinks|authority|employees|headcount|market_?cap|valuation|height|weight|width|elevation|temperature/i;
 const AVERAGE_KEY = /score|rating|rate|ratio|percent|pct|price|avg|average|mean|median|position|rank|age|duration|time|share|confidence|difficulty|cpc|ctr|density|relevance|quality|(?:^|_)(?:fit|signal)$/i;
 // A stat with one of these names already says how long its list is.
 const COUNT_KEY = /(?:count|total|length|size)$|^total/i;
@@ -563,6 +565,7 @@ class Compiler {
     const measure = this.seriesFields(rows)[0];
     if (!measure) return;
     const key = measure.path[0] as string;
+    if (NOT_ADDITIVE.test(key)) return;
     const average = AVERAGE_KEY.test(key) || measure.format === "percent" || !rows.fields![key].integer;
     // "Total volume" is not made "Total total volume".
     const text = (average ? SAYS_AVERAGE : SAYS_TOTAL).test(measure.label) ? measure.label : truncate(`${average ? "Average" : "Total"} ${lowerFirst(measure.label)}`, MAX_LABEL_LENGTH);

@@ -32,15 +32,19 @@ output as it is in that case. This happens for:
    repeats is a category, a long text is a written section.
 3. **Checks the layout against the data.** A block whose field is missing or
    the wrong type is dropped, and a column that is mostly empty is hidden.
+   Numbers that do not add up (search volume, followers, stars) get no total.
 4. **Writes the card.** The summary is the output's own summary field, the
    first sentence of a text answer, or a sentence made from the data: the top
    pick of a ranked list ("Highest score: Acme (92). 12 companies in all.") or
    what a check found ("2 failed and 5 warnings in 33 checks. First to fix:
    Title tag."). Never a sentence made up by a model. A ranked list leads
    with its top pick as a `highlight`, and a list of check results shows what
-   failed first, then the warnings. Numbers, a score out of 100, counts by
+   failed first, then the warnings. A failed or skipped run leads with the
+   reason it gives ("Failed: The link has expired."). Numbers, a score out of 100, counts by
    category, the main table and next steps go on the card; the rest goes
-   under "Show more".
+   under "Show more". A table or list only one or two rows too long is shown
+   whole. A column with the same value on every row is left out, and yes or
+   no flags such as "Is verified" move to the end.
 
 Labels come only from field names (`share_of_voice` becomes "Share of
 voice"). Values are never turned into labels or instructions.

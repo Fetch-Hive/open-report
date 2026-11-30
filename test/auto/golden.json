@@ -1414,7 +1414,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -2042,9 +2042,20 @@
        "83",
        "1",
        "1"
+      ],
+      [
+       "Images",
+       "88",
+       "1",
+       "1"
+      ],
+      [
+       "Social and structured data",
+       "100",
+       "4",
+       "0"
       ]
-     ],
-     "id": "b1w27fha"
+     ]
     },
     {
      "type": "fields",
@@ -2060,61 +2071,6 @@
    "more": {
     "label": "Show more",
     "blocks": [
-     {
-      "type": "table",
-      "title": "Categories",
-      "columns": [
-       "Name",
-       "Score",
-       "Passed",
-       "Warned"
-      ],
-      "rows": [
-       [
-        "Title and meta",
-        "90",
-        "3",
-        "1"
-       ],
-       [
-        "Headings",
-        "100",
-        "4",
-        "0"
-       ],
-       [
-        "Content",
-        "100",
-        "4",
-        "0"
-       ],
-       [
-        "Indexability",
-        "100",
-        "9",
-        "0"
-       ],
-       [
-        "Links",
-        "83",
-        "1",
-        "1"
-       ],
-       [
-        "Images",
-        "88",
-        "1",
-        "1"
-       ],
-       [
-        "Social and structured data",
-        "100",
-        "4",
-        "0"
-       ]
-      ],
-      "replaces": "b1w27fha"
-     },
      {
       "type": "table",
       "title": "Checks",
@@ -2621,42 +2577,38 @@
       "title": "Fixes",
       "columns": [
        "Title",
-       "Priority",
-       "How"
+       "Priority"
       ],
       "rows": [
        [
         {
          "text": "Fix: title length",
-         "sub": "This affects how search engines read the page."
+         "sub": "Lengthen the title to 50 to 60 characters."
         },
         {
          "text": "Medium",
          "tone": "plain"
-        },
-        "Lengthen the title to 50 to 60 characters."
+        }
        ],
        [
         {
          "text": "Fix: descriptive anchor text",
-         "sub": "This affects how search engines read the page."
+         "sub": "Replace generic anchors with text that names the destination."
         },
         {
          "text": "Low",
          "tone": "plain"
-        },
-        "Replace generic anchors with text that names the destination."
+        }
        ],
        [
         {
          "text": "Fix: image dimensions set",
-         "sub": "This affects how search engines read the page."
+         "sub": "Add width and height to every image."
         },
         {
          "text": "Low",
          "tone": "plain"
-        },
-        "Add width and height to every image."
+        }
        ]
       ]
      },
@@ -4347,7 +4299,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -4955,9 +4907,22 @@
        "1",
        "1",
        "0"
+      ],
+      [
+       "Images",
+       "25",
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "Social and structured data",
+       "40",
+       "0",
+       "3",
+       "1"
       ]
-     ],
-     "id": "b15oh2y6"
+     ]
     },
     {
      "type": "fields",
@@ -4986,69 +4951,6 @@
         "value": "Needs work"
        }
       ]
-     },
-     {
-      "type": "table",
-      "title": "Categories",
-      "columns": [
-       "Name",
-       "Score",
-       "Passed",
-       "Warned",
-       "Failed"
-      ],
-      "rows": [
-       [
-        "Title and meta",
-        "20",
-        "1",
-        "0",
-        "3"
-       ],
-       [
-        "Headings",
-        "36",
-        "1",
-        "2",
-        "1"
-       ],
-       [
-        "Content",
-        "64",
-        "2",
-        "4",
-        "0"
-       ],
-       [
-        "Indexability",
-        "78",
-        "6",
-        "2",
-        "1"
-       ],
-       [
-        "Links",
-        "67",
-        "1",
-        "1",
-        "0"
-       ],
-       [
-        "Images",
-        "25",
-        "1",
-        "0",
-        "1"
-       ],
-       [
-        "Social and structured data",
-        "40",
-        "0",
-        "3",
-        "1"
-       ]
-      ],
-      "replaces": "b15oh2y6"
      },
      {
       "type": "table",
@@ -5652,10 +5554,7 @@
       ],
       "rows": [
        [
-        {
-         "text": "Fix: title tag",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: title tag",
         {
          "text": "High",
          "tone": "plain"
@@ -5663,10 +5562,7 @@
         "Add a title tag that names the service and the city."
        ],
        [
-        {
-         "text": "Fix: meta description",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: meta description",
         {
          "text": "High",
          "tone": "plain"
@@ -5674,10 +5570,7 @@
         "Add a meta description of 120 to 155 characters."
        ],
        [
-        {
-         "text": "Fix: single h1",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: single h1",
         {
          "text": "High",
          "tone": "plain"
@@ -5685,10 +5578,7 @@
         "Keep one H1 and turn the others into H2."
        ],
        [
-        {
-         "text": "Fix: canonical tag",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: canonical tag",
         {
          "text": "High",
          "tone": "plain"
@@ -5696,10 +5586,7 @@
         "Add a canonical link to this URL."
        ],
        [
-        {
-         "text": "Fix: image alt text",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: image alt text",
         {
          "text": "High",
          "tone": "plain"
@@ -5707,10 +5594,7 @@
         "Describe each image in its alt text."
        ],
        [
-        {
-         "text": "Fix: title length",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: title length",
         {
          "text": "Medium",
          "tone": "plain"
@@ -5718,10 +5602,7 @@
         "Write a title of 50 to 60 characters."
        ],
        [
-        {
-         "text": "Fix: h1 matches the topic",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: h1 matches the topic",
         {
          "text": "Medium",
          "tone": "plain"
@@ -5729,10 +5610,7 @@
         "Rewrite the H1 to name the service."
        ],
        [
-        {
-         "text": "Fix: target keyword in title",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: target keyword in title",
         {
          "text": "Medium",
          "tone": "plain"
@@ -5740,10 +5618,7 @@
         "Put the phrase in the title."
        ],
        [
-        {
-         "text": "Fix: mobile viewport",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: mobile viewport",
         {
          "text": "Medium",
          "tone": "plain"
@@ -5751,10 +5626,7 @@
         "Add the viewport meta tag."
        ],
        [
-        {
-         "text": "Fix: internal links",
-         "sub": "This affects how search engines read the page."
-        },
+        "Fix: internal links",
         {
          "text": "Medium",
          "tone": "plain"
@@ -6544,7 +6416,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -6840,44 +6712,31 @@
      "type": "table",
      "title": "Categories",
      "columns": [
-      "Name",
-      "Passed",
-      "Warned",
-      "Failed"
+      "Name"
      ],
      "rows": [
       [
-       "Title and meta",
-       "0",
-       "0",
-       "0"
+       "Title and meta"
       ],
       [
-       "Headings",
-       "0",
-       "0",
-       "0"
+       "Headings"
       ],
       [
-       "Content",
-       "0",
-       "0",
-       "0"
+       "Content"
       ],
       [
-       "Indexability",
-       "0",
-       "0",
-       "0"
+       "Indexability"
       ],
       [
-       "Links",
-       "0",
-       "0",
-       "0"
+       "Links"
+      ],
+      [
+       "Images"
+      ],
+      [
+       "Social and structured data"
       ]
-     ],
-     "id": "bcef5v0"
+     ]
     },
     {
      "type": "fields",
@@ -6893,61 +6752,6 @@
    "more": {
     "label": "Show more",
     "blocks": [
-     {
-      "type": "table",
-      "title": "Categories",
-      "columns": [
-       "Name",
-       "Passed",
-       "Warned",
-       "Failed"
-      ],
-      "rows": [
-       [
-        "Title and meta",
-        "0",
-        "0",
-        "0"
-       ],
-       [
-        "Headings",
-        "0",
-        "0",
-        "0"
-       ],
-       [
-        "Content",
-        "0",
-        "0",
-        "0"
-       ],
-       [
-        "Indexability",
-        "0",
-        "0",
-        "0"
-       ],
-       [
-        "Links",
-        "0",
-        "0",
-        "0"
-       ],
-       [
-        "Images",
-        "0",
-        "0",
-        "0"
-       ],
-       [
-        "Social and structured data",
-        "0",
-        "0",
-        "0"
-       ]
-      ],
-      "replaces": "bcef5v0"
-     },
      {
       "type": "table",
       "title": "Errors",
@@ -7533,7 +7337,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -7857,33 +7661,52 @@
      ]
     },
     {
+     "type": "bars",
+     "title": "Mentions by engine",
+     "items": [
+      {
+       "label": "Claude",
+       "value": 3,
+       "text": "3"
+      },
+      {
+       "label": "ChatGPT",
+       "value": 2,
+       "text": "2"
+      },
+      {
+       "label": "Perplexity",
+       "value": 2,
+       "text": "2"
+      },
+      {
+       "label": "Gemini",
+       "value": 2,
+       "text": "2"
+      }
+     ]
+    },
+    {
      "type": "table",
-     "title": "By engine",
+     "title": "Competitors",
      "columns": [
-      "Engine",
-      "Prompts",
-      "Mentions"
+      "Name",
+      "Domain",
+      "Mentions",
+      "Share of voice"
      ],
      "rows": [
       [
-       "ChatGPT",
-       "3",
-       "2"
+       "Rival Roasters",
+       "rival-roasters.example",
+       "10",
+       "38%"
       ],
       [
-       "Perplexity",
-       "3",
-       "2"
-      ],
-      [
-       "Gemini",
-       "3",
-       "2"
-      ],
-      [
-       "Claude",
-       "3",
-       "3"
+       "Bean Box Co",
+       "beanbox.example",
+       "7",
+       "21%"
       ]
      ]
     },
@@ -7907,15 +7730,6 @@
        "tone": "good"
       }
      ]
-    },
-    {
-     "type": "list",
-     "title": "Recommendations",
-     "items": [
-      "Publish a comparison page for office coffee delivery.",
-      "Add pricing to the subscriptions page so answers can quote it.",
-      "Get listed in two independent roundups of UK coffee subscriptions."
-     ]
     }
    ],
    "more": {
@@ -7929,30 +7743,6 @@
         "label": "Share of voice",
         "value": "45.5%"
        }
-      ]
-     },
-     {
-      "type": "table",
-      "title": "Competitors",
-      "columns": [
-       "Name",
-       "Domain",
-       "Mentions",
-       "Share of voice"
-      ],
-      "rows": [
-       [
-        "Rival Roasters",
-        "rival-roasters.example",
-        "10",
-        "38%"
-       ],
-       [
-        "Bean Box Co",
-        "beanbox.example",
-        "7",
-        "21%"
-       ]
       ]
      },
      {
@@ -8077,6 +7867,15 @@
          "tone": "bad"
         }
        ]
+      ]
+     },
+     {
+      "type": "list",
+      "title": "Recommendations",
+      "items": [
+       "Publish a comparison page for office coffee delivery.",
+       "Add pricing to the subscriptions page so answers can quote it.",
+       "Get listed in two independent roundups of UK coffee subscriptions."
       ]
      },
      {
@@ -8739,7 +8538,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -9044,30 +8843,20 @@
      "type": "table",
      "title": "By engine",
      "columns": [
-      "Engine",
-      "Prompts",
-      "Mentions"
+      "Engine"
      ],
      "rows": [
       [
-       "Perplexity",
-       "5",
-       "4"
+       "Perplexity"
       ],
       [
-       "Gemini",
-       "5",
-       "4"
+       "Gemini"
       ],
       [
-       "Claude",
-       "5",
-       "4"
+       "Claude"
       ],
       [
-       "ChatGPT",
-       "5",
-       "4"
+       "ChatGPT"
       ]
      ]
     },
@@ -9693,7 +9482,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -9969,29 +9758,24 @@
      ]
     },
     {
-     "type": "table",
-     "title": "By engine",
-     "columns": [
-      "Engine",
-      "Prompts",
-      "Mentions"
-     ],
-     "rows": [
-      [
-       "Gemini",
-       "1",
-       "1"
-      ],
-      [
-       "Claude",
-       "1",
-       "1"
-      ],
-      [
-       "ChatGPT",
-       "1",
-       "0"
-      ]
+     "type": "bars",
+     "title": "Mentions by engine",
+     "items": [
+      {
+       "label": "Gemini",
+       "value": 1,
+       "text": "1"
+      },
+      {
+       "label": "Claude",
+       "value": 1,
+       "text": "1"
+      },
+      {
+       "label": "ChatGPT",
+       "value": 0,
+       "text": "0"
+      }
      ]
     },
     {
@@ -10007,6 +9791,46 @@
        "value": 1
       }
      ]
+    },
+    {
+     "type": "table",
+     "title": "Results",
+     "columns": [
+      "Prompt",
+      "Engine",
+      "Mentioned",
+      "Position",
+      "Sentiment"
+     ],
+     "rows": [
+      [
+       "best coffee subscription uk",
+       "Gemini",
+       "Yes",
+       "3",
+       {
+        "text": "Negative",
+        "tone": "bad"
+       }
+      ],
+      [
+       "coffee delivery for offices",
+       "Claude",
+       "Yes",
+       "6",
+       {
+        "text": "Positive",
+        "tone": "good"
+       }
+      ],
+      [
+       "specialty coffee gifts",
+       "ChatGPT",
+       "No",
+       "-",
+       "-"
+      ]
+     ]
     }
    ],
    "more": {
@@ -10020,46 +9844,6 @@
         "label": "Share of voice",
         "value": "42.6%"
        }
-      ]
-     },
-     {
-      "type": "table",
-      "title": "Results",
-      "columns": [
-       "Prompt",
-       "Engine",
-       "Mentioned",
-       "Position",
-       "Sentiment"
-      ],
-      "rows": [
-       [
-        "best coffee subscription uk",
-        "Gemini",
-        "Yes",
-        "3",
-        {
-         "text": "Negative",
-         "tone": "bad"
-        }
-       ],
-       [
-        "coffee delivery for offices",
-        "Claude",
-        "Yes",
-        "6",
-        {
-         "text": "Positive",
-         "tone": "good"
-        }
-       ],
-       [
-        "specialty coffee gifts",
-        "ChatGPT",
-        "No",
-        "-",
-        "-"
-       ]
       ]
      },
      {
@@ -10240,7 +10024,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -10613,7 +10397,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -10998,7 +10782,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -11340,7 +11124,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -11644,7 +11428,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -11696,21 +11480,21 @@
       [
        {
         "text": "A survey of retrieval methods",
-        "sub": "Retrieval quality depends on chunking, embedding choice and reranking. Retrieval quality depends on chunking, embedding choice and reranking. Retrieval quality depends on chunking, embedding choice and reranking. Retrieval quality depends…"
+        "sub": "Retrieval quality depends on chunking, embedding choice and reranking. Retrieval quality depends on chunking, embedding choice and reranking. Retrieval quality depends on chunking, embedding choice and reranking."
        },
        "papers.example/retrieval-2026"
       ],
       [
        {
         "text": "Small models for classification",
-        "sub": "Small models match large ones on narrow classification tasks when given good examples. Small models match large ones on narrow classification tasks when given good examples. Small models match large ones on narrow classification tasks…"
+        "sub": "Small models match large ones on narrow classification tasks when given good examples. Small models match large ones on narrow classification tasks when given good examples."
        },
        "papers.example/small-models"
       ],
       [
        {
         "text": "Notes on evaluating assistants",
-        "sub": "Offline evaluation needs a fixed corpus and a stable judge. Offline evaluation needs a fixed corpus and a stable judge. Offline evaluation needs a fixed corpus and a stable judge. Offline evaluation needs a fixed corpus and a stable…"
+        "sub": "Offline evaluation needs a fixed corpus and a stable judge. Offline evaluation needs a fixed corpus and a stable judge. Offline evaluation needs a fixed corpus and a stable judge."
        },
        "papers.example/eval-notes"
       ]
@@ -11885,7 +11669,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -12239,7 +12023,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -12430,6 +12214,12 @@
        "acme-coffee.example/old-offer",
        "95",
        "2"
+      ],
+      [
+       "Blog",
+       "acme-coffee.example/blog",
+       "410",
+       "33"
       ]
      ],
      "id": "beouzg7"
@@ -12595,7 +12385,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -12863,7 +12653,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -13124,7 +12914,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -13333,7 +13123,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -14047,7 +13837,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -14410,7 +14200,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -14659,7 +14449,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -14866,7 +14656,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -15350,7 +15140,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -15595,7 +15385,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -15682,7 +15472,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -15874,7 +15664,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -16034,7 +15824,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -16174,7 +15964,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -16365,7 +16155,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -16737,7 +16527,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -16974,7 +16764,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -17219,7 +17009,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -17548,7 +17338,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -17761,7 +17551,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -18139,7 +17929,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -18311,7 +18101,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -18366,7 +18156,7 @@
       ],
       [
        "Long",
-       "This paragraph repeats to make a very long cell. This paragraph repeats to make a very long cell. This paragraph repeats to make a very long cell. This…"
+       "This paragraph repeats to make a very long cell. This paragraph repeats to make a very long cell. This paragraph repeats to make a very long cell."
       ],
       [
        "One long word",
@@ -19165,7 +18955,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -19735,7 +19525,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -19908,7 +19698,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -20151,7 +19941,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -20406,7 +20196,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -20751,7 +20541,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -21189,7 +20979,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -21378,7 +21168,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -21611,7 +21401,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -21625,18 +21415,6 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "result"
-       ],
-       "label": "Total volume",
-       "path": [
-        "volume"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       }
      ]
     },
@@ -21721,10 +21499,6 @@
       {
        "label": "Result",
        "value": "4"
-      },
-      {
-       "label": "Total volume",
-       "value": "19,780"
       }
      ]
     },
@@ -21986,7 +21760,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -22274,7 +22048,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -22513,7 +22287,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -22864,7 +22638,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -22903,18 +22677,6 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "items"
-       ],
-       "label": "Total votes",
-       "path": [
-        "votes"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       }
      ]
     },
@@ -23043,15 +22805,6 @@
       {
        "label": "Trend",
        "value": "📈"
-      }
-     ]
-    },
-    {
-     "type": "stats",
-     "items": [
-      {
-       "label": "Total votes",
-       "value": "68"
       }
      ]
     },
@@ -23298,7 +23051,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -23549,7 +23302,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -23881,7 +23634,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -24367,7 +24120,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -24629,6 +24382,14 @@
        },
        "loom-street.example",
        "6"
+      ],
+      [
+       {
+        "text": "Brass Kettle",
+        "sub": "Owned by a group with its own tooling."
+       },
+       "brass-kettle.example",
+       "120"
       ]
      ],
      "id": "b457odd"
@@ -24950,7 +24711,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -25546,7 +25307,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -25558,18 +25319,6 @@
         "item_count"
        ],
        "format": "number"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "preview"
-       ],
-       "label": "Total employees",
-       "path": [
-        "employees"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       }
      ]
     },
@@ -25746,10 +25495,6 @@
       {
        "label": "Item count",
        "value": "22,140"
-      },
-      {
-       "label": "Total employees",
-       "value": "254"
       }
      ]
     },
@@ -25804,9 +25549,9 @@
       "title",
       "company",
       "email",
-      "country"
-     ],
-     "id": "bzpkzxd"
+      "country",
+      "employees"
+     ]
     }
    ],
    "more": {
@@ -25866,19 +25611,6 @@
        ]
       ],
       "replaces": "b1em4dhx"
-     },
-     {
-      "type": "list",
-      "title": "Columns",
-      "items": [
-       "full_name",
-       "title",
-       "company",
-       "email",
-       "country",
-       "employees"
-      ],
-      "replaces": "bzpkzxd"
      },
      {
       "type": "fields",
@@ -25957,7 +25689,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -26246,7 +25978,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -26740,7 +26472,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -27382,7 +27114,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -27709,7 +27441,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -28284,7 +28016,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -28554,9 +28286,15 @@
        "Natural",
        "Short",
        "All but colorpoint"
+      ],
+      [
+       "American Wirehair",
+       "United States",
+       "Mutation",
+       "Rex",
+       "All but colorpoint"
       ]
-     ],
-     "id": "b1ue2r14"
+     ]
     },
     {
      "type": "bars",
@@ -28576,62 +28314,6 @@
    "more": {
     "label": "Show more",
     "blocks": [
-     {
-      "type": "table",
-      "title": "Data",
-      "columns": [
-       "Breed",
-       "Country",
-       "Origin",
-       "Coat",
-       "Pattern"
-      ],
-      "rows": [
-       [
-        "Abyssinian",
-        "Ethiopia",
-        "Natural/Standard",
-        "Short",
-        "Ticked"
-       ],
-       [
-        "Aegean",
-        "Greece",
-        "Natural/Standard",
-        "Semi-long",
-        "Bi- or tri-colored"
-       ],
-       [
-        "American Curl",
-        "United States",
-        "Mutation",
-        "Short/Long",
-        "All"
-       ],
-       [
-        "American Bobtail",
-        "United States",
-        "Mutation",
-        "Short/Long",
-        "All"
-       ],
-       [
-        "American Shorthair",
-        "United States",
-        "Natural",
-        "Short",
-        "All but colorpoint"
-       ],
-       [
-        "American Wirehair",
-        "United States",
-        "Mutation",
-        "Rex",
-        "All but colorpoint"
-       ]
-      ],
-      "replaces": "b1ue2r14"
-     },
      {
       "type": "table",
       "title": "Links",
@@ -29092,7 +28774,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -29507,7 +29189,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -30203,7 +29885,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -30217,18 +29899,6 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "crates"
-       ],
-       "label": "Total downloads",
-       "path": [
-        "downloads"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       }
      ]
     },
@@ -30475,15 +30145,6 @@
       {
        "label": "Num versions",
        "value": "316"
-      }
-     ]
-    },
-    {
-     "type": "stats",
-     "items": [
-      {
-       "label": "Total downloads",
-       "value": "1,881,872,121"
       }
      ]
     },
@@ -33822,7 +33483,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -33856,26 +33517,26 @@
       {
        "type": "stat",
        "rows_path": [
-        "new_crates"
+        "popular_keywords"
        ],
-       "label": "Total downloads",
+       "label": "Average crates cnt",
        "path": [
-        "downloads"
+        "crates_cnt"
        ],
        "format": "number",
-       "aggregate": "sum"
+       "aggregate": "avg"
       },
       {
        "type": "stat",
        "rows_path": [
-        "most_downloaded"
+        "popular_categories"
        ],
-       "label": "Total recent downloads",
+       "label": "Average crates cnt",
        "path": [
-        "recent_downloads"
+        "crates_cnt"
        ],
        "format": "number",
-       "aggregate": "sum"
+       "aggregate": "avg"
       }
      ]
     },
@@ -34703,8 +34364,8 @@
        "value": "391,357"
       },
       {
-       "label": "Total downloads",
-       "value": "0"
+       "label": "Average crates cnt",
+       "value": "7,135.6"
       }
      ]
     },
@@ -34758,7 +34419,7 @@
        "1"
       ]
      ],
-     "id": "bphw8b1"
+     "id": "b59o6h3"
     }
    ],
    "more": {
@@ -34769,8 +34430,8 @@
       "title": "More",
       "items": [
        {
-        "label": "Total recent downloads",
-        "value": "7,130,654,360"
+        "label": "Average crates cnt",
+        "value": "20,492.9"
        }
       ]
      },
@@ -34781,9 +34442,9 @@
        "Name",
        "Default version",
        "Num versions",
-       "Yanked",
        "Max version",
-       "Newest version"
+       "Newest version",
+       "Max stable version"
       ],
       "rows": [
        [
@@ -34793,7 +34454,7 @@
         },
         "0.10.0",
         "1",
-        "No",
+        "0.10.0",
         "0.10.0",
         "0.10.0"
        ],
@@ -34804,7 +34465,7 @@
         },
         "0.1.0",
         "1",
-        "No",
+        "0.1.0",
         "0.1.0",
         "0.1.0"
        ],
@@ -34815,7 +34476,7 @@
         },
         "1.0.0",
         "1",
-        "No",
+        "1.0.0",
         "1.0.0",
         "1.0.0"
        ],
@@ -34826,7 +34487,7 @@
         },
         "1.0.0",
         "1",
-        "No",
+        "1.0.0",
         "1.0.0",
         "1.0.0"
        ],
@@ -34837,7 +34498,7 @@
         },
         "0.2.0",
         "1",
-        "No",
+        "0.2.0",
         "0.2.0",
         "0.2.0"
        ],
@@ -34848,7 +34509,7 @@
         },
         "1.0.0",
         "1",
-        "No",
+        "1.0.0",
         "1.0.0",
         "1.0.0"
        ],
@@ -34859,7 +34520,7 @@
         },
         "1.0.0",
         "1",
-        "No",
+        "1.0.0",
         "1.0.0",
         "1.0.0"
        ],
@@ -34870,7 +34531,7 @@
         },
         "1.0.0",
         "1",
-        "No",
+        "1.0.0",
         "1.0.0",
         "1.0.0"
        ],
@@ -34881,7 +34542,7 @@
         },
         "1.0.0",
         "1",
-        "No",
+        "1.0.0",
         "1.0.0",
         "1.0.0"
        ],
@@ -34892,12 +34553,12 @@
         },
         "0.0.9",
         "2",
-        "No",
+        "0.0.9",
         "0.0.9",
         "0.0.9"
        ]
       ],
-      "replaces": "bphw8b1"
+      "replaces": "b59o6h3"
      },
      {
       "type": "table",
@@ -36297,7 +35958,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -36311,18 +35972,6 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "versions"
-       ],
-       "label": "Total downloads",
-       "path": [
-        "downloads"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       }
      ]
     },
@@ -36560,15 +36209,6 @@
      ]
     },
     {
-     "type": "stats",
-     "items": [
-      {
-       "label": "Total downloads",
-       "value": "507,476,890"
-      }
-     ]
-    },
-    {
      "type": "table",
      "title": "Versions",
      "columns": [
@@ -36618,7 +36258,7 @@
        "/api/v1/crates/anyhow/1.0.101/download"
       ]
      ],
-     "id": "b4nvg5b"
+     "id": "b6vmlg5"
     }
    ],
    "more": {
@@ -36633,7 +36273,7 @@
        "Dl path",
        "Readme path",
        "Downloads",
-       "Yanked"
+       "Crate size"
       ],
       "rows": [
        [
@@ -36645,7 +36285,7 @@
         "/api/v1/crates/anyhow/1.0.105/download",
         "/api/v1/crates/anyhow/1.0.105/readme",
         "3,959,418",
-        "No"
+        "49,005"
        ],
        [
         {
@@ -36656,7 +36296,7 @@
         "/api/v1/crates/anyhow/1.0.104/download",
         "/api/v1/crates/anyhow/1.0.104/readme",
         "196,585,867",
-        "No"
+        "48,819"
        ],
        [
         {
@@ -36667,7 +36307,7 @@
         "/api/v1/crates/anyhow/1.0.103/download",
         "/api/v1/crates/anyhow/1.0.103/readme",
         "63,743,975",
-        "No"
+        "48,746"
        ],
        [
         {
@@ -36678,7 +36318,7 @@
         "/api/v1/crates/anyhow/1.0.102/download",
         "/api/v1/crates/anyhow/1.0.102/readme",
         "221,814,603",
-        "No"
+        "48,658"
        ],
        [
         {
@@ -36689,10 +36329,10 @@
         "/api/v1/crates/anyhow/1.0.101/download",
         "/api/v1/crates/anyhow/1.0.101/readme",
         "21,373,027",
-        "No"
+        "52,315"
        ]
       ],
-      "replaces": "b4nvg5b"
+      "replaces": "b6vmlg5"
      }
     ]
    }
@@ -36990,7 +36630,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -37176,8 +36816,7 @@
      "columns": [
       "DOI",
       "Title",
-      "Type",
-      "Is referenced by count"
+      "Type"
      ],
      "rows": [
       [
@@ -37186,8 +36825,7 @@
        {
         "text": "Reference entry",
         "tone": "plain"
-       },
-       "0"
+       }
       ],
       [
        "10.18356/9789211548570",
@@ -37195,8 +36833,7 @@
        {
         "text": "Monograph",
         "tone": "plain"
-       },
-       "0"
+       }
       ],
       [
        "10.18653/v1/2026.rag4reports-1.14",
@@ -37204,8 +36841,7 @@
        {
         "text": "Proceedings article",
         "tone": "plain"
-       },
-       "0"
+       }
       ]
      ]
     },
@@ -37429,7 +37065,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -37787,7 +37423,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -38278,7 +37914,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -38301,18 +37937,6 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "data"
-       ],
-       "label": "Total population",
-       "path": [
-        "Population"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       }
      ]
     },
@@ -38452,15 +38076,6 @@
    "title": "Datausa pop",
    "summary": "12 data.",
    "blocks": [
-    {
-     "type": "stats",
-     "items": [
-      {
-       "label": "Total population",
-       "value": "3,884,024,514"
-      }
-     ]
-    },
     {
      "type": "table",
      "title": "Data",
@@ -40265,7 +39880,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -40970,7 +40585,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -41622,7 +41237,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -41967,7 +41582,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -42453,7 +42068,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -42465,18 +42080,6 @@
         "total"
        ],
        "format": "number"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "comments"
-       ],
-       "label": "Total likes",
-       "path": [
-        "likes"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       }
      ]
     },
@@ -42600,10 +42203,6 @@
       {
        "label": "Total",
        "value": "340"
-      },
-      {
-       "label": "Total likes",
-       "value": "20"
       }
      ]
     },
@@ -42859,7 +42458,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -43311,7 +42910,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -43473,7 +43072,7 @@
      "label": "Highest reactions likes",
      "title": "Dave watched as the forest burned up on the hill.",
      "value": "1,448",
-     "sub": "Dave watched as the forest burned up on the hill, only a few miles from her house. The car had been hastily packed and Marta was inside trying to round up the last of the pets. Dave went through his mental list of the most important…",
+     "sub": "Dave watched as the forest burned up on the hill, only a few miles from her house. The car had been hastily packed and Marta was inside trying to round up the last of the pets.",
      "facts": [
       {
        "label": "Reactions dislikes",
@@ -43510,7 +43109,7 @@
       [
        {
         "text": "His mother had always taught him",
-        "sub": "His mother had always taught him not to ever think of himself as better than others. He'd tried to live by this motto. He never looked down on those who were less fortunate or who had less money than him. But the stupidity of the group of…"
+        "sub": "His mother had always taught him not to ever think of himself as better than others. He'd tried to live by this motto. He never looked down on those who were less fortunate or who had less money than him."
        },
        "192",
        "25"
@@ -43518,7 +43117,7 @@
       [
        {
         "text": "He was an expert but not in a discipline",
-        "sub": "He was an expert but not in a discipline that anyone could fully appreciate. He knew how to hold the cone just right so that the soft server ice-cream fell into it at the precise angle to form a perfect cone each and every time. It had…"
+        "sub": "He was an expert but not in a discipline that anyone could fully appreciate. He knew how to hold the cone just right so that the soft server ice-cream fell into it at the precise angle to form a perfect cone each and every time."
        },
        "859",
        "32"
@@ -43526,7 +43125,7 @@
       [
        {
         "text": "Dave watched as the forest burned up on the hill.",
-        "sub": "Dave watched as the forest burned up on the hill, only a few miles from her house. The car had been hastily packed and Marta was inside trying to round up the last of the pets. Dave went through his mental list of the most important…"
+        "sub": "Dave watched as the forest burned up on the hill, only a few miles from her house. The car had been hastily packed and Marta was inside trying to round up the last of the pets."
        },
        "1,448",
        "39"
@@ -43542,13 +43141,13 @@
       [
        {
         "text": "Hopes and dreams were dashed that day.",
-        "sub": "Hopes and dreams were dashed that day. It should have been expected, but it still came as a shock. The warning signs had been ignored in favor of the possibility, however remote, that it could actually happen. That possibility had grown…"
+        "sub": "Hopes and dreams were dashed that day. It should have been expected, but it still came as a shock. The warning signs had been ignored in favor of the possibility, however remote, that it could actually happen."
        },
        "119",
        "30"
       ]
      ],
-     "id": "by6jlpl"
+     "id": "bqarmbm"
     }
    ],
    "more": {
@@ -43567,7 +43166,7 @@
        [
         {
          "text": "His mother had always taught him",
-         "sub": "His mother had always taught him not to ever think of himself as better than others. He'd tried to live by this motto. He never looked down on those who were less fortunate or who had less money than him. But the stupidity of the group of…"
+         "sub": "His mother had always taught him not to ever think of himself as better than others. He'd tried to live by this motto. He never looked down on those who were less fortunate or who had less money than him."
         },
         "192",
         "25",
@@ -43576,7 +43175,7 @@
        [
         {
          "text": "He was an expert but not in a discipline",
-         "sub": "He was an expert but not in a discipline that anyone could fully appreciate. He knew how to hold the cone just right so that the soft server ice-cream fell into it at the precise angle to form a perfect cone each and every time. It had…"
+         "sub": "He was an expert but not in a discipline that anyone could fully appreciate. He knew how to hold the cone just right so that the soft server ice-cream fell into it at the precise angle to form a perfect cone each and every time."
         },
         "859",
         "32",
@@ -43585,7 +43184,7 @@
        [
         {
          "text": "Dave watched as the forest burned up on the hill.",
-         "sub": "Dave watched as the forest burned up on the hill, only a few miles from her house. The car had been hastily packed and Marta was inside trying to round up the last of the pets. Dave went through his mental list of the most important…"
+         "sub": "Dave watched as the forest burned up on the hill, only a few miles from her house. The car had been hastily packed and Marta was inside trying to round up the last of the pets."
         },
         "1,448",
         "39",
@@ -43603,7 +43202,7 @@
        [
         {
          "text": "Hopes and dreams were dashed that day.",
-         "sub": "Hopes and dreams were dashed that day. It should have been expected, but it still came as a shock. The warning signs had been ignored in favor of the possibility, however remote, that it could actually happen. That possibility had grown…"
+         "sub": "Hopes and dreams were dashed that day. It should have been expected, but it still came as a shock. The warning signs had been ignored in favor of the possibility, however remote, that it could actually happen."
         },
         "119",
         "30",
@@ -43612,7 +43211,7 @@
        [
         {
          "text": "Dave wasn't exactly sure how he had ended up",
-         "sub": "Dave wasn't exactly sure how he had ended up in this predicament. He ran through all the events that had lead to this current situation and it still didn't make sense. He wanted to spend some time to try and make sense of it all, but he…"
+         "sub": "Dave wasn't exactly sure how he had ended up in this predicament. He ran through all the events that had lead to this current situation and it still didn't make sense."
         },
         "15",
         "8",
@@ -43621,7 +43220,7 @@
        [
         {
          "text": "This is important to remember.",
-         "sub": "This is important to remember. Love isn't like pie. You don't need to divide it among all your friends and loved ones. No matter how much love you give, you can always give more. It doesn't run out, so don't try to hold back giving it as…"
+         "sub": "This is important to remember. Love isn't like pie. You don't need to divide it among all your friends and loved ones. No matter how much love you give, you can always give more."
         },
         "127",
         "26",
@@ -43639,7 +43238,7 @@
        [
         {
          "text": "There are different types of secrets.",
-         "sub": "There are different types of secrets. She had held onto plenty of them during her life, but this one was different. She found herself holding onto the worst type. It was the type of secret that could gnaw away at your insides if you…"
+         "sub": "There are different types of secrets. She had held onto plenty of them during her life, but this one was different. She found herself holding onto the worst type."
         },
         "703",
         "18",
@@ -43648,14 +43247,14 @@
        [
         {
          "text": "They rushed out the door.",
-         "sub": "They rushed out the door, grabbing anything and everything they could think of they might need. There was no time to double-check to make sure they weren't leaving something important behind. Everything was thrown into the car and they…"
+         "sub": "They rushed out the door, grabbing anything and everything they could think of they might need. There was no time to double-check to make sure they weren't leaving something important behind."
         },
         "455",
         "3",
         "4,504"
        ]
       ],
-      "replaces": "by6jlpl"
+      "replaces": "bqarmbm"
      }
     ]
    }
@@ -44116,7 +43715,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -45721,7 +45320,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -47290,7 +46889,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -48034,7 +47633,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -48468,7 +48067,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -48636,9 +48235,9 @@
       "Tomato sauce",
       "Fresh mozzarella cheese",
       "Fresh basil leaves",
-      "Olive oil"
-     ],
-     "id": "bgqlra6"
+      "Olive oil",
+      "Salt and pepper to taste"
+     ]
     },
     {
      "type": "list",
@@ -48648,9 +48247,9 @@
       "Roll out the pizza dough and spread tomato sauce evenly.",
       "Top with slices of fresh mozzarella and fresh basil leaves.",
       "Drizzle with olive oil and season with salt and pepper.",
-      "Bake in the preheated oven for 12-15 minutes or until the crust is golden brown."
-     ],
-     "id": "bm0rlqf"
+      "Bake in the preheated oven for 12-15 minutes or until the crust is golden brown.",
+      "Slice and serve hot."
+     ]
     },
     {
      "type": "list",
@@ -48681,32 +48280,6 @@
         "value": "98"
        }
       ]
-     },
-     {
-      "type": "list",
-      "title": "Ingredients",
-      "items": [
-       "Pizza dough",
-       "Tomato sauce",
-       "Fresh mozzarella cheese",
-       "Fresh basil leaves",
-       "Olive oil",
-       "Salt and pepper to taste"
-      ],
-      "replaces": "bgqlra6"
-     },
-     {
-      "type": "list",
-      "title": "Instructions",
-      "items": [
-       "Preheat the oven to 475°F (245°C).",
-       "Roll out the pizza dough and spread tomato sauce evenly.",
-       "Top with slices of fresh mozzarella and fresh basil leaves.",
-       "Drizzle with olive oil and season with salt and pepper.",
-       "Bake in the preheated oven for 12-15 minutes or until the crust is golden brown.",
-       "Slice and serve hot."
-      ],
-      "replaces": "bm0rlqf"
      },
      {
       "type": "list",
@@ -49248,7 +48821,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -49528,79 +49101,18 @@
        "3",
        "Easy",
        "Mexican"
+      ],
+      [
+       "Quinoa Salad with Avocado",
+       "20",
+       "15",
+       "4",
+       "Easy",
+       "Mediterranean"
       ]
-     ],
-     "id": "bvh63o6"
+     ]
     }
-   ],
-   "more": {
-    "label": "Show more",
-    "blocks": [
-     {
-      "type": "table",
-      "title": "Recipes",
-      "columns": [
-       "Name",
-       "Prep time minutes",
-       "Cook time minutes",
-       "Servings",
-       "Difficulty",
-       "Cuisine"
-      ],
-      "rows": [
-       [
-        "Classic Margherita Pizza",
-        "20",
-        "15",
-        "4",
-        "Easy",
-        "Italian"
-       ],
-       [
-        "Vegetarian Stir-Fry",
-        "15",
-        "20",
-        "3",
-        "Medium",
-        "Asian"
-       ],
-       [
-        "Chocolate Chip Cookies",
-        "15",
-        "10",
-        "24",
-        "Easy",
-        "American"
-       ],
-       [
-        "Chicken Alfredo Pasta",
-        "15",
-        "20",
-        "4",
-        "Medium",
-        "Italian"
-       ],
-       [
-        "Mango Salsa Chicken",
-        "15",
-        "25",
-        "3",
-        "Easy",
-        "Mexican"
-       ],
-       [
-        "Quinoa Salad with Avocado",
-        "20",
-        "15",
-        "4",
-        "Easy",
-        "Mediterranean"
-       ]
-      ],
-      "replaces": "bvh63o6"
-     }
-    ]
-   }
+   ]
   }
  },
  "api_dummy_test": {
@@ -49650,7 +49162,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -49891,7 +49403,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -50602,7 +50114,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -51451,7 +50963,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -51858,7 +51370,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -52901,7 +52413,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -53742,7 +53254,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -54876,7 +54388,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -55323,7 +54835,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -55717,7 +55229,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -57335,7 +56847,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -57814,7 +57326,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -58805,7 +58317,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -59329,7 +58841,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -60323,7 +59835,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -61632,7 +61144,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -62023,7 +61535,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -62108,33 +61620,28 @@
      "columns": [
       "Start date",
       "End date",
-      "Day count",
-      "Need bridge day"
+      "Day count"
      ],
      "rows": [
       [
        "3 Apr 2026",
        "5 Apr 2026",
-       "3",
-       "No"
+       "3"
       ],
       [
        "2 May 2026",
        "4 May 2026",
-       "3",
-       "No"
+       "3"
       ],
       [
        "23 May 2026",
        "25 May 2026",
-       "3",
-       "No"
+       "3"
       ],
       [
        "25 Dec 2026",
        "28 Dec 2026",
-       "4",
-       "No"
+       "4"
       ]
      ]
     }
@@ -62960,7 +62467,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -63363,24 +62870,9 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
-    {
-     "blocks": [
-      {
-       "type": "stat",
-       "rows_path": [],
-       "rows": "map",
-       "label": "Total downloads",
-       "path": [
-        "downloads"
-       ],
-       "format": "number",
-       "aggregate": "sum"
-      }
-     ]
-    },
     {
      "blocks": [
       {
@@ -63452,44 +62944,27 @@
    "summary": "3 results.",
    "blocks": [
     {
-     "type": "stats",
-     "items": [
-      {
-       "label": "Total downloads",
-       "value": "397,678,410"
-      }
-     ]
-    },
-    {
      "type": "table",
      "columns": [
       "Name",
       "Downloads",
-      "Package",
-      "Start",
-      "End"
+      "Package"
      ],
      "rows": [
       [
        "vue",
        "108,048,586",
-       "vue",
-       "30 Oct 2026",
-       "28 Nov 2026"
+       "vue"
       ],
       [
        "svelte",
        "41,468,507",
-       "svelte",
-       "30 Oct 2026",
-       "28 Nov 2026"
+       "svelte"
       ],
       [
        "preact",
        "248,161,317",
-       "preact",
-       "30 Oct 2026",
-       "28 Nov 2026"
+       "preact"
       ]
      ]
     }
@@ -63565,7 +63040,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -63806,7 +63281,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -65657,7 +65132,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -66822,7 +66297,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -68117,7 +67592,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -68772,7 +68247,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -69597,7 +69072,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -70575,7 +70050,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -71905,7 +71380,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -72819,7 +72294,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -73630,7 +73105,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -73935,7 +73410,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -74248,7 +73723,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -74448,9 +73923,10 @@
       "2026-12-02",
       "2026-12-03",
       "2026-12-04",
-      "2026-12-05"
-     ],
-     "id": "b15eq4fw"
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07"
+     ]
     },
     {
      "type": "list",
@@ -74460,42 +73936,15 @@
       "34.5",
       "35.3",
       "33.4",
+      "32.7",
+      "32.7",
       "32.7"
-     ],
-     "id": "bm18umj"
+     ]
     }
    ],
    "more": {
     "label": "Show more",
     "blocks": [
-     {
-      "type": "list",
-      "title": "Time",
-      "items": [
-       "2026-12-01",
-       "2026-12-02",
-       "2026-12-03",
-       "2026-12-04",
-       "2026-12-05",
-       "2026-12-06",
-       "2026-12-07"
-      ],
-      "replaces": "b15eq4fw"
-     },
-     {
-      "type": "list",
-      "title": "Temperature 2m max",
-      "items": [
-       "33.8",
-       "34.5",
-       "35.3",
-       "33.4",
-       "32.7",
-       "32.7",
-       "32.7"
-      ],
-      "replaces": "bm18umj"
-     },
      {
       "type": "list",
       "title": "Temperature 2m min",
@@ -74664,7 +74113,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -74918,7 +74367,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -75227,7 +74676,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -75311,50 +74760,14 @@
       [
        "natus nisi omnis corporis facere molestiae rerum in",
        "picsum.photos/seed/5/600"
+      ],
+      [
+       "accusamus ea aliquid et amet sequi nemo",
+       "picsum.photos/seed/6/600"
       ]
-     ],
-     "id": "b14lwixj"
+     ]
     }
-   ],
-   "more": {
-    "label": "Show more",
-    "blocks": [
-     {
-      "type": "table",
-      "columns": [
-       "Title",
-       "URL"
-      ],
-      "rows": [
-       [
-        "accusamus beatae ad facilis cum similique qui sunt",
-        "picsum.photos/seed/1/600"
-       ],
-       [
-        "reprehenderit est deserunt velit ipsam",
-        "picsum.photos/seed/2/600"
-       ],
-       [
-        "officia porro iure quia iusto qui ipsa ut modi",
-        "picsum.photos/seed/3/600"
-       ],
-       [
-        "culpa odio esse rerum omnis laboriosam voluptate repudiandae",
-        "picsum.photos/seed/4/600"
-       ],
-       [
-        "natus nisi omnis corporis facere molestiae rerum in",
-        "picsum.photos/seed/5/600"
-       ],
-       [
-        "accusamus ea aliquid et amet sequi nemo",
-        "picsum.photos/seed/6/600"
-       ]
-      ],
-      "replaces": "b14lwixj"
-     }
-    ]
-   }
+   ]
   }
  },
  "api_placeholder_post": {
@@ -75418,7 +74831,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -75593,7 +75006,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -75911,7 +75324,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -76363,7 +75776,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -77076,7 +76489,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -77490,7 +76903,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -79501,7 +78914,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -79516,18 +78929,6 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "urls"
-       ],
-       "label": "Total downloads",
-       "path": [
-        "downloads"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       },
       {
        "type": "text",
@@ -79886,10 +79287,6 @@
       {
        "label": "Roles",
        "value": "3"
-      },
-      {
-       "label": "Total downloads",
-       "value": "-45"
       }
      ]
     },
@@ -79910,8 +79307,8 @@
      "title": "Urls",
      "columns": [
       "Filename",
-      "Has sig",
-      "Packagetype"
+      "Packagetype",
+      "Python version"
      ],
      "rows": [
       [
@@ -79919,43 +79316,43 @@
         "text": "numpy-2.0.0-cp310-cp310-macosx_10_9_x86_64.whl",
         "sub": "3a8324dafa898f172e198a1c164eb01675bbcbf5895ac8f9b1f8078ea5c2fdb5"
        },
-       "No",
-       "Bdist wheel"
+       "Bdist wheel",
+       "cp310"
       ],
       [
        {
         "text": "numpy-2.0.0-cp310-cp310-macosx_11_0_arm64.whl",
         "sub": "b68f780b1719bee25794115b23dafd022aa4a835002077df58d4234ca6a23143"
        },
-       "No",
-       "Bdist wheel"
+       "Bdist wheel",
+       "cp310"
       ],
       [
        {
         "text": "numpy-2.0.0-cp310-cp310-macosx_14_0_arm64.whl",
         "sub": "3b61e1e77694c4ed929c8edebde7d2ac30dbf3ed452c1988b633569d3d7ff271"
        },
-       "No",
-       "Bdist wheel"
+       "Bdist wheel",
+       "cp310"
       ],
       [
        {
         "text": "numpy-2.0.0-cp310-cp310-macosx_14_0_x86_64.whl",
         "sub": "fc1f34b58ba54b5f202728083b5007d4b27dfcfd0edc616addadb0b35c7817d7"
        },
-       "No",
-       "Bdist wheel"
+       "Bdist wheel",
+       "cp310"
       ],
       [
        {
         "text": "numpy-2.0.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
         "sub": "e15fe51e3ebdaad1bccffdf9ba4b979c8b2fe2bd376d10bf9e9b59e1c6972a1a"
        },
-       "No",
-       "Bdist wheel"
+       "Bdist wheel",
+       "cp310"
       ]
      ],
-     "id": "boqaay3"
+     "id": "bs5p66o"
     },
     {
      "type": "fields",
@@ -80105,11 +79502,11 @@
       "title": "Urls",
       "columns": [
        "Filename",
-       "Has sig",
        "Packagetype",
        "Python version",
        "Size",
-       "Upload time"
+       "Upload time",
+       "Upload time iso 8601"
       ],
       "rows": [
        [
@@ -80117,10 +79514,10 @@
          "text": "numpy-2.0.0-cp310-cp310-macosx_10_9_x86_64.whl",
          "sub": "3a8324dafa898f172e198a1c164eb01675bbcbf5895ac8f9b1f8078ea5c2fdb5"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "21,214,540",
+        "16 Jun 2024, 13:06",
         "16 Jun 2024, 13:06"
        ],
        [
@@ -80128,10 +79525,10 @@
          "text": "numpy-2.0.0-cp310-cp310-macosx_11_0_arm64.whl",
          "sub": "b68f780b1719bee25794115b23dafd022aa4a835002077df58d4234ca6a23143"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "13,307,901",
+        "16 Jun 2024, 13:07",
         "16 Jun 2024, 13:07"
        ],
        [
@@ -80139,10 +79536,10 @@
          "text": "numpy-2.0.0-cp310-cp310-macosx_14_0_arm64.whl",
          "sub": "3b61e1e77694c4ed929c8edebde7d2ac30dbf3ed452c1988b633569d3d7ff271"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "5,238,781",
+        "16 Jun 2024, 13:07",
         "16 Jun 2024, 13:07"
        ],
        [
@@ -80150,10 +79547,10 @@
          "text": "numpy-2.0.0-cp310-cp310-macosx_14_0_x86_64.whl",
          "sub": "fc1f34b58ba54b5f202728083b5007d4b27dfcfd0edc616addadb0b35c7817d7"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "6,882,511",
+        "16 Jun 2024, 13:07",
         "16 Jun 2024, 13:07"
        ],
        [
@@ -80161,10 +79558,10 @@
          "text": "numpy-2.0.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
          "sub": "e15fe51e3ebdaad1bccffdf9ba4b979c8b2fe2bd376d10bf9e9b59e1c6972a1a"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "13,904,765",
+        "16 Jun 2024, 13:07",
         "16 Jun 2024, 13:07"
        ],
        [
@@ -80172,10 +79569,10 @@
          "text": "numpy-2.0.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
          "sub": "d6a86a2419c40c7b6f7cb4ef52c532c88e55490c4fa92885964757d507adddce"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "19,282,097",
+        "16 Jun 2024, 13:08",
         "16 Jun 2024, 13:08"
        ],
        [
@@ -80183,10 +79580,10 @@
          "text": "numpy-2.0.0-cp310-cp310-musllinux_1_1_x86_64.whl",
          "sub": "52d374989fffc21c74fba73eb05591cf3a56aaa135ee2427826217487028abd0"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "19,699,985",
+        "16 Jun 2024, 13:08",
         "16 Jun 2024, 13:08"
        ],
        [
@@ -80194,10 +79591,10 @@
          "text": "numpy-2.0.0-cp310-cp310-musllinux_1_2_aarch64.whl",
          "sub": "238aa5cac659347f916cfaf2343eba577e98c83edd1ad6ada5586018961bf667"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "14,406,309",
+        "16 Jun 2024, 13:09",
         "16 Jun 2024, 13:09"
        ],
        [
@@ -80205,10 +79602,10 @@
          "text": "numpy-2.0.0-cp310-cp310-win32.whl",
          "sub": "8bc4858aadfd1f3f2f815c03be62556115f43796b805943755a9aef5b6b29b04"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "6,358,424",
+        "16 Jun 2024, 13:09",
         "16 Jun 2024, 13:09"
        ],
        [
@@ -80216,10 +79613,10 @@
          "text": "numpy-2.0.0-cp310-cp310-win_amd64.whl",
          "sub": "9cde7d17991e0683f84bcfefcf4e3f43da6b37155b9e6a0429942494f044a7ef"
         },
-        "No",
         "Bdist wheel",
         "cp310",
         "16,507,217",
+        "16 Jun 2024, 13:09",
         "16 Jun 2024, 13:09"
        ],
        [
@@ -80227,10 +79624,10 @@
          "text": "numpy-2.0.0-cp311-cp311-macosx_10_9_x86_64.whl",
          "sub": "5852a1aea658c7134ea0977542fc4d1aa6f1f9876c6a14ffeecd9394d839bc16"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "21,218,342",
+        "16 Jun 2024, 13:10",
         "16 Jun 2024, 13:10"
        ],
        [
@@ -80238,10 +79635,10 @@
          "text": "numpy-2.0.0-cp311-cp311-macosx_11_0_arm64.whl",
          "sub": "774dba4a60298c55478b34f13c97a0ac2cf8d225320322976252a250ed04040a"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "13,272,871",
+        "16 Jun 2024, 13:10",
         "16 Jun 2024, 13:10"
        ],
        [
@@ -80249,10 +79646,10 @@
          "text": "numpy-2.0.0-cp311-cp311-macosx_14_0_arm64.whl",
          "sub": "014a611a907421d8098d5edc8c2b10c3583796ee8da4156f8f7de52c2f4c9d90"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "5,237,037",
+        "16 Jun 2024, 13:10",
         "16 Jun 2024, 13:10"
        ],
        [
@@ -80260,10 +79657,10 @@
          "text": "numpy-2.0.0-cp311-cp311-macosx_14_0_x86_64.whl",
          "sub": "4fc142d1789f1dff7b65f2d3237eb88db258a5a7fdfb981b895509887c92838d"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "6,886,342",
+        "16 Jun 2024, 13:11",
         "16 Jun 2024, 13:11"
        ],
        [
@@ -80271,10 +79668,10 @@
          "text": "numpy-2.0.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
          "sub": "cd37595f27a95ff976e8086bc4be1ede21ed24ca4bc127588da59197a65d066f"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "13,913,798",
+        "16 Jun 2024, 13:11",
         "16 Jun 2024, 13:11"
        ],
        [
@@ -80282,10 +79679,10 @@
          "text": "numpy-2.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
          "sub": "d1272a7bd6855dc717aeec5f553073a3c426b9c816126555f8e616392eab856b"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "19,292,279",
+        "16 Jun 2024, 13:11",
         "16 Jun 2024, 13:11"
        ],
        [
@@ -80293,10 +79690,10 @@
          "text": "numpy-2.0.0-cp311-cp311-musllinux_1_1_x86_64.whl",
          "sub": "1b54966a3f5a93d709672ad851f6db52461c0584bab52f2230cf76be482302c6"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "19,709,770",
+        "16 Jun 2024, 13:12",
         "16 Jun 2024, 13:12"
        ],
        [
@@ -80304,10 +79701,10 @@
          "text": "numpy-2.0.0-cp311-cp311-musllinux_1_2_aarch64.whl",
          "sub": "cc8b9340ac45b6cd8bb92a03f797dbe9b7949f5b3789482e1d824cbebc80fda7"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "14,417,906",
+        "16 Jun 2024, 13:12",
         "16 Jun 2024, 13:12"
        ],
        [
@@ -80315,10 +79712,10 @@
          "text": "numpy-2.0.0-cp311-cp311-win32.whl",
          "sub": "fa46614507d78ca8ce1567ac2c3bf7a79bfd413d6fc96dc6b415abaeb3734c0a"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "6,357,084",
+        "16 Jun 2024, 13:12",
         "16 Jun 2024, 13:12"
        ],
        [
@@ -80326,10 +79723,10 @@
          "text": "numpy-2.0.0-cp311-cp311-win_amd64.whl",
          "sub": "9b0f022ca4783b6e6239a53b988a4d315d67f9ae7126227fb2255054a558bd72"
         },
-        "No",
         "Bdist wheel",
         "cp311",
         "16,511,678",
+        "16 Jun 2024, 13:13",
         "16 Jun 2024, 13:13"
        ],
        [
@@ -80337,10 +79734,10 @@
          "text": "numpy-2.0.0-cp312-cp312-macosx_10_9_x86_64.whl",
          "sub": "b7c8899826a2d5c94f607f5e4a6f1a0e8b07c8fea3a5b674c5706115b8aad9bb"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "20,944,792",
+        "16 Jun 2024, 13:13",
         "16 Jun 2024, 13:13"
        ],
        [
@@ -80348,10 +79745,10 @@
          "text": "numpy-2.0.0-cp312-cp312-macosx_11_0_arm64.whl",
          "sub": "feec8ae7750d33565769c8bb7ba925d4e73ecb2de6cd8eaa6fd527fbd52797ee"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "13,042,186",
+        "16 Jun 2024, 13:14",
         "16 Jun 2024, 13:14"
        ],
        [
@@ -80359,10 +79756,10 @@
          "text": "numpy-2.0.0-cp312-cp312-macosx_14_0_arm64.whl",
          "sub": "3fab1dc9f176d3084a2546cf76eb213dc61586d015ef59b3b17947b0e40038af"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "4,977,729",
+        "16 Jun 2024, 13:14",
         "16 Jun 2024, 13:14"
        ],
        [
@@ -80370,10 +79767,10 @@
          "text": "numpy-2.0.0-cp312-cp312-macosx_14_0_x86_64.whl",
          "sub": "a09761ed64cedc1b94a7939e3ab3db587822320d90a77bef70fcb586ea7c1931"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "6,610,230",
+        "16 Jun 2024, 13:14",
         "16 Jun 2024, 13:14"
        ],
        [
@@ -80381,10 +79778,10 @@
          "text": "numpy-2.0.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
          "sub": "bb311f050169270d51ef0346d4c84c7df1c45af16ea304ed5f7151584788d32e"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "13,619,789",
+        "16 Jun 2024, 13:14",
         "16 Jun 2024, 13:14"
        ],
        [
@@ -80392,10 +79789,10 @@
          "text": "numpy-2.0.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
          "sub": "2895b56fc6b2abe37c03923b50415df483cf93e09e7438872280a5486131d804"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "18,993,635",
+        "16 Jun 2024, 13:15",
         "16 Jun 2024, 13:15"
        ],
        [
@@ -80403,10 +79800,10 @@
          "text": "numpy-2.0.0-cp312-cp312-musllinux_1_1_x86_64.whl",
          "sub": "df164c165a5194fc70e4a131f8db463e6baf34e0d191ed35d40a161ee4c885d4"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "19,408,219",
+        "16 Jun 2024, 13:15",
         "16 Jun 2024, 13:15"
        ],
        [
@@ -80414,10 +79811,10 @@
          "text": "numpy-2.0.0-cp312-cp312-musllinux_1_2_aarch64.whl",
          "sub": "004c440bad868bd3aff4fe4e293175a20da70cddff8674b3654eb2f112868ccf"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "14,101,574",
+        "16 Jun 2024, 13:16",
         "16 Jun 2024, 13:16"
        ],
        [
@@ -80425,10 +79822,10 @@
          "text": "numpy-2.0.0-cp312-cp312-win32.whl",
          "sub": "261849f1e851f4157198c50f67ea3462797283aa36dd4b0c24b15f63e8118481"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "6,060,205",
+        "16 Jun 2024, 13:16",
         "16 Jun 2024, 13:16"
        ],
        [
@@ -80436,10 +79833,10 @@
          "text": "numpy-2.0.0-cp312-cp312-win_amd64.whl",
          "sub": "ad9c4a93b8e395b755c53628573d75d7b21985d9a0f416e978d637084ccc8ec3"
         },
-        "No",
         "Bdist wheel",
         "cp312",
         "16,208,660",
+        "16 Jun 2024, 13:16",
         "16 Jun 2024, 13:16"
        ],
        [
@@ -80447,10 +79844,10 @@
          "text": "numpy-2.0.0-cp39-cp39-macosx_10_9_x86_64.whl",
          "sub": "7956fb78389e7a1b1d0aa20dd0cbda5110d68f5df77b0a704180f0959b4f8ad1"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "21,219,203",
+        "16 Jun 2024, 13:17",
         "16 Jun 2024, 13:17"
        ],
        [
@@ -80458,10 +79855,10 @@
          "text": "numpy-2.0.0-cp39-cp39-macosx_11_0_arm64.whl",
          "sub": "c6aecc990cc3e9a211365391c193805496e7c7df93854d577e6a03d8a2319a12"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "13,281,472",
+        "16 Jun 2024, 13:17",
         "16 Jun 2024, 13:17"
        ],
        [
@@ -80469,10 +79866,10 @@
          "text": "numpy-2.0.0-cp39-cp39-macosx_14_0_arm64.whl",
          "sub": "95ed3a23463e2608b54af1fbd3649cd403e81b82993685d2a21006291b879122"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "5,245,754",
+        "16 Jun 2024, 13:18",
         "16 Jun 2024, 13:18"
        ],
        [
@@ -80480,10 +79877,10 @@
          "text": "numpy-2.0.0-cp39-cp39-macosx_14_0_x86_64.whl",
          "sub": "d6a18e8f40820ffe78ea09233b58c0f8719707b738ef36efbdc34377989b7ea5"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "6,887,414",
+        "16 Jun 2024, 13:18",
         "16 Jun 2024, 13:18"
        ],
        [
@@ -80491,10 +79888,10 @@
          "text": "numpy-2.0.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
          "sub": "3b89abc57eebba1da98f615c7cb5d5b04bc105f00bda34d27048772d1be5a9fb"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "13,910,703",
+        "16 Jun 2024, 13:18",
         "16 Jun 2024, 13:18"
        ],
        [
@@ -80502,10 +79899,10 @@
          "text": "numpy-2.0.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
          "sub": "87d374e627205462a170f39e7d7ddd2b4166a0d8ab163377592c7f4fa935cc8c"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "19,285,329",
+        "16 Jun 2024, 13:19",
         "16 Jun 2024, 13:19"
        ],
        [
@@ -80513,10 +79910,10 @@
          "text": "numpy-2.0.0-cp39-cp39-musllinux_1_1_x86_64.whl",
          "sub": "c82e14e7d5dd9930993797e95121176acbc3ffc1bb0ccbd2f8f7be36285ebde0"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "19,705,286",
+        "16 Jun 2024, 13:19",
         "16 Jun 2024, 13:19"
        ],
        [
@@ -80524,10 +79921,10 @@
          "text": "numpy-2.0.0-cp39-cp39-musllinux_1_2_aarch64.whl",
          "sub": "822df89a5cce068cd178c52e9fdc10fc227966d9da0cce368610775e75111d24"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "14,409,686",
+        "16 Jun 2024, 13:19",
         "16 Jun 2024, 13:19"
        ],
        [
@@ -80535,10 +79932,10 @@
          "text": "numpy-2.0.0-cp39-cp39-win32.whl",
          "sub": "51e78ab01e44772d376efd3e1f48df618c0f6ed6aeac5e2242387f0c21a77ff7"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "6,363,194",
+        "16 Jun 2024, 13:20",
         "16 Jun 2024, 13:20"
        ],
        [
@@ -80546,10 +79943,10 @@
          "text": "numpy-2.0.0-cp39-cp39-win_amd64.whl",
          "sub": "6a1e1d76829f03b7ac9c90e2b158f06b69cddf9a06b96667dd7e2d96acdc0593"
         },
-        "No",
         "Bdist wheel",
         "cp39",
         "16,513,565",
+        "16 Jun 2024, 13:20",
         "16 Jun 2024, 13:20"
        ],
        [
@@ -80557,10 +79954,10 @@
          "text": "numpy-2.0.0-pp39-pypy39_pp73-macosx_10_9_x86_64.whl",
          "sub": "9ae097d246e03f9597e7275dc2f0b24f6845fbb5380ef0fac330cb1b087229f8"
         },
-        "No",
         "Bdist wheel",
         "pp39",
         "21,076,646",
+        "16 Jun 2024, 13:21",
         "16 Jun 2024, 13:21"
        ],
        [
@@ -80568,10 +79965,10 @@
          "text": "numpy-2.0.0-pp39-pypy39_pp73-macosx_14_0_x86_64.whl",
          "sub": "186610c93572d97b410f71ad9b59b20f2a23dcdd871f025bd5376a732b408520"
         },
-        "No",
         "Bdist wheel",
         "pp39",
         "6,743,807",
+        "16 Jun 2024, 13:21",
         "16 Jun 2024, 13:21"
        ],
        [
@@ -80579,10 +79976,10 @@
          "text": "numpy-2.0.0-pp39-pypy39_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
          "sub": "801a354ad1a6627dbac1d4167591db51ce59ed972064bfb9979f9a37a7782900"
         },
-        "No",
         "Bdist wheel",
         "pp39",
         "19,089,752",
+        "16 Jun 2024, 13:21",
         "16 Jun 2024, 13:21"
        ],
        [
@@ -80590,10 +79987,10 @@
          "text": "numpy-2.0.0-pp39-pypy39_pp73-win_amd64.whl",
          "sub": "5f9ffe311331410759da4d441d6d08dd54b80065f4946374e817611f4f9c527f"
         },
-        "No",
         "Bdist wheel",
         "pp39",
         "16,431,128",
+        "16 Jun 2024, 13:22",
         "16 Jun 2024, 13:22"
        ],
        [
@@ -80601,14 +79998,14 @@
          "text": "numpy-2.0.0.tar.gz",
          "sub": "0535fb1ada118002df3fe91b5c3b28bc0d90f879b881a5d8f68b1f9b79c44bfe"
         },
-        "No",
         "sdist",
         "source",
         "18,326,228",
+        "16 Jun 2024, 13:24",
         "16 Jun 2024, 13:24"
        ]
       ],
-      "replaces": "boqaay3"
+      "replaces": "bs5p66o"
      },
      {
       "type": "table",
@@ -118919,7 +118316,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -118934,19 +118331,6 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
-      },
-      {
-       "type": "stat",
-       "rows_path": [
-        "releases",
-        "2.23.0"
-       ],
-       "label": "Total downloads",
-       "path": [
-        "downloads"
-       ],
-       "format": "number",
-       "aggregate": "sum"
       },
       {
        "type": "text",
@@ -119704,10 +119088,6 @@
       {
        "label": "Roles",
        "value": "3"
-      },
-      {
-       "label": "Total downloads",
-       "value": "-3"
       }
      ]
     },
@@ -120262,7 +119642,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -120425,7 +119805,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -121563,7 +120943,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -121913,7 +121293,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -122091,7 +121471,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -123048,7 +122428,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -123271,7 +122651,7 @@
        "15 Apr 2025, 20:55"
       ]
      ],
-     "id": "btkv47c"
+     "id": "bpjzm7u"
     },
     {
      "type": "fields",
@@ -123299,9 +122679,9 @@
       "-53.41",
       "8",
       "163.24",
-      "62.96"
-     ],
-     "id": "bvbqmm9"
+      "62.96",
+      "53"
+     ]
     }
    ],
    "more": {
@@ -123314,125 +122694,71 @@
        "Mag",
        "Place",
        "Time",
-       "Updated",
-       "Geometry type"
+       "Updated"
       ],
       "rows": [
        [
         "5.5",
         "32 km W of Archidona, Ecuador",
         "31 Jan 2025, 23:02",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ],
        [
         "5",
         "Kermadec Islands, New Zealand",
         "31 Jan 2025, 15:58",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ],
        [
         "5.4",
         "145 km E of Kirakira, Solomon Islands",
         "31 Jan 2025, 12:04",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ],
        [
         "5.7",
         "58 km SSE of Blangpidie, Indonesia",
         "31 Jan 2025, 11:03",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ],
        [
         "5.7",
         "central Mid-Atlantic Ridge",
         "31 Jan 2025, 09:04",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ],
        [
         "5",
         "12 km ENE of Yujing, Taiwan",
         "30 Jan 2025, 07:16",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ],
        [
         "5.2",
         "13 km WSW of Takotna, Alaska",
         "30 Jan 2025, 04:40",
-        "17 Jul 2026, 19:46",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "17 Jul 2026, 19:46"
        ],
        [
         "5.1",
         "128 km SE of Sanana, Indonesia",
         "30 Jan 2025, 02:18",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ],
        [
         "5.1",
         "12 km ENE of Yujing, Taiwan",
         "30 Jan 2025, 02:11",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ],
        [
         "5.2",
         "South Atlantic Ocean",
         "29 Jan 2025, 01:32",
-        "15 Apr 2025, 20:55",
-        {
-         "text": "Point",
-         "tone": "plain"
-        }
+        "15 Apr 2025, 20:55"
        ]
       ],
-      "replaces": "btkv47c"
-     },
-     {
-      "type": "list",
-      "title": "Bbox",
-      "items": [
-       "-177.94",
-       "-53.41",
-       "8",
-       "163.24",
-       "62.96",
-       "53"
-      ],
-      "replaces": "bvbqmm9"
+      "replaces": "bpjzm7u"
      },
      {
       "type": "fields",
@@ -124057,7 +123383,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -124246,39 +123572,26 @@
       "Mag",
       "Place",
       "Time",
-      "Updated",
-      "Geometry type"
+      "Updated"
      ],
      "rows": [
       [
        "6.8",
        "Kuril Islands",
        "27 Dec 2024, 12:47",
-       "8 Mar 2025, 22:39",
-       {
-        "text": "Point",
-        "tone": "plain"
-       }
+       "8 Mar 2025, 22:39"
       ],
       [
        "6.1",
        "33 km W of Port-Vila, Vanuatu",
        "21 Dec 2024, 15:30",
-       "27 Feb 2025, 17:30",
-       {
-        "text": "Point",
-        "tone": "plain"
-       }
+       "27 Feb 2025, 17:30"
       ],
       [
        "7.3",
        "24 km WNW of Port-Vila, Vanuatu",
        "17 Dec 2024, 01:47",
-       "17 Jul 2026, 17:21",
-       {
-        "text": "Point",
-        "tone": "plain"
-       }
+       "17 Jul 2026, 17:21"
       ]
      ]
     },
@@ -124308,27 +123621,14 @@
       "-17.7",
       "47",
       "168.08",
-      "47.3"
-     ],
-     "id": "b10y38eq"
+      "47.3",
+      "146"
+     ]
     }
    ],
    "more": {
     "label": "Show more",
     "blocks": [
-     {
-      "type": "list",
-      "title": "Bbox",
-      "items": [
-       "151.24",
-       "-17.7",
-       "47",
-       "168.08",
-       "47.3",
-       "146"
-      ],
-      "replaces": "b10y38eq"
-     },
      {
       "type": "fields",
       "items": [
@@ -155547,7 +154847,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -156940,7 +156240,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -157030,7 +156330,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -157286,7 +156586,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -157494,7 +156794,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -157638,7 +156938,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -157750,7 +157050,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -157918,7 +157218,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -158204,7 +157504,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -158600,7 +157900,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -159062,7 +158362,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -159464,7 +158764,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -160119,7 +159419,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -160910,7 +160210,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -161642,7 +160942,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -161952,7 +161252,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -162261,7 +161561,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -162517,7 +161817,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -162806,7 +162106,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -163287,7 +162587,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -163776,7 +163076,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -164260,7 +163560,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -164439,7 +163739,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -164808,7 +164108,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -164917,6 +164217,19 @@
        "Bravo Orbit",
        "40.9%",
        "$4,497"
+      ],
+      [
+       {
+        "text": "Lumen Delta",
+        "sub": "Delta Lumen indigo echo kettle indigo bravo. River juniper alpha pine meadow north. lumen Juniper quartz echo orbit north river."
+       },
+       "14.8%",
+       "$9,338"
+      ],
+      [
+       "-",
+       "66.9%",
+       "-"
       ]
      ],
      "id": "b6nn3wl"
@@ -165081,7 +164394,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -165271,7 +164584,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -165504,7 +164817,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -165887,7 +165200,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -166152,7 +165465,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -166553,7 +165866,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -167105,7 +166418,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -167728,7 +167041,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -168214,7 +167527,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -168848,7 +168161,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -169349,7 +168662,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -169860,7 +169173,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -170274,7 +169587,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -170627,7 +169940,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -171206,7 +170519,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -171996,7 +171309,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -172486,7 +171799,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -172856,7 +172169,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -173477,7 +172790,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -174076,7 +173389,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -174658,7 +173971,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -175239,7 +174552,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -175631,7 +174944,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -175867,7 +175180,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -176337,7 +175650,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -176592,9 +175905,9 @@
       "coffee",
       "meadow",
       "orbit",
+      "indigo",
       "indigo"
-     ],
-     "id": "b1su6ys6"
+     ]
     }
    ],
    "more": {
@@ -176690,19 +176003,6 @@
        ]
       ],
       "replaces": "b5n990v"
-     },
-     {
-      "type": "list",
-      "title": "Tags",
-      "items": [
-       "coffee",
-       "coffee",
-       "meadow",
-       "orbit",
-       "indigo",
-       "indigo"
-      ],
-      "replaces": "b1su6ys6"
      },
      {
       "type": "fields",
@@ -177086,7 +176386,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -177820,7 +177120,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -178329,7 +177629,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -178533,7 +177833,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -179034,7 +178334,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -179305,9 +178605,9 @@
       "juniper",
       "juniper",
       "river",
-      "bravo"
-     ],
-     "id": "b9oylf0"
+      "bravo",
+      "indigo"
+     ]
     }
    ],
    "more": {
@@ -179418,19 +178718,6 @@
        ]
       ],
       "replaces": "bzvvrkb"
-     },
-     {
-      "type": "list",
-      "title": "Tags",
-      "items": [
-       "juniper",
-       "juniper",
-       "juniper",
-       "river",
-       "bravo",
-       "indigo"
-      ],
-      "replaces": "b9oylf0"
      }
     ]
    }
@@ -179697,7 +178984,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -179894,61 +179181,23 @@
        "11 Nov 2026",
        "-",
        "No"
+      ],
+      [
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "-",
+       "kettle@lumen.example",
+       "-"
       ]
-     ],
-     "id": "b1jibn09"
+     ]
     }
    ],
    "more": {
     "label": "Show more",
     "blocks": [
-     {
-      "type": "table",
-      "title": "Items",
-      "columns": [
-       "Date",
-       "Email",
-       "Active"
-      ],
-      "rows": [
-       [
-        "-",
-        "-",
-        "-"
-       ],
-       [
-        "18 Sep 2026",
-        "coffee@kettle.example",
-        "-"
-       ],
-       [
-        "16 Aug 2026",
-        "-",
-        "-"
-       ],
-       [
-        "-",
-        "-",
-        "Yes"
-       ],
-       [
-        "11 Nov 2026",
-        "-",
-        "No"
-       ],
-       [
-        "-",
-        "-",
-        "-"
-       ],
-       [
-        "-",
-        "kettle@lumen.example",
-        "-"
-       ]
-      ],
-      "replaces": "b1jibn09"
-     },
      {
       "type": "fields",
       "items": [
@@ -180339,7 +179588,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -181067,7 +180316,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -181278,6 +180527,16 @@
       [
        "-",
        "65.3%",
+       "-"
+      ],
+      [
+       "17 Jan 2026, 04:40",
+       "-",
+       "-"
+      ],
+      [
+       "-",
+       "-",
        "-"
       ]
      ],
@@ -181497,7 +180756,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -181771,7 +181030,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -181999,7 +181258,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -182467,7 +181726,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -183156,7 +182415,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -183379,6 +182638,16 @@
       [
        "-",
        "Quartz bravo north pine indigo coffee indigo.",
+       "-"
+      ],
+      [
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "38.7%",
+       "-",
        "-"
       ],
       [
@@ -183641,7 +182910,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -183956,7 +183225,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -184372,7 +183641,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -184873,7 +184142,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -185445,7 +184714,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -186239,7 +185508,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -186840,7 +186109,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -187101,7 +186370,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -187486,7 +186755,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -187953,7 +187222,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -188718,7 +187987,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -189355,7 +188624,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -190011,7 +189280,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -190613,7 +189882,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -190959,7 +190228,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -191071,72 +190340,24 @@
         "sub": "Kettle Lumen north delta kettle juniper north. Kettle harbour echo pine bravo juniper. quartz Harbour river kettle coffee bravo harbour."
        },
        "No"
+      ],
+      [
+       {
+        "text": "indigo.example",
+        "sub": "Orbit Juniper kettle north bravo juniper bravo. Harbour quartz alpha juniper quartz bravo. river Harbour alpha harbour kettle meadow orbit."
+       },
+       "-"
+      ],
+      [
+       {
+        "text": "quartz.example",
+        "sub": "Echo Bravo pine harbour lumen echo harbour. North orbit delta north coffee bravo. juniper Kettle harbour north echo harbour harbour."
+       },
+       "No"
       ]
-     ],
-     "id": "bm0ug5u"
+     ]
     }
-   ],
-   "more": {
-    "label": "Show more",
-    "blocks": [
-     {
-      "type": "table",
-      "columns": [
-       "Name",
-       "Active"
-      ],
-      "rows": [
-       [
-        {
-         "text": "echo.example",
-         "sub": "Bravo River juniper echo lumen meadow north. Meadow indigo lumen coffee pine quartz. north Coffee lumen orbit echo lumen north."
-        },
-        "No"
-       ],
-       [
-        {
-         "text": "pine.example",
-         "sub": "Pine Harbour quartz quartz alpha echo orbit. Lumen pine meadow harbour harbour pine. delta Juniper echo orbit indigo echo lumen."
-        },
-        "No"
-       ],
-       [
-        "alpha.example",
-        "-"
-       ],
-       [
-        {
-         "text": "delta.example",
-         "sub": "Orbit Pine orbit harbour quartz lumen alpha. Meadow lumen echo kettle pine echo. echo Kettle north bravo alpha indigo lumen."
-        },
-        "Yes"
-       ],
-       [
-        {
-         "text": "bravo.example",
-         "sub": "Kettle Lumen north delta kettle juniper north. Kettle harbour echo pine bravo juniper. quartz Harbour river kettle coffee bravo harbour."
-        },
-        "No"
-       ],
-       [
-        {
-         "text": "indigo.example",
-         "sub": "Orbit Juniper kettle north bravo juniper bravo. Harbour quartz alpha juniper quartz bravo. river Harbour alpha harbour kettle meadow orbit."
-        },
-        "-"
-       ],
-       [
-        {
-         "text": "quartz.example",
-         "sub": "Echo Bravo pine harbour lumen echo harbour. North orbit delta north coffee bravo. juniper Kettle harbour north echo harbour harbour."
-        },
-        "No"
-       ]
-      ],
-      "replaces": "bm0ug5u"
-     }
-    ]
-   }
+   ]
   }
  },
  "syn_071": {
@@ -191222,7 +190443,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -191449,7 +190670,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -191639,82 +190860,19 @@
         "tone": "good"
        },
        "echo@pine.example"
+      ],
+      [
+       "juniper.example",
+       "78.18",
+       {
+        "text": "Completed",
+        "tone": "good"
+       },
+       "pine@coffee.example"
       ]
-     ],
-     "id": "bs0q86i"
+     ]
     }
-   ],
-   "more": {
-    "label": "Show more",
-    "blocks": [
-     {
-      "type": "table",
-      "columns": [
-       "Name",
-       "Amount",
-       "Status",
-       "Email"
-      ],
-      "rows": [
-       [
-        "lumen.example",
-        "25.85",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "-"
-       ],
-       [
-        "kettle.example",
-        "-",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "coffee@quartz.example"
-       ],
-       [
-        "coffee.example",
-        "75.26",
-        {
-         "text": "Warning",
-         "tone": "warn"
-        },
-        "north@quartz.example"
-       ],
-       [
-        "river.example",
-        "65.71",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        },
-        "pine@echo.example"
-       ],
-       [
-        "indigo.example",
-        "78.82",
-        {
-         "text": "Pass",
-         "tone": "good"
-        },
-        "echo@pine.example"
-       ],
-       [
-        "juniper.example",
-        "78.18",
-        {
-         "text": "Completed",
-         "tone": "good"
-        },
-        "pine@coffee.example"
-       ]
-      ],
-      "replaces": "bs0q86i"
-     }
-    ]
-   }
+   ]
   }
  },
  "syn_073": {
@@ -191785,7 +190943,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -191961,7 +191119,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -192137,7 +191295,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -192204,7 +191362,6 @@
       "Name",
       "Share",
       "Price",
-      "Active",
       "Zip",
       "Date"
      ],
@@ -192213,7 +191370,6 @@
        "orbit.example",
        "87.3%",
        "$2,287",
-       "No",
        "66098",
        "14 Oct 2026"
       ],
@@ -192221,7 +191377,6 @@
        "kettle.example",
        "78.6%",
        "$1,583",
-       "No",
        "32997",
        "6 Feb 2026"
       ],
@@ -192229,7 +191384,6 @@
        "bravo.example",
        "-",
        "-",
-       "No",
        "32638",
        "11 Feb 2026"
       ]
@@ -192309,7 +191463,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -192523,7 +191677,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -192672,7 +191826,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -192889,7 +192043,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -193124,7 +192278,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -193309,7 +192463,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -193497,7 +192651,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -193654,7 +192808,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -193815,7 +192969,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -193976,7 +193130,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194063,7 +193217,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194153,7 +193307,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194240,7 +193394,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194330,7 +193484,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194417,7 +193571,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194509,7 +193663,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194604,7 +193758,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194696,7 +193850,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -194790,7 +193944,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -195078,7 +194232,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -195253,6 +194407,16 @@
        "-",
        "-",
        "-"
+      ],
+      [
+       "59.55",
+       "-",
+       "-"
+      ],
+      [
+       "-",
+       "-",
+       "2014"
       ]
      ],
      "id": "beqgc72"
@@ -195587,7 +194751,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -195792,66 +194956,15 @@
        "-",
        "-",
        "-"
+      ],
+      [
+       "76.4%",
+       "-",
+       "-"
       ]
-     ],
-     "id": "bf934fu"
+     ]
     }
-   ],
-   "more": {
-    "label": "Show more",
-    "blocks": [
-     {
-      "type": "table",
-      "columns": [
-       "Change",
-       "Date",
-       "Status"
-      ],
-      "rows": [
-       [
-        "-",
-        "14 May 2026",
-        {
-         "text": "Error",
-         "tone": "bad"
-        }
-       ],
-       [
-        "-",
-        "1 Jul 2026",
-        {
-         "text": "Pending",
-         "tone": "warn"
-        }
-       ],
-       [
-        {
-         "text": "50.5%",
-         "sub": "bravo quartz river echo harbour indigo juniper indigo river alpha meadow meadow alpha indigo delta quartz bravo pine harbour echo pine orbit indigo quartz river indigo meadow harbour delta lumen echo indigo meadow bravo lumen river orbit…"
-        },
-        "12 Feb 2026",
-        "-"
-       ],
-       [
-        "-",
-        "-",
-        "-"
-       ],
-       [
-        "-",
-        "-",
-        "-"
-       ],
-       [
-        "76.4%",
-        "-",
-        "-"
-       ]
-      ],
-      "replaces": "bf934fu"
-     }
-    ]
-   }
+   ]
   }
  },
  "syn_097": {
@@ -196057,7 +195170,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -196531,7 +195644,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -196727,6 +195840,19 @@
        "2000",
        "-",
        "68"
+      ],
+      [
+       "-",
+       "862",
+       "-"
+      ],
+      [
+       {
+        "text": "2021",
+        "sub": "Indigo Bravo meadow orbit indigo kettle meadow. Harbour meadow coffee quartz north delta. lumen Kettle indigo river quartz coffee pine."
+       },
+       "-",
+       "-"
       ]
      ],
      "id": "bszold9"
@@ -197096,7 +196222,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -197697,7 +196823,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -198225,7 +197351,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -198404,6 +197530,16 @@
        "quartz.example/harbour",
        "-",
        "-"
+      ],
+      [
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "-",
+       "-",
+       "82.7%"
       ],
       [
        "-",
@@ -198741,7 +197877,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -198927,6 +198063,16 @@
       ],
       [
        "2029",
+       "-",
+       "-"
+      ],
+      [
+       "-",
+       "7 Oct 2026",
+       "-"
+      ],
+      [
+       "2028",
        "-",
        "-"
       ]
@@ -199179,7 +198325,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -199630,7 +198776,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -200039,7 +199185,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -200241,7 +199387,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -200402,7 +199548,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -200610,7 +199756,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -200795,7 +199941,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -201006,7 +200152,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -201224,7 +200370,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -201406,7 +200552,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -201691,7 +200837,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -201869,7 +201015,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -202060,7 +201206,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -202302,7 +201448,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -202711,7 +201857,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -202877,6 +202023,11 @@
        "2006",
        "-",
        "-"
+      ],
+      [
+       "-",
+       "-",
+       "$6,617"
       ]
      ],
      "id": "b1qt1gi3"
@@ -203097,7 +202248,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -203388,7 +202539,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -203619,7 +202770,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -203916,7 +203067,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -204324,7 +203475,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -204711,7 +203862,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_fenced"
@@ -205011,7 +204162,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -205218,7 +204369,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -205408,7 +204559,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -205607,7 +204758,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -205802,7 +204953,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -205978,7 +205129,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -206201,7 +205352,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -206408,7 +205559,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -206589,7 +205740,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -206768,7 +205919,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "input": {
     "parse": "json_string"
@@ -207270,7 +206421,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -207528,7 +206679,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -207615,64 +206766,16 @@
        "error",
        "pending",
        "-"
+      ],
+      [
+       "https://pine.example/river",
+       "923",
+       "Indigo Alpha",
+       "-"
       ]
-     ],
-     "id": "ba0f5fp"
+     ]
     }
-   ],
-   "more": {
-    "label": "Show more",
-    "blocks": [
-     {
-      "type": "table",
-      "columns": [
-       "Column 1",
-       "Column 2",
-       "Column 3",
-       "Column 4"
-      ],
-      "rows": [
-       [
-        "https://delta.example/river",
-        "1568",
-        "Alpha Coffee",
-        "fail"
-       ],
-       [
-        "799",
-        "warning",
-        "-",
-        "-"
-       ],
-       [
-        "Coffee Bravo",
-        "completed",
-        "Pine Echo",
-        "-"
-       ],
-       [
-        "error",
-        "4234",
-        "https://meadow.example/alpha",
-        "525"
-       ],
-       [
-        "Quartz River",
-        "error",
-        "pending",
-        "-"
-       ],
-       [
-        "https://pine.example/river",
-        "923",
-        "Indigo Alpha",
-        "-"
-       ]
-      ],
-      "replaces": "ba0f5fp"
-     }
-    ]
-   }
+   ]
   }
  },
  "syn_147": {
@@ -207813,7 +206916,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -208095,7 +207198,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -208412,7 +207515,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -208506,6 +207609,18 @@
        "Juniper Echo",
        "-",
        "-"
+      ],
+      [
+       "4869",
+       "https://lumen.example/delta",
+       "-",
+       "-"
+      ],
+      [
+       "https://bravo.example/coffee",
+       "2437",
+       "fail",
+       "https://alpha.example/orbit"
       ]
      ],
      "id": "b15l2ztq"
@@ -208700,7 +207815,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -208917,7 +208032,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -209217,7 +208332,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -209310,6 +208425,12 @@
        "error",
        "https://delta.example/indigo",
        "-",
+       "-"
+      ],
+      [
+       "pending",
+       "387",
+       "Meadow River",
        "-"
       ]
      ],
@@ -209422,7 +208543,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -209511,7 +208632,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -209605,7 +208726,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -209755,7 +208876,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -209801,46 +208922,16 @@
       ],
       [
        "https://bravo.example/river"
+      ],
+      [
+       "https://quartz.example/delta"
+      ],
+      [
+       "Echo meadow river lumen north."
       ]
-     ],
-     "id": "b1pa3u9x"
+     ]
     }
-   ],
-   "more": {
-    "label": "Show more",
-    "blocks": [
-     {
-      "type": "table",
-      "columns": [
-       "Value"
-      ],
-      "rows": [
-       [
-        "Kettle Echo"
-       ],
-       [
-        "https://bravo.example/river"
-       ],
-       [
-        "https://coffee.example/river"
-       ],
-       [
-        "https://kettle.example/delta"
-       ],
-       [
-        "https://bravo.example/river"
-       ],
-       [
-        "https://quartz.example/delta"
-       ],
-       [
-        "Echo meadow river lumen north."
-       ]
-      ],
-      "replaces": "b1pa3u9x"
-     }
-    ]
-   }
+   ]
   }
  },
  "syn_157": {
@@ -209881,7 +208972,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -209975,7 +209066,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -210107,7 +209198,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -210199,7 +209290,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -210245,46 +209336,16 @@
       ],
       [
        "Delta coffee indigo coffee pine quartz echo orbit lumen quartz."
+      ],
+      [
+       "North Kettle"
+      ],
+      [
+       "https://pine.example/alpha"
       ]
-     ],
-     "id": "b1s0r47y"
+     ]
     }
-   ],
-   "more": {
-    "label": "Show more",
-    "blocks": [
-     {
-      "type": "table",
-      "columns": [
-       "Value"
-      ],
-      "rows": [
-       [
-        "Bravo echo delta echo harbour."
-       ],
-       [
-        "Quartz echo delta quartz indigo lumen river alpha north indigo."
-       ],
-       [
-        "Pine Orbit"
-       ],
-       [
-        "Meadow indigo north lumen lumen meadow coffee alpha quartz lumen lumen."
-       ],
-       [
-        "Delta coffee indigo coffee pine quartz echo orbit lumen quartz."
-       ],
-       [
-        "North Kettle"
-       ],
-       [
-        "https://pine.example/alpha"
-       ]
-      ],
-      "replaces": "b1s0r47y"
-     }
-    ]
-   }
+   ]
   }
  },
  "syn_161": {
@@ -210404,7 +209465,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -210624,7 +209685,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -210837,7 +209898,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -211064,7 +210125,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -211300,7 +210361,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -211536,7 +210597,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -211686,7 +210747,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -211836,7 +210897,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -211991,7 +211052,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {
@@ -212161,7 +211222,7 @@
   "status": "ready",
   "spec": {
    "schema_version": 1,
-   "compiler_version": "rules-6",
+   "compiler_version": "rules-7",
    "source": "rules",
    "sections": [
     {

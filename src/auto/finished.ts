@@ -17,6 +17,7 @@ type Obj = { [key: string]: any };
 
 const VISIBLE_ROWS = 5;
 const VISIBLE_ITEMS = 5;
+const SPARE_ROWS = 2;
 const VISIBLE_STATS = 3;
 const MORE_ROWS = 50;
 const SUMMARY_MAX = 320;
@@ -26,6 +27,10 @@ const SUB_MAX = 240;
 const PICK_LABEL = /score|rating|\bfit\b|relevance|confidence|match|quality|volume|traffic|clicks|visits|mentions|visibility|votes|downloads|stars|revenue|sales|impressions|citations|followers|likes|views|population|\brank\b|position/i;
 const LOW_IS_BEST = /\brank\b|position/i;
 const NUMBER_FORMATS = ["number", "percent", "currency", "integer"];
+// A run that stopped ("Status: Failed") leads with why, not with the status word.
+const STATUS_LABEL = /^(?:status|state|result|outcome)$/i;
+const STOPPED = /^(?:fail(?:ed|ure)?|error(?:ed)?|skipped|skip|blocked|cancel(?:l)?ed|rejected|not found|no match)$/i;
+const REASON_LABEL = /^(?:(?:failure|skip|skipped|error|block(?:ed)?)\s+)?(?:reason|error|error message|message|why|explanation)$/i;
 // Tones from worst to best, for putting what needs fixing first.
 const TONE_ORDER: Record<string, number> = { bad: 0, warn: 1 };
 // How a count of a check result reads in a sentence: "2 failed", "3 warnings".
@@ -64,6 +69,7 @@ const DOCUMENT_SUMMARY_KEY = rx("^(?:meta[_ ]?description|description|summary|ex
 const COUNT_LABEL = /\b(?:count|total|items|results|rows|found)\b/i;
 const SCORE_LABEL = /\bscore\b/i;
 // Labels that describe the data, not the result: left off the card.
+const FLAG_LABEL = rx("^(?:is|has|was|can)\\s", "i");
 const TECHNICAL_LABEL = rx("^(?:(?:schema|compiler|api|format)\\s+version|version|schema|uuid|guid|id|.*\\sids?|short ref|content (?:format|type)|kind|limit|offset|page size|.*\\smode|api|status code|http status|ok|cursor|next cursor|num found exact|(?:first|last|next|prev(?:ious)?) page url)$", "i");
 // A paging number such as "Skip 0" or "Per page 20" says how the list was asked for, not what it holds.
 const PAGING_LABEL = /^(?:skip|start|offset|limit|per page|items per page|page|current page|last page|num found|took)$/i;
@@ -248,8 +254,18 @@ function clip(value: string | null | undefined, max: number): string | null {
   if (value == null) return null;
   if (len(value) <= max) return value;
   const cut = head(value, max - 1);
+  // A whole sentence reads better than one cut in the middle: end at the last full stop when it keeps most of the text.
+  const chars = Array.from(cut);
+  for (let i = chars.length - 2; i >= Math.ceil(max * 0.6) - 1; i--) {
+    if (/[.!?]/.test(chars[i]) && /[ \t\n]/.test(chars[i + 1]) && /[a-z0-9)\]"']/.test(chars[i - 1] ?? "")) return chars.slice(0, i + 1).join("");
+  }
   const kept = cut.replace(rx("\\s+\\S*$"), "");
   return `${kept === "" ? cut : kept}…`;
+}
+
+// Hiding one or two rows behind "Show more" saves nothing: a list that nearly fits is shown whole.
+function shownCount(size: number, base: number): number {
+  return size <= base + SPARE_ROWS ? size : base;
 }
 
 function bulletList(title: string | null, lines: string[]): Obj {
@@ -484,6 +500,7 @@ class Maker {
     let columns: Obj[] = (block.columns ?? []).filter((column: Obj) => column.format !== "image");
     const plain = columns.filter((column) => !TECHNICAL_LABEL.test(String(column.label ?? "")));
     if (plain.some((column) => !column.hidden)) columns = plain;
+    columns = this.quietColumns(columns, rows);
     let shown = columns.filter((column) => !column.hidden);
     this.counts.push([rows.length, title !== null && title !== "Details" ? title : countedAs(shown[0])]);
     if (shown.length === 0) return;
@@ -497,10 +514,27 @@ class Maker {
     this.pieces.push({ kind: "table", title, columns: shown, sub, rows: rows.slice(0, MORE_ROWS), all: rows, total: rows.length, charted, rows_path: block.rows_path });
   }
 
+  // A column that says the same thing on every row is noise: it goes. A yes or no flag such as
+  // "Is verified" moves to the end, so it shows under "Show more" and leaves room for the real columns.
+  private quietColumns(columns: Obj[], rows: Row[]): Obj[] {
+    if (rows.length < 3) return columns;
+    const same = columns.slice(1).filter((column) => {
+      if (column.key) return false;
+      const values = rows.map(([, row]) => formatted(at(row, column.path), column.format, column.currency_code));
+      return values.every((value) => value != null && String(value) !== "") && new Set(values.map(String)).size === 1;
+    });
+    let kept = without(columns, same);
+    if (!kept.some((column) => !column.hidden)) kept = columns;
+    const flags = kept.slice(1).filter((column) => column.format === "boolean" && FLAG_LABEL.test(String(column.label ?? "")));
+    return [...without(kept, flags), ...flags];
+  }
+
   // ---- the sentence at the top ----
 
   private pickSummary(): string | null {
     if (this.document?.summary) return this.document.summary;
+    const stopped = this.failureSummary();
+    if (stopped !== null) return stopped;
     const text = this.pieces.find((piece) => piece.kind === "text" && piece.first);
     if (text) {
       const clean = unmarked(text.body);
@@ -517,6 +551,30 @@ class Maker {
     }
     if (this.sentences.length > 0) return wholeSentences(this.useSentence(this.sentences[0]));
     return this.countedSummary();
+  }
+
+  // "Failed: the sheet has no rows." The reason leaves the fields it came from, the status tile goes
+  // (the summary says it) and the fields it sat with move onto the card.
+  private failureSummary(): string | null {
+    const stat = this.stats.find((item) => STATUS_LABEL.test(item.label) && STOPPED.test(item.value));
+    if (!stat) return null;
+    let found: { rank: [number, number]; piece: Piece; item: Obj } | null = null;
+    for (const piece of this.pieces) {
+      if (piece.kind !== "fields") continue;
+      piece.items.forEach((item: Obj, index: number) => {
+        if (!REASON_LABEL.test(item.label) || String(item.value).split(/\s+/).filter(Boolean).length < 3) return;
+        const rank: [number, number] = [String(item.label).includes(" ") ? 0 : 1, index];
+        if (found === null || rank[0] < found.rank[0] || (rank[0] === found.rank[0] && rank[1] < found.rank[1])) found = { rank, piece, item };
+      });
+      if (found) break;
+    }
+    if (found === null) return null;
+    const { piece, item } = found as { piece: Piece; item: Obj };
+    piece.items = piece.items.filter((other: Obj) => other !== item);
+    piece.details = false;
+    this.stats = this.stats.filter((other) => other !== stat);
+    const text = `${stat.value}: ${item.value}`;
+    return wholeSentences(/[.!?…]$/.test(text) ? text : `${text}.`);
   }
 
   private useSentence(sentence: string): string {
@@ -756,7 +814,8 @@ class Maker {
     const full = this.gridOf(piece, piece.columns.slice(0, MORE_COLUMNS), piece.rows);
     let front = piece.columns.slice(0, piece.sub ? MAIN_COLUMNS - 1 : MAIN_COLUMNS);
     if (this.narrow(piece)) front = piece.columns.slice(0, MORE_COLUMNS);
-    const shown = this.gridOf(piece, front, piece.rows.slice(piece.picked ? 1 : 0, VISIBLE_ROWS + (piece.picked ? 1 : 0)));
+    const rest = piece.rows.slice(piece.picked ? 1 : 0);
+    const shown = this.gridOf(piece, front, rest.slice(0, shownCount(rest.length, VISIBLE_ROWS)));
     if (shown === null) return [null, full];
     // "Show more" puts the whole table in the place of the card's table.
     return standIn(shown, full);
@@ -1000,7 +1059,7 @@ function trimmed(block: Obj): Obj {
 function listBlocks(piece: Piece): [Obj | null, Obj | null] {
   const items = piece.items.slice(0, MORE_ROWS).map((item: string) => clip(item, ITEM_MAX));
   const made = (lines: string[]) => compactObj({ type: "list", title: clip(piece.title, 80), items: lines });
-  return standIn(made(items.slice(0, VISIBLE_ITEMS)), made(items));
+  return standIn(made(items.slice(0, shownCount(items.length, VISIBLE_ITEMS))), made(items));
 }
 
 function fieldsBlock(piece: Piece): Obj | null {
