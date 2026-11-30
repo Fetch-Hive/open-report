@@ -63,7 +63,7 @@ const SAYS_AVERAGE = /^(?:average|avg|mean)\b/i;
 
 // A measure with one of these names is averaged over the rows, not added up.
 // Per-item measures that do not add up across items: the search volume of ten keywords is not one total.
-const NOT_ADDITIVE = /volume|searches|followers|subscribers|population|stars|forks|watchers|likes|votes|reviews|downloads|backlinks|authority|employees|headcount|market_?cap|valuation|height|weight|width|elevation|temperature/i;
+const NOT_ADDITIVE = /followers|subscribers|authority|domain_?rank|height|weight|width|elevation|temperature/i;
 const AVERAGE_KEY = /score|rating|rate|ratio|percent|pct|price|avg|average|mean|median|position|rank|age|duration|time|share|confidence|difficulty|cpc|ctr|density|relevance|quality|(?:^|_)(?:fit|signal)$/i;
 // A stat with one of these names already says how long its list is.
 const COUNT_KEY = /(?:count|total|length|size)$|^total/i;

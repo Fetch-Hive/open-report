@@ -21415,6 +21415,18 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
+      },
+      {
+       "type": "stat",
+       "rows_path": [
+        "result"
+       ],
+       "label": "Total volume",
+       "path": [
+        "volume"
+       ],
+       "format": "number",
+       "aggregate": "sum"
       }
      ]
     },
@@ -21499,6 +21511,10 @@
       {
        "label": "Result",
        "value": "4"
+      },
+      {
+       "label": "Total volume",
+       "value": "19,780"
       }
      ]
     },
@@ -22677,6 +22693,18 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
+      },
+      {
+       "type": "stat",
+       "rows_path": [
+        "items"
+       ],
+       "label": "Total votes",
+       "path": [
+        "votes"
+       ],
+       "format": "number",
+       "aggregate": "sum"
       }
      ]
     },
@@ -22805,6 +22833,15 @@
       {
        "label": "Trend",
        "value": "📈"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total votes",
+       "value": "68"
       }
      ]
     },
@@ -25319,6 +25356,18 @@
         "item_count"
        ],
        "format": "number"
+      },
+      {
+       "type": "stat",
+       "rows_path": [
+        "preview"
+       ],
+       "label": "Total employees",
+       "path": [
+        "employees"
+       ],
+       "format": "number",
+       "aggregate": "sum"
       }
      ]
     },
@@ -25495,6 +25544,10 @@
       {
        "label": "Item count",
        "value": "22,140"
+      },
+      {
+       "label": "Total employees",
+       "value": "254"
       }
      ]
     },
@@ -29899,6 +29952,18 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
+      },
+      {
+       "type": "stat",
+       "rows_path": [
+        "crates"
+       ],
+       "label": "Total downloads",
+       "path": [
+        "downloads"
+       ],
+       "format": "number",
+       "aggregate": "sum"
       }
      ]
     },
@@ -30145,6 +30210,15 @@
       {
        "label": "Num versions",
        "value": "316"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total downloads",
+       "value": "1,881,872,121"
       }
      ]
     },
@@ -33517,26 +33591,26 @@
       {
        "type": "stat",
        "rows_path": [
-        "popular_keywords"
+        "new_crates"
        ],
-       "label": "Average crates cnt",
+       "label": "Total downloads",
        "path": [
-        "crates_cnt"
+        "downloads"
        ],
        "format": "number",
-       "aggregate": "avg"
+       "aggregate": "sum"
       },
       {
        "type": "stat",
        "rows_path": [
-        "popular_categories"
+        "most_downloaded"
        ],
-       "label": "Average crates cnt",
+       "label": "Total recent downloads",
        "path": [
-        "crates_cnt"
+        "recent_downloads"
        ],
        "format": "number",
-       "aggregate": "avg"
+       "aggregate": "sum"
       }
      ]
     },
@@ -34364,8 +34438,8 @@
        "value": "391,357"
       },
       {
-       "label": "Average crates cnt",
-       "value": "7,135.6"
+       "label": "Total downloads",
+       "value": "0"
       }
      ]
     },
@@ -34430,8 +34504,8 @@
       "title": "More",
       "items": [
        {
-        "label": "Average crates cnt",
-        "value": "20,492.9"
+        "label": "Total recent downloads",
+        "value": "7,130,654,360"
        }
       ]
      },
@@ -35972,6 +36046,18 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
+      },
+      {
+       "type": "stat",
+       "rows_path": [
+        "versions"
+       ],
+       "label": "Total downloads",
+       "path": [
+        "downloads"
+       ],
+       "format": "number",
+       "aggregate": "sum"
       }
      ]
     },
@@ -36205,6 +36291,15 @@
       {
        "label": "Readme path",
        "value": "/api/v1/crates/anyhow/1.0.102/readme"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total downloads",
+       "value": "507,476,890"
       }
      ]
     },
@@ -37937,6 +38032,18 @@
        "path": [],
        "format": "number",
        "aggregate": "count"
+      },
+      {
+       "type": "stat",
+       "rows_path": [
+        "data"
+       ],
+       "label": "Total population",
+       "path": [
+        "Population"
+       ],
+       "format": "number",
+       "aggregate": "sum"
       }
      ]
     },
@@ -38076,6 +38183,15 @@
    "title": "Datausa pop",
    "summary": "12 data.",
    "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total population",
+       "value": "3,884,024,514"
+      }
+     ]
+    },
     {
      "type": "table",
      "title": "Data",
@@ -42080,6 +42196,18 @@
         "total"
        ],
        "format": "number"
+      },
+      {
+       "type": "stat",
+       "rows_path": [
+        "comments"
+       ],
+       "label": "Total likes",
+       "path": [
+        "likes"
+       ],
+       "format": "number",
+       "aggregate": "sum"
       }
      ]
     },
@@ -42203,6 +42331,10 @@
       {
        "label": "Total",
        "value": "340"
+      },
+      {
+       "label": "Total likes",
+       "value": "20"
       }
      ]
     },
@@ -62876,6 +63008,21 @@
     {
      "blocks": [
       {
+       "type": "stat",
+       "rows_path": [],
+       "rows": "map",
+       "label": "Total downloads",
+       "path": [
+        "downloads"
+       ],
+       "format": "number",
+       "aggregate": "sum"
+      }
+     ]
+    },
+    {
+     "blocks": [
+      {
        "type": "chart",
        "kind": "bar",
        "rows_path": [],
@@ -62943,6 +63090,15 @@
    "title": "Npm downloads bulk",
    "summary": "3 results.",
    "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total downloads",
+       "value": "397,678,410"
+      }
+     ]
+    },
     {
      "type": "table",
      "columns": [
@@ -78931,6 +79087,18 @@
        "aggregate": "count"
       },
       {
+       "type": "stat",
+       "rows_path": [
+        "urls"
+       ],
+       "label": "Total downloads",
+       "path": [
+        "downloads"
+       ],
+       "format": "number",
+       "aggregate": "sum"
+      },
+      {
        "type": "text",
        "title": "Info description",
        "path": [
@@ -79287,6 +79455,10 @@
       {
        "label": "Roles",
        "value": "3"
+      },
+      {
+       "label": "Total downloads",
+       "value": "-45"
       }
      ]
     },
@@ -118333,6 +118505,19 @@
        "aggregate": "count"
       },
       {
+       "type": "stat",
+       "rows_path": [
+        "releases",
+        "2.23.0"
+       ],
+       "label": "Total downloads",
+       "path": [
+        "downloads"
+       ],
+       "format": "number",
+       "aggregate": "sum"
+      },
+      {
        "type": "text",
        "title": "Info description",
        "path": [
@@ -119088,6 +119273,10 @@
       {
        "label": "Roles",
        "value": "3"
+      },
+      {
+       "label": "Total downloads",
+       "value": "-3"
       }
      ]
     },

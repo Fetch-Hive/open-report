@@ -32,7 +32,7 @@ output as it is in that case. This happens for:
    repeats is a category, a long text is a written section.
 3. **Checks the layout against the data.** A block whose field is missing or
    the wrong type is dropped, and a column that is mostly empty is hidden.
-   Numbers that do not add up (search volume, followers, stars) get no total.
+   Numbers that do not add up (followers, domain authority, height) get no total.
 4. **Writes the card.** The summary is the output's own summary field, the
    first sentence of a text answer, or a sentence made from the data: the top
    pick of a ranked list ("Highest score: Acme (92). 12 companies in all.") or
