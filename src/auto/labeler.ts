@@ -35,7 +35,12 @@ export function label(key: unknown, max = MAX_LABEL_LENGTH): string {
 export function nestedLabel(parentKey: unknown, key: unknown, max = MAX_LABEL_LENGTH): string {
   if (GENERIC_PARENTS.includes(String(parentKey ?? "").toLowerCase())) return label(key, max);
   if (GENERIC_CHILDREN.includes(String(key ?? "").toLowerCase())) return label(parentKey, max);
-  return truncate(`${label(parentKey, max)} ${label(key, max).replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase())}`, max);
+  const head = label(parentKey, max);
+  let tail = label(key, max).replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
+  // "Primary keyword" and "Keyword difficulty" make "Primary keyword difficulty", not "keyword keyword".
+  const space = tail.indexOf(" ");
+  if (space > 0 && (head.split(" ").pop() ?? "").toLowerCase() === tail.slice(0, space).toLowerCase()) tail = tail.slice(space + 1);
+  return truncate(`${head} ${tail}`, max);
 }
 
 function wordForm(word: string, index: number): string {

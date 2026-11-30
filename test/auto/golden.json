@@ -25738,6 +25738,136 @@
    }
   }
  },
+ "api_agify": {
+  "title": "Agify",
+  "output": {
+   "count": 426587,
+   "name": "alex",
+   "age": 45
+  },
+  "analysis_status": "ok",
+  "shape": {
+   "shape_version": 1,
+   "parse": "none",
+   "truncated": false,
+   "root": {
+    "type": "object",
+    "n": 1,
+    "present": 1,
+    "kind": "record",
+    "fields": {
+     "count": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": true,
+      "min": 426587,
+      "max": 426587
+     },
+     "name": {
+      "type": "string",
+      "n": 1,
+      "present": 1,
+      "kinds": {
+       "short_text": 1
+      },
+      "max_length": 4,
+      "values": [
+       "alex"
+      ]
+     },
+     "age": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": true,
+      "min": 45,
+      "max": 45
+     }
+    }
+   }
+  },
+  "status": "ready",
+  "spec": {
+   "schema_version": 1,
+   "compiler_version": "rules-6",
+   "source": "rules",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "type": "stat",
+       "label": "Count",
+       "path": [
+        "count"
+       ],
+       "format": "number"
+      },
+      {
+       "type": "stat",
+       "label": "Age",
+       "path": [
+        "age"
+       ],
+       "format": "number"
+      }
+     ]
+    },
+    {
+     "title": "Details",
+     "blocks": [
+      {
+       "type": "key_value",
+       "items": [
+        {
+         "label": "Name",
+         "path": [
+          "name"
+         ],
+         "format": "text"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "finished": {
+   "version": 2,
+   "kind": "numbers",
+   "title": "Agify",
+   "summary": "Count 426,587, Age 45.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Count",
+       "value": "426,587"
+      },
+      {
+       "label": "Age",
+       "value": "45"
+      }
+     ]
+    }
+   ],
+   "more": {
+    "label": "Show more",
+    "blocks": [
+     {
+      "type": "fields",
+      "items": [
+       {
+        "label": "Name",
+        "value": "alex"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
  "api_artic_artwork": {
   "title": "Artic artwork",
   "output": {
@@ -36900,6 +37030,752 @@
         "value": "1.0.0"
        }
       ]
+     }
+    ]
+   }
+  }
+ },
+ "api_datamuse_means": {
+  "title": "Datamuse means",
+  "output": [
+   {
+    "word": "pipeline",
+    "score": 25000,
+    "tags": [
+     "n",
+     "v",
+     "results_type:primary_rel"
+    ]
+   },
+   {
+    "word": "sequence",
+    "score": 24999,
+    "tags": [
+     "n",
+     "v"
+    ]
+   },
+   {
+    "word": "operation",
+    "score": 24998,
+    "tags": [
+     "n"
+    ]
+   },
+   {
+    "word": "routine",
+    "score": 24997,
+    "tags": [
+     "n"
+    ]
+   },
+   {
+    "word": "process",
+    "score": 24996,
+    "tags": [
+     "n"
+    ]
+   },
+   {
+    "word": "procedure",
+    "score": 24995,
+    "tags": [
+     "n"
+    ]
+   },
+   {
+    "word": "schedule",
+    "score": 24994,
+    "tags": [
+     "n",
+     "v"
+    ]
+   },
+   {
+    "word": "chain",
+    "score": 24993,
+    "tags": [
+     "n",
+     "v"
+    ]
+   },
+   {
+    "word": "course",
+    "score": 24992,
+    "tags": [
+     "n",
+     "v",
+     "adv"
+    ]
+   },
+   {
+    "word": "cycle",
+    "score": 24991,
+    "tags": [
+     "n"
+    ]
+   },
+   {
+    "word": "system",
+    "score": 24990,
+    "tags": [
+     "n"
+    ]
+   },
+   {
+    "word": "flow",
+    "score": 24989,
+    "tags": [
+     "n"
+    ]
+   },
+   {
+    "word": "methodology",
+    "score": 24988,
+    "tags": [
+     "n"
+    ]
+   },
+   {
+    "word": "protocol",
+    "score": 24987,
+    "tags": [
+     "n",
+     "v"
+    ]
+   },
+   {
+    "word": "progression",
+    "score": 24986,
+    "tags": [
+     "n"
+    ]
+   }
+  ],
+  "analysis_status": "ok",
+  "shape": {
+   "shape_version": 1,
+   "parse": "none",
+   "truncated": false,
+   "root": {
+    "type": "array",
+    "n": 1,
+    "present": 1,
+    "max_length": 15,
+    "items": {
+     "n": 15,
+     "present": 15,
+     "type": "object",
+     "kind": "record",
+     "fields": {
+      "word": {
+       "n": 15,
+       "present": 15,
+       "type": "string",
+       "kinds": {
+        "short_text": 15
+       },
+       "max_length": 11,
+       "values": null
+      },
+      "score": {
+       "n": 15,
+       "present": 15,
+       "type": "number",
+       "integer": true,
+       "min": 24986,
+       "max": 25000
+      },
+      "tags": {
+       "n": 15,
+       "present": 15,
+       "type": "array",
+       "max_length": 3,
+       "items": {
+        "n": 23,
+        "present": 23,
+        "type": "string",
+        "kinds": {
+         "short_text": 23
+        },
+        "max_length": 24,
+        "values": [
+         "n",
+         "v",
+         "results_type:primary_rel",
+         "adv"
+        ]
+       },
+       "item_kinds": {
+        "scalars": 23
+       }
+      }
+     }
+    },
+    "item_kinds": {
+     "records": 15
+    }
+   }
+  },
+  "status": "ready",
+  "spec": {
+   "schema_version": 1,
+   "compiler_version": "rules-6",
+   "source": "rules",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "type": "stat",
+       "rows_path": [],
+       "label": "Average score",
+       "path": [
+        "score"
+       ],
+       "format": "number",
+       "aggregate": "avg"
+      }
+     ]
+    },
+    {
+     "blocks": [
+      {
+       "type": "chart",
+       "kind": "bar",
+       "rows_path": [],
+       "x": {
+        "label": "Word",
+        "path": [
+         "word"
+        ]
+       },
+       "series": [
+        {
+         "label": "Score",
+         "path": [
+          "score"
+         ],
+         "format": "number"
+        }
+       ]
+      },
+      {
+       "type": "table",
+       "rows_path": [],
+       "columns": [
+        {
+         "label": "Word",
+         "path": [
+          "word"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Score",
+         "path": [
+          "score"
+         ],
+         "format": "number"
+        },
+        {
+         "label": "Tags",
+         "path": [
+          "tags"
+         ],
+         "format": "json"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "finished": {
+   "version": 2,
+   "kind": "shortlist",
+   "title": "Datamuse means",
+   "summary": "15 words.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Average score",
+       "value": "24,993"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Word",
+      "Score",
+      "Tags"
+     ],
+     "rows": [
+      [
+       "pipeline",
+       "25,000",
+       "n, v, results_type:primary_rel"
+      ],
+      [
+       "sequence",
+       "24,999",
+       "n, v"
+      ],
+      [
+       "operation",
+       "24,998",
+       "n"
+      ],
+      [
+       "routine",
+       "24,997",
+       "n"
+      ],
+      [
+       "process",
+       "24,996",
+       "n"
+      ]
+     ],
+     "id": "bdqb2yp"
+    }
+   ],
+   "more": {
+    "label": "Show more",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Word",
+       "Score",
+       "Tags"
+      ],
+      "rows": [
+       [
+        "pipeline",
+        "25,000",
+        "n, v, results_type:primary_rel"
+       ],
+       [
+        "sequence",
+        "24,999",
+        "n, v"
+       ],
+       [
+        "operation",
+        "24,998",
+        "n"
+       ],
+       [
+        "routine",
+        "24,997",
+        "n"
+       ],
+       [
+        "process",
+        "24,996",
+        "n"
+       ],
+       [
+        "procedure",
+        "24,995",
+        "n"
+       ],
+       [
+        "schedule",
+        "24,994",
+        "n, v"
+       ],
+       [
+        "chain",
+        "24,993",
+        "n, v"
+       ],
+       [
+        "course",
+        "24,992",
+        "n, v, adv"
+       ],
+       [
+        "cycle",
+        "24,991",
+        "n"
+       ],
+       [
+        "system",
+        "24,990",
+        "n"
+       ],
+       [
+        "flow",
+        "24,989",
+        "n"
+       ],
+       [
+        "methodology",
+        "24,988",
+        "n"
+       ],
+       [
+        "protocol",
+        "24,987",
+        "n, v"
+       ],
+       [
+        "progression",
+        "24,986",
+        "n"
+       ]
+      ],
+      "replaces": "bdqb2yp"
+     }
+    ]
+   }
+  }
+ },
+ "api_datamuse_rhymes": {
+  "title": "Datamuse rhymes",
+  "output": [
+   {
+    "word": "snort",
+    "score": 61046,
+    "numSyllables": 1
+   },
+   {
+    "word": "support",
+    "score": 51065,
+    "numSyllables": 2
+   },
+   {
+    "word": "thwart",
+    "score": 37040,
+    "numSyllables": 1
+   },
+   {
+    "word": "short",
+    "score": 29072,
+    "numSyllables": 1
+   },
+   {
+    "word": "court",
+    "score": 26069,
+    "numSyllables": 1
+   },
+   {
+    "word": "distort",
+    "score": 26035,
+    "numSyllables": 2
+   },
+   {
+    "word": "retort",
+    "score": 23042,
+    "numSyllables": 2
+   },
+   {
+    "word": "escort",
+    "score": 19038,
+    "numSyllables": 2
+   },
+   {
+    "word": "purport",
+    "score": 19034,
+    "numSyllables": 2
+   },
+   {
+    "word": "exhort",
+    "score": 19032,
+    "numSyllables": 2
+   },
+   {
+    "word": "port",
+    "score": 15088,
+    "numSyllables": 1
+   },
+   {
+    "word": "resort",
+    "score": 14037,
+    "numSyllables": 2
+   },
+   {
+    "word": "contort",
+    "score": 14032,
+    "numSyllables": 2
+   },
+   {
+    "word": "cavort",
+    "score": 14030,
+    "numSyllables": 2
+   },
+   {
+    "word": "comport",
+    "score": 13032,
+    "numSyllables": 2
+   }
+  ],
+  "analysis_status": "ok",
+  "shape": {
+   "shape_version": 1,
+   "parse": "none",
+   "truncated": false,
+   "root": {
+    "type": "array",
+    "n": 1,
+    "present": 1,
+    "max_length": 15,
+    "items": {
+     "n": 15,
+     "present": 15,
+     "type": "object",
+     "kind": "record",
+     "fields": {
+      "word": {
+       "n": 15,
+       "present": 15,
+       "type": "string",
+       "kinds": {
+        "short_text": 15
+       },
+       "max_length": 7,
+       "values": null
+      },
+      "score": {
+       "n": 15,
+       "present": 15,
+       "type": "number",
+       "integer": true,
+       "min": 13032,
+       "max": 61046
+      },
+      "numSyllables": {
+       "n": 15,
+       "present": 15,
+       "type": "number",
+       "integer": true,
+       "min": 1,
+       "max": 2
+      }
+     }
+    },
+    "item_kinds": {
+     "records": 15
+    }
+   }
+  },
+  "status": "ready",
+  "spec": {
+   "schema_version": 1,
+   "compiler_version": "rules-6",
+   "source": "rules",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "type": "stat",
+       "rows_path": [],
+       "label": "Average score",
+       "path": [
+        "score"
+       ],
+       "format": "number",
+       "aggregate": "avg"
+      }
+     ]
+    },
+    {
+     "blocks": [
+      {
+       "type": "chart",
+       "kind": "bar",
+       "rows_path": [],
+       "x": {
+        "label": "Word",
+        "path": [
+         "word"
+        ]
+       },
+       "series": [
+        {
+         "label": "Score",
+         "path": [
+          "score"
+         ],
+         "format": "number"
+        }
+       ]
+      },
+      {
+       "type": "table",
+       "rows_path": [],
+       "columns": [
+        {
+         "label": "Word",
+         "path": [
+          "word"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Score",
+         "path": [
+          "score"
+         ],
+         "format": "number"
+        },
+        {
+         "label": "Num syllables",
+         "path": [
+          "numSyllables"
+         ],
+         "format": "number"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "finished": {
+   "version": 2,
+   "kind": "shortlist",
+   "title": "Datamuse rhymes",
+   "summary": "15 words.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Average score",
+       "value": "25,379.47"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Word",
+      "Score",
+      "Num syllables"
+     ],
+     "rows": [
+      [
+       "snort",
+       "61,046",
+       "1"
+      ],
+      [
+       "support",
+       "51,065",
+       "2"
+      ],
+      [
+       "thwart",
+       "37,040",
+       "1"
+      ],
+      [
+       "short",
+       "29,072",
+       "1"
+      ],
+      [
+       "court",
+       "26,069",
+       "1"
+      ]
+     ],
+     "id": "b18ryp1l"
+    }
+   ],
+   "more": {
+    "label": "Show more",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Word",
+       "Score",
+       "Num syllables"
+      ],
+      "rows": [
+       [
+        "snort",
+        "61,046",
+        "1"
+       ],
+       [
+        "support",
+        "51,065",
+        "2"
+       ],
+       [
+        "thwart",
+        "37,040",
+        "1"
+       ],
+       [
+        "short",
+        "29,072",
+        "1"
+       ],
+       [
+        "court",
+        "26,069",
+        "1"
+       ],
+       [
+        "distort",
+        "26,035",
+        "2"
+       ],
+       [
+        "retort",
+        "23,042",
+        "2"
+       ],
+       [
+        "escort",
+        "19,038",
+        "2"
+       ],
+       [
+        "purport",
+        "19,034",
+        "2"
+       ],
+       [
+        "exhort",
+        "19,032",
+        "2"
+       ],
+       [
+        "port",
+        "15,088",
+        "1"
+       ],
+       [
+        "resort",
+        "14,037",
+        "2"
+       ],
+       [
+        "contort",
+        "14,032",
+        "2"
+       ],
+       [
+        "cavort",
+        "14,030",
+        "2"
+       ],
+       [
+        "comport",
+        "13,032",
+        "2"
+       ]
+      ],
+      "replaces": "b18ryp1l"
      }
     ]
    }
@@ -58263,6 +59139,1298 @@
    }
   }
  },
+ "api_musicbrainz": {
+  "title": "Musicbrainz",
+  "output": {
+   "created": "2026-11-30T17:24:15.464Z",
+   "count": 29,
+   "offset": 0,
+   "artists": [
+    {
+     "id": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+     "type": "Group",
+     "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+     "score": 100,
+     "name": "Radiohead",
+     "sort-name": "Radiohead",
+     "country": "GB",
+     "area": {
+      "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+      "type": "Country",
+      "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+      "name": "United Kingdom",
+      "sort-name": "United Kingdom",
+      "life-span": {
+       "ended": null
+      }
+     },
+     "begin-area": {
+      "id": "d840d4b3-8987-4626-928b-398de760cc24",
+      "type": "City",
+      "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+      "name": "Abingdon-on-Thames",
+      "sort-name": "Abingdon-on-Thames",
+      "life-span": {
+       "ended": null
+      }
+     },
+     "isnis": [
+      "0000000115475162"
+     ],
+     "life-span": {
+      "begin": "1991",
+      "ended": null
+     },
+     "aliases": [
+      {
+       "sort-name": "Radiohead",
+       "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+       "name": "Radiohead",
+       "locale": "en",
+       "type": "Artist name",
+       "primary": true,
+       "begin-date": null,
+       "end-date": null
+      },
+      {
+       "sort-name": "r/head",
+       "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+       "name": "r/head",
+       "locale": null,
+       "type": "Search hint",
+       "primary": null,
+       "begin-date": null,
+       "end-date": null
+      },
+      {
+       "sort-name": "电台司令",
+       "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+       "name": "电台司令",
+       "locale": "zh",
+       "type": "Artist name",
+       "primary": true,
+       "begin-date": null,
+       "end-date": null
+      },
+      {
+       "sort-name": "れでぃおへっど",
+       "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+       "name": "レディオヘッド",
+       "locale": "ja",
+       "type": "Artist name",
+       "primary": true,
+       "begin-date": null,
+       "end-date": null
+      },
+      {
+       "sort-name": "Radiohead & Thom Yorke",
+       "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+       "name": "Radiohead & Thom Yorke",
+       "locale": null,
+       "type": "Search hint",
+       "primary": null,
+       "begin-date": null,
+       "end-date": null
+      },
+      {
+       "sort-name": "Radio Head",
+       "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+       "name": "Radio Head",
+       "locale": null,
+       "type": "Search hint",
+       "primary": null,
+       "begin-date": null,
+       "end-date": null
+      }
+     ],
+     "tags": [
+      {
+       "count": 19,
+       "name": "rock"
+      },
+      {
+       "count": 14,
+       "name": "electronic"
+      },
+      {
+       "count": 0,
+       "name": "post-rock"
+      },
+      {
+       "count": 43,
+       "name": "alternative rock"
+      },
+      {
+       "count": 3,
+       "name": "experimental"
+      },
+      {
+       "count": 14,
+       "name": "british"
+      },
+      {
+       "count": 0,
+       "name": "grunge"
+      },
+      {
+       "count": 1,
+       "name": "idm"
+      },
+      {
+       "count": 1,
+       "name": "uk"
+      },
+      {
+       "count": 0,
+       "name": "britannique"
+      },
+      {
+       "count": 5,
+       "name": "indie rock"
+      },
+      {
+       "count": 2,
+       "name": "electronica"
+      },
+      {
+       "count": 2,
+       "name": "alternative"
+      },
+      {
+       "count": 2,
+       "name": "britpop"
+      },
+      {
+       "count": 30,
+       "name": "art rock"
+      },
+      {
+       "count": 1,
+       "name": "post-grunge"
+      },
+      {
+       "count": 14,
+       "name": "experimental rock"
+      },
+      {
+       "count": 1,
+       "name": "english"
+      },
+      {
+       "count": 1,
+       "name": "chamber pop"
+      },
+      {
+       "count": 0,
+       "name": "parlophone"
+      },
+      {
+       "count": -1,
+       "name": "england"
+      },
+      {
+       "count": 1,
+       "name": "indietronica"
+      },
+      {
+       "count": 0,
+       "name": "melancholic"
+      },
+      {
+       "count": 1,
+       "name": "oxford"
+      },
+      {
+       "count": 1,
+       "name": "crossover prog"
+      },
+      {
+       "count": 0,
+       "name": "bootleg"
+      },
+      {
+       "count": 0,
+       "name": "rock and indie"
+      },
+      {
+       "count": 1,
+       "name": "britrock"
+      },
+      {
+       "count": 1,
+       "name": "electronic rock"
+      },
+      {
+       "count": 1,
+       "name": "ambient pop"
+      },
+      {
+       "count": -1,
+       "name": "c’était mieux avant"
+      },
+      {
+       "count": 3,
+       "name": "art pop"
+      },
+      {
+       "count": 0,
+       "name": "nude"
+      },
+      {
+       "count": 0,
+       "name": "trap edm"
+      },
+      {
+       "count": -1,
+       "name": "sacred cows"
+      },
+      {
+       "count": 2,
+       "name": "alternative rock music"
+      },
+      {
+       "count": 0,
+       "name": "lolicore"
+      },
+      {
+       "count": 2,
+       "name": "post-britpop"
+      },
+      {
+       "count": 2,
+       "name": "progressive rock music"
+      },
+      {
+       "count": -1,
+       "name": "1992-1998"
+      },
+      {
+       "count": 0,
+       "name": "new grave"
+      },
+      {
+       "count": 1,
+       "name": "vyrzukhisuc-artiest"
+      }
+     ]
+    },
+    {
+     "id": "c74f4726-2671-4011-81b6-f70da905c05a",
+     "type": "Group",
+     "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+     "score": 64,
+     "name": "On a Friday",
+     "sort-name": "On a Friday",
+     "area": {
+      "id": "d840d4b3-8987-4626-928b-398de760cc24",
+      "type": "City",
+      "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+      "name": "Abingdon-on-Thames",
+      "sort-name": "Abingdon-on-Thames",
+      "life-span": {
+       "ended": null
+      }
+     },
+     "begin-area": {
+      "id": "d840d4b3-8987-4626-928b-398de760cc24",
+      "type": "City",
+      "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+      "name": "Abingdon-on-Thames",
+      "sort-name": "Abingdon-on-Thames",
+      "life-span": {
+       "ended": null
+      }
+     },
+     "disambiguation": "pre‐Radiohead group, until 1991",
+     "life-span": {
+      "begin": "1985",
+      "end": "1991",
+      "ended": true
+     },
+     "aliases": [
+      {
+       "sort-name": "Radiohead",
+       "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+       "name": "Radiohead",
+       "locale": null,
+       "type": "Search hint",
+       "primary": null,
+       "begin-date": null,
+       "end-date": null
+      },
+      {
+       "sort-name": "Shindig",
+       "name": "Shindig",
+       "locale": null,
+       "type": null,
+       "primary": null,
+       "begin-date": null,
+       "end-date": null
+      }
+     ],
+     "tags": [
+      {
+       "count": 1,
+       "name": "indie pop"
+      },
+      {
+       "count": 1,
+       "name": "uk"
+      },
+      {
+       "count": 1,
+       "name": "oxford"
+      },
+      {
+       "count": 1,
+       "name": "united kingdom"
+      },
+      {
+       "count": 0,
+       "name": "successor"
+      }
+     ]
+    },
+    {
+     "id": "3ecaa799-94ae-45cd-9ad1-bcabae4073e1",
+     "score": 62,
+     "name": "radiohead 3",
+     "sort-name": "radiohead 3",
+     "disambiguation": "Capsmusic LTD. artist",
+     "life-span": {
+      "ended": null
+     }
+    },
+    {
+     "id": "118b7a68-9249-4f5a-91f4-1fd046c07f8f",
+     "score": 62,
+     "name": "DJ Radiohead",
+     "sort-name": "Radiohead, DJ",
+     "life-span": {
+      "ended": null
+     }
+    },
+    {
+     "id": "33bfaa56-037f-4f7d-9a0a-c2412c636e56",
+     "score": 62,
+     "name": "Radiohead 2",
+     "sort-name": "Radiohead 2",
+     "life-span": {
+      "ended": null
+     }
+    }
+   ]
+  },
+  "analysis_status": "ok",
+  "shape": {
+   "shape_version": 1,
+   "parse": "none",
+   "truncated": false,
+   "root": {
+    "type": "object",
+    "n": 1,
+    "present": 1,
+    "kind": "record",
+    "fields": {
+     "created": {
+      "type": "string",
+      "n": 1,
+      "present": 1,
+      "kinds": {
+       "datetime": 1
+      },
+      "max_length": 24,
+      "values": [
+       "2026-11-30T17:24:15.464Z"
+      ]
+     },
+     "count": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": true,
+      "min": 29,
+      "max": 29
+     },
+     "offset": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": true,
+      "min": 0,
+      "max": 0
+     },
+     "artists": {
+      "type": "array",
+      "n": 1,
+      "present": 1,
+      "max_length": 5,
+      "items": {
+       "n": 5,
+       "present": 5,
+       "type": "object",
+       "kind": "record",
+       "fields": {
+        "id": {
+         "n": 5,
+         "present": 5,
+         "type": "string",
+         "kinds": {
+          "id": 5
+         },
+         "max_length": 36,
+         "values": [
+          "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+          "c74f4726-2671-4011-81b6-f70da905c05a",
+          "3ecaa799-94ae-45cd-9ad1-bcabae4073e1",
+          "118b7a68-9249-4f5a-91f4-1fd046c07f8f",
+          "33bfaa56-037f-4f7d-9a0a-c2412c636e56"
+         ]
+        },
+        "type": {
+         "n": 2,
+         "present": 2,
+         "type": "string",
+         "kinds": {
+          "short_text": 2
+         },
+         "max_length": 5,
+         "values": [
+          "Group"
+         ]
+        },
+        "type-id": {
+         "n": 2,
+         "present": 2,
+         "type": "string",
+         "kinds": {
+          "id": 2
+         },
+         "max_length": 36,
+         "values": [
+          "e431f5f6-b5d2-343d-8b36-72607fffb74b"
+         ]
+        },
+        "score": {
+         "n": 5,
+         "present": 5,
+         "type": "number",
+         "integer": true,
+         "min": 62,
+         "max": 100
+        },
+        "name": {
+         "n": 5,
+         "present": 5,
+         "type": "string",
+         "kinds": {
+          "short_text": 5
+         },
+         "max_length": 12,
+         "values": [
+          "Radiohead",
+          "On a Friday",
+          "radiohead 3",
+          "DJ Radiohead",
+          "Radiohead 2"
+         ]
+        },
+        "sort-name": {
+         "n": 5,
+         "present": 5,
+         "type": "string",
+         "kinds": {
+          "short_text": 5
+         },
+         "max_length": 13,
+         "values": [
+          "Radiohead",
+          "On a Friday",
+          "radiohead 3",
+          "Radiohead, DJ",
+          "Radiohead 2"
+         ]
+        },
+        "country": {
+         "type": "string",
+         "n": 1,
+         "present": 1,
+         "kinds": {
+          "short_text": 1
+         },
+         "max_length": 2,
+         "values": [
+          "GB"
+         ]
+        },
+        "area": {
+         "n": 2,
+         "present": 2,
+         "type": "object",
+         "kind": "record",
+         "fields": {
+          "id": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "id": 2
+           },
+           "max_length": 36,
+           "values": [
+            "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+            "d840d4b3-8987-4626-928b-398de760cc24"
+           ]
+          },
+          "type": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "short_text": 2
+           },
+           "max_length": 7,
+           "values": [
+            "Country",
+            "City"
+           ]
+          },
+          "type-id": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "id": 2
+           },
+           "max_length": 36,
+           "values": [
+            "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+            "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+           ]
+          },
+          "name": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "short_text": 2
+           },
+           "max_length": 18,
+           "values": [
+            "United Kingdom",
+            "Abingdon-on-Thames"
+           ]
+          },
+          "sort-name": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "short_text": 2
+           },
+           "max_length": 18,
+           "values": [
+            "United Kingdom",
+            "Abingdon-on-Thames"
+           ]
+          },
+          "life-span": {
+           "n": 2,
+           "present": 2,
+           "type": "object",
+           "kind": "record",
+           "fields": {
+            "ended": {
+             "type": "null",
+             "n": 2,
+             "present": 0
+            }
+           }
+          }
+         }
+        },
+        "begin-area": {
+         "n": 2,
+         "present": 2,
+         "type": "object",
+         "kind": "record",
+         "fields": {
+          "id": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "id": 2
+           },
+           "max_length": 36,
+           "values": [
+            "d840d4b3-8987-4626-928b-398de760cc24"
+           ]
+          },
+          "type": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "short_text": 2
+           },
+           "max_length": 4,
+           "values": [
+            "City"
+           ]
+          },
+          "type-id": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "id": 2
+           },
+           "max_length": 36,
+           "values": [
+            "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+           ]
+          },
+          "name": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "short_text": 2
+           },
+           "max_length": 18,
+           "values": [
+            "Abingdon-on-Thames"
+           ]
+          },
+          "sort-name": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "short_text": 2
+           },
+           "max_length": 18,
+           "values": [
+            "Abingdon-on-Thames"
+           ]
+          },
+          "life-span": {
+           "n": 2,
+           "present": 2,
+           "type": "object",
+           "kind": "record",
+           "fields": {
+            "ended": {
+             "type": "null",
+             "n": 2,
+             "present": 0
+            }
+           }
+          }
+         }
+        },
+        "isnis": {
+         "type": "array",
+         "n": 1,
+         "present": 1,
+         "max_length": 1,
+         "items": {
+          "type": "string",
+          "n": 1,
+          "present": 1,
+          "kinds": {
+           "id": 1
+          },
+          "max_length": 16,
+          "values": [
+           "0000000115475162"
+          ]
+         },
+         "item_kinds": {
+          "scalars": 1
+         }
+        },
+        "life-span": {
+         "n": 5,
+         "present": 5,
+         "type": "object",
+         "kind": "record",
+         "fields": {
+          "begin": {
+           "n": 2,
+           "present": 2,
+           "type": "string",
+           "kinds": {
+            "digits": 2
+           },
+           "max_length": 4,
+           "values": [
+            "1991",
+            "1985"
+           ]
+          },
+          "ended": {
+           "type": "boolean",
+           "n": 5,
+           "present": 1
+          },
+          "end": {
+           "type": "string",
+           "n": 1,
+           "present": 1,
+           "kinds": {
+            "digits": 1
+           },
+           "max_length": 4,
+           "values": [
+            "1991"
+           ]
+          }
+         }
+        },
+        "aliases": {
+         "n": 2,
+         "present": 2,
+         "type": "array",
+         "max_length": 6,
+         "items": {
+          "n": 8,
+          "present": 8,
+          "type": "object",
+          "kind": "record",
+          "fields": {
+           "sort-name": {
+            "n": 8,
+            "present": 8,
+            "type": "string",
+            "kinds": {
+             "short_text": 8
+            },
+            "max_length": 22,
+            "values": [
+             "Radiohead",
+             "r/head",
+             "电台司令",
+             "れでぃおへっど",
+             "Radiohead & Thom Yorke",
+             "Radio Head",
+             "Shindig"
+            ]
+           },
+           "type-id": {
+            "n": 7,
+            "present": 7,
+            "type": "string",
+            "kinds": {
+             "id": 7
+            },
+            "max_length": 36,
+            "values": [
+             "894afba6-2816-3c24-8072-eadb66bd04bc",
+             "1937e404-b981-3cb7-8151-4c86ebfc8d8e"
+            ]
+           },
+           "name": {
+            "n": 8,
+            "present": 8,
+            "type": "string",
+            "kinds": {
+             "short_text": 8
+            },
+            "max_length": 22,
+            "values": [
+             "Radiohead",
+             "r/head",
+             "电台司令",
+             "レディオヘッド",
+             "Radiohead & Thom Yorke",
+             "Radio Head",
+             "Shindig"
+            ]
+           },
+           "locale": {
+            "n": 8,
+            "present": 3,
+            "type": "string",
+            "kinds": {
+             "short_text": 3
+            },
+            "max_length": 2,
+            "values": [
+             "en",
+             "zh",
+             "ja"
+            ]
+           },
+           "type": {
+            "n": 8,
+            "present": 7,
+            "type": "string",
+            "kinds": {
+             "short_text": 7
+            },
+            "max_length": 11,
+            "values": [
+             "Artist name",
+             "Search hint"
+            ]
+           },
+           "primary": {
+            "n": 8,
+            "present": 3,
+            "type": "boolean"
+           },
+           "begin-date": {
+            "type": "null",
+            "n": 8,
+            "present": 0
+           },
+           "end-date": {
+            "type": "null",
+            "n": 8,
+            "present": 0
+           }
+          }
+         },
+         "item_kinds": {
+          "records": 8
+         }
+        },
+        "tags": {
+         "n": 2,
+         "present": 2,
+         "type": "array",
+         "max_length": 42,
+         "items": {
+          "n": 47,
+          "present": 47,
+          "type": "object",
+          "kind": "record",
+          "fields": {
+           "count": {
+            "n": 47,
+            "present": 47,
+            "type": "number",
+            "integer": true,
+            "min": -1,
+            "max": 43
+           },
+           "name": {
+            "n": 47,
+            "present": 47,
+            "type": "string",
+            "kinds": {
+             "short_text": 47
+            },
+            "max_length": 22,
+            "values": null
+           }
+          }
+         },
+         "item_kinds": {
+          "records": 47
+         }
+        },
+        "disambiguation": {
+         "n": 2,
+         "present": 2,
+         "type": "string",
+         "kinds": {
+          "short_text": 2
+         },
+         "max_length": 31,
+         "values": [
+          "pre‐Radiohead group, until 1991",
+          "Capsmusic LTD. artist"
+         ]
+        }
+       }
+      },
+      "item_kinds": {
+       "records": 5
+      }
+     }
+    }
+   }
+  },
+  "status": "ready",
+  "spec": {
+   "schema_version": 1,
+   "compiler_version": "rules-6",
+   "source": "rules",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "type": "stat",
+       "label": "Count",
+       "path": [
+        "count"
+       ],
+       "format": "number"
+      },
+      {
+       "type": "stat",
+       "rows_path": [
+        "artists"
+       ],
+       "label": "Average score",
+       "path": [
+        "score"
+       ],
+       "format": "number",
+       "aggregate": "avg"
+      }
+     ]
+    },
+    {
+     "title": "Artists",
+     "blocks": [
+      {
+       "type": "chart",
+       "title": "Highest score",
+       "kind": "bar",
+       "rows_path": [
+        "artists"
+       ],
+       "x": {
+        "label": "Name",
+        "path": [
+         "name"
+        ]
+       },
+       "series": [
+        {
+         "label": "Score",
+         "path": [
+          "score"
+         ],
+         "format": "number"
+        }
+       ],
+       "top": 10
+      },
+      {
+       "type": "table",
+       "rows_path": [
+        "artists"
+       ],
+       "columns": [
+        {
+         "label": "Name",
+         "path": [
+          "name"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "ID",
+         "path": [
+          "id"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Type",
+         "path": [
+          "type"
+         ],
+         "format": "text",
+         "badge": true
+        },
+        {
+         "label": "Type ID",
+         "path": [
+          "type-id"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Score",
+         "path": [
+          "score"
+         ],
+         "format": "number"
+        },
+        {
+         "label": "Sort name",
+         "path": [
+          "sort-name"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Country",
+         "path": [
+          "country"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Area ID",
+         "path": [
+          "area",
+          "id"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Area type",
+         "path": [
+          "area",
+          "type"
+         ],
+         "format": "text",
+         "badge": true
+        },
+        {
+         "label": "Area type ID",
+         "path": [
+          "area",
+          "type-id"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Area name",
+         "path": [
+          "area",
+          "name"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Begin area ID",
+         "path": [
+          "begin-area",
+          "id"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Begin area type",
+         "path": [
+          "begin-area",
+          "type"
+         ],
+         "format": "text",
+         "badge": true,
+         "hidden": true
+        },
+        {
+         "label": "Begin area type ID",
+         "path": [
+          "begin-area",
+          "type-id"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Begin area name",
+         "path": [
+          "begin-area",
+          "name"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Isnis",
+         "path": [
+          "isnis"
+         ],
+         "format": "json",
+         "hidden": true
+        },
+        {
+         "label": "Life span begin",
+         "path": [
+          "life-span",
+          "begin"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Life span ended",
+         "path": [
+          "life-span",
+          "ended"
+         ],
+         "format": "boolean",
+         "hidden": true
+        },
+        {
+         "label": "Life span end",
+         "path": [
+          "life-span",
+          "end"
+         ],
+         "format": "text",
+         "hidden": true
+        },
+        {
+         "label": "Aliases",
+         "path": [
+          "aliases"
+         ],
+         "format": "json",
+         "hidden": true
+        },
+        {
+         "label": "Tags",
+         "path": [
+          "tags"
+         ],
+         "format": "json",
+         "hidden": true
+        },
+        {
+         "label": "Disambiguation",
+         "path": [
+          "disambiguation"
+         ],
+         "format": "text"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Details",
+     "blocks": [
+      {
+       "type": "key_value",
+       "items": [
+        {
+         "label": "Created",
+         "path": [
+          "created"
+         ],
+         "format": "datetime"
+        },
+        {
+         "label": "Offset",
+         "path": [
+          "offset"
+         ],
+         "format": "text"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "finished": {
+   "version": 2,
+   "kind": "shortlist",
+   "title": "Musicbrainz",
+   "summary": "5 artists.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Count",
+       "value": "29"
+      },
+      {
+       "label": "Average score",
+       "value": "70"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Artists",
+     "columns": [
+      "Name",
+      "Type",
+      "Score",
+      "Sort name",
+      "Country",
+      "Area type"
+     ],
+     "rows": [
+      [
+       "Radiohead",
+       {
+        "text": "Group",
+        "tone": "plain"
+       },
+       "100",
+       "Radiohead",
+       "GB",
+       {
+        "text": "Country",
+        "tone": "plain"
+       }
+      ],
+      [
+       "On a Friday",
+       {
+        "text": "Group",
+        "tone": "plain"
+       },
+       "64",
+       "On a Friday",
+       "-",
+       {
+        "text": "City",
+        "tone": "plain"
+       }
+      ],
+      [
+       "radiohead 3",
+       "-",
+       "62",
+       "radiohead 3",
+       "-",
+       "-"
+      ],
+      [
+       "DJ Radiohead",
+       "-",
+       "62",
+       "Radiohead, DJ",
+       "-",
+       "-"
+      ],
+      [
+       "Radiohead 2",
+       "-",
+       "62",
+       "Radiohead 2",
+       "-",
+       "-"
+      ]
+     ]
+    }
+   ],
+   "more": {
+    "label": "Show more",
+    "blocks": [
+     {
+      "type": "fields",
+      "items": [
+       {
+        "label": "Created",
+        "value": "30 Nov 2026, 17:24"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
  "api_nager_countries": {
   "title": "Nager countries",
   "output": [
@@ -59410,6 +61578,232 @@
      }
     ]
    }
+  }
+ },
+ "api_nager_long": {
+  "title": "Nager long",
+  "output": [
+   {
+    "startDate": "2026-04-03",
+    "endDate": "2026-04-05",
+    "dayCount": 3,
+    "needBridgeDay": false,
+    "bridgeDays": []
+   },
+   {
+    "startDate": "2026-05-02",
+    "endDate": "2026-05-04",
+    "dayCount": 3,
+    "needBridgeDay": false,
+    "bridgeDays": []
+   },
+   {
+    "startDate": "2026-05-23",
+    "endDate": "2026-05-25",
+    "dayCount": 3,
+    "needBridgeDay": false,
+    "bridgeDays": []
+   },
+   {
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-28",
+    "dayCount": 4,
+    "needBridgeDay": false,
+    "bridgeDays": []
+   }
+  ],
+  "analysis_status": "ok",
+  "shape": {
+   "shape_version": 1,
+   "parse": "none",
+   "truncated": false,
+   "root": {
+    "type": "array",
+    "n": 1,
+    "present": 1,
+    "max_length": 4,
+    "items": {
+     "n": 4,
+     "present": 4,
+     "type": "object",
+     "kind": "record",
+     "fields": {
+      "startDate": {
+       "n": 4,
+       "present": 4,
+       "type": "string",
+       "kinds": {
+        "date": 4
+       },
+       "max_length": 10,
+       "values": [
+        "2026-04-03",
+        "2026-05-02",
+        "2026-05-23",
+        "2026-12-25"
+       ]
+      },
+      "endDate": {
+       "n": 4,
+       "present": 4,
+       "type": "string",
+       "kinds": {
+        "date": 4
+       },
+       "max_length": 10,
+       "values": [
+        "2026-04-05",
+        "2026-05-04",
+        "2026-05-25",
+        "2026-12-28"
+       ]
+      },
+      "dayCount": {
+       "n": 4,
+       "present": 4,
+       "type": "number",
+       "integer": true,
+       "min": 3,
+       "max": 4
+      },
+      "needBridgeDay": {
+       "n": 4,
+       "present": 4,
+       "type": "boolean"
+      },
+      "bridgeDays": {
+       "n": 4,
+       "present": 4,
+       "type": "array",
+       "max_length": 0,
+       "item_kinds": {}
+      }
+     }
+    },
+    "item_kinds": {
+     "records": 4
+    }
+   }
+  },
+  "status": "ready",
+  "spec": {
+   "schema_version": 1,
+   "compiler_version": "rules-6",
+   "source": "rules",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "type": "stat",
+       "rows_path": [],
+       "label": "Total day count",
+       "path": [
+        "dayCount"
+       ],
+       "format": "number",
+       "aggregate": "sum"
+      }
+     ]
+    },
+    {
+     "blocks": [
+      {
+       "type": "table",
+       "rows_path": [],
+       "columns": [
+        {
+         "label": "Start date",
+         "path": [
+          "startDate"
+         ],
+         "format": "date"
+        },
+        {
+         "label": "End date",
+         "path": [
+          "endDate"
+         ],
+         "format": "date"
+        },
+        {
+         "label": "Day count",
+         "path": [
+          "dayCount"
+         ],
+         "format": "number"
+        },
+        {
+         "label": "Need bridge day",
+         "path": [
+          "needBridgeDay"
+         ],
+         "format": "boolean"
+        },
+        {
+         "label": "Bridge days",
+         "path": [
+          "bridgeDays"
+         ],
+         "format": "json",
+         "hidden": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "finished": {
+   "version": 2,
+   "kind": "shortlist",
+   "title": "Nager long",
+   "summary": "4 start dates.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total day count",
+       "value": "13"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Start date",
+      "End date",
+      "Day count",
+      "Need bridge day"
+     ],
+     "rows": [
+      [
+       "3 Apr 2026",
+       "5 Apr 2026",
+       "3",
+       "No"
+      ],
+      [
+       "2 May 2026",
+       "4 May 2026",
+       "3",
+       "No"
+      ],
+      [
+       "23 May 2026",
+       "25 May 2026",
+       "3",
+       "No"
+      ],
+      [
+       "25 Dec 2026",
+       "28 Dec 2026",
+       "4",
+       "No"
+      ]
+     ]
+    }
+   ]
   }
  },
  "api_nobel_prizes": {
@@ -71244,8 +73638,57 @@
  "api_openmeteo_daily": {
   "title": "Openmeteo daily",
   "output": {
-   "reason": "Daily API request limit exceeded. Please try again tomorrow.",
-   "error": true
+   "latitude": 13.743409,
+   "longitude": 100.495865,
+   "generationtime_ms": 0.053763389587402344,
+   "utc_offset_seconds": 25200,
+   "timezone": "Asia/Bangkok",
+   "timezone_abbreviation": "GMT+7",
+   "elevation": 9,
+   "daily_units": {
+    "time": "iso8601",
+    "temperature_2m_max": "°C",
+    "temperature_2m_min": "°C",
+    "precipitation_sum": "mm"
+   },
+   "daily": {
+    "time": [
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07"
+    ],
+    "temperature_2m_max": [
+     33.8,
+     34.5,
+     35.3,
+     33.4,
+     32.7,
+     32.7,
+     32.7
+    ],
+    "temperature_2m_min": [
+     25,
+     25.6,
+     26.7,
+     25.5,
+     25.8,
+     25.3,
+     26.7
+    ],
+    "precipitation_sum": [
+     1.7,
+     0.3,
+     0.9,
+     3,
+     1.2,
+     3.3,
+     0.6
+    ]
+   }
   },
   "analysis_status": "ok",
   "shape": {
@@ -71258,20 +73701,211 @@
     "present": 1,
     "kind": "record",
     "fields": {
-     "reason": {
+     "latitude": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": false,
+      "min": 13.743409,
+      "max": 13.743409
+     },
+     "longitude": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": false,
+      "min": 100.495865,
+      "max": 100.495865
+     },
+     "generationtime_ms": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": false,
+      "min": 0.053763389587402344,
+      "max": 0.053763389587402344
+     },
+     "utc_offset_seconds": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": true,
+      "min": 25200,
+      "max": 25200
+     },
+     "timezone": {
       "type": "string",
       "n": 1,
       "present": 1,
       "kinds": {
        "short_text": 1
       },
-      "max_length": 60,
-      "values": null
+      "max_length": 12,
+      "values": [
+       "Asia/Bangkok"
+      ]
      },
-     "error": {
-      "type": "boolean",
+     "timezone_abbreviation": {
+      "type": "string",
       "n": 1,
-      "present": 1
+      "present": 1,
+      "kinds": {
+       "short_text": 1
+      },
+      "max_length": 5,
+      "values": [
+       "GMT+7"
+      ]
+     },
+     "elevation": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": true,
+      "min": 9,
+      "max": 9
+     },
+     "daily_units": {
+      "type": "object",
+      "n": 1,
+      "present": 1,
+      "kind": "record",
+      "fields": {
+       "time": {
+        "type": "string",
+        "n": 1,
+        "present": 1,
+        "kinds": {
+         "short_text": 1
+        },
+        "max_length": 7,
+        "values": [
+         "iso8601"
+        ]
+       },
+       "temperature_2m_max": {
+        "type": "string",
+        "n": 1,
+        "present": 1,
+        "kinds": {
+         "short_text": 1
+        },
+        "max_length": 2,
+        "values": [
+         "°C"
+        ]
+       },
+       "temperature_2m_min": {
+        "type": "string",
+        "n": 1,
+        "present": 1,
+        "kinds": {
+         "short_text": 1
+        },
+        "max_length": 2,
+        "values": [
+         "°C"
+        ]
+       },
+       "precipitation_sum": {
+        "type": "string",
+        "n": 1,
+        "present": 1,
+        "kinds": {
+         "short_text": 1
+        },
+        "max_length": 2,
+        "values": [
+         "mm"
+        ]
+       }
+      }
+     },
+     "daily": {
+      "type": "object",
+      "n": 1,
+      "present": 1,
+      "kind": "record",
+      "fields": {
+       "time": {
+        "type": "array",
+        "n": 1,
+        "present": 1,
+        "max_length": 7,
+        "items": {
+         "n": 7,
+         "present": 7,
+         "type": "string",
+         "kinds": {
+          "date": 7
+         },
+         "max_length": 10,
+         "values": [
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-07"
+         ]
+        },
+        "item_kinds": {
+         "scalars": 7
+        }
+       },
+       "temperature_2m_max": {
+        "type": "array",
+        "n": 1,
+        "present": 1,
+        "max_length": 7,
+        "items": {
+         "n": 7,
+         "present": 7,
+         "type": "number",
+         "integer": false,
+         "min": 32.7,
+         "max": 35.3
+        },
+        "item_kinds": {
+         "scalars": 7
+        }
+       },
+       "temperature_2m_min": {
+        "type": "array",
+        "n": 1,
+        "present": 1,
+        "max_length": 7,
+        "items": {
+         "n": 7,
+         "present": 7,
+         "type": "number",
+         "integer": false,
+         "min": 25,
+         "max": 26.7
+        },
+        "item_kinds": {
+         "scalars": 7
+        }
+       },
+       "precipitation_sum": {
+        "type": "array",
+        "n": 1,
+        "present": 1,
+        "max_length": 7,
+        "items": {
+         "n": 7,
+         "present": 7,
+         "type": "number",
+         "integer": false,
+         "min": 0.3,
+         "max": 3.3
+        },
+        "item_kinds": {
+         "scalars": 7
+        }
+       }
+      }
      }
     }
    }
@@ -71285,11 +73919,28 @@
     {
      "blocks": [
       {
-       "type": "badge",
-       "label": "Error",
+       "type": "stat",
+       "label": "Generationtime ms",
        "path": [
-        "error"
-       ]
+        "generationtime_ms"
+       ],
+       "format": "percent"
+      },
+      {
+       "type": "stat",
+       "label": "UTC offset seconds",
+       "path": [
+        "utc_offset_seconds"
+       ],
+       "format": "number"
+      },
+      {
+       "type": "stat",
+       "label": "Elevation",
+       "path": [
+        "elevation"
+       ],
+       "format": "number"
       }
      ]
     },
@@ -71300,9 +73951,106 @@
        "type": "key_value",
        "items": [
         {
-         "label": "Reason",
+         "label": "Time",
          "path": [
-          "reason"
+          "daily_units",
+          "time"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Temperature 2m max",
+         "path": [
+          "daily_units",
+          "temperature_2m_max"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Temperature 2m min",
+         "path": [
+          "daily_units",
+          "temperature_2m_min"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Precipitation sum",
+         "path": [
+          "daily_units",
+          "precipitation_sum"
+         ],
+         "format": "text"
+        }
+       ],
+       "title": "Daily units"
+      },
+      {
+       "type": "key_value",
+       "items": [
+        {
+         "label": "Time",
+         "path": [
+          "daily",
+          "time"
+         ],
+         "format": "json"
+        },
+        {
+         "label": "Temperature 2m max",
+         "path": [
+          "daily",
+          "temperature_2m_max"
+         ],
+         "format": "json"
+        },
+        {
+         "label": "Temperature 2m min",
+         "path": [
+          "daily",
+          "temperature_2m_min"
+         ],
+         "format": "json"
+        },
+        {
+         "label": "Precipitation sum",
+         "path": [
+          "daily",
+          "precipitation_sum"
+         ],
+         "format": "json"
+        }
+       ],
+       "title": "Daily"
+      },
+      {
+       "type": "key_value",
+       "items": [
+        {
+         "label": "Latitude",
+         "path": [
+          "latitude"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Longitude",
+         "path": [
+          "longitude"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Timezone",
+         "path": [
+          "timezone"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "Timezone abbreviation",
+         "path": [
+          "timezone_abbreviation"
          ],
          "format": "text"
         }
@@ -71312,7 +74060,157 @@
     }
    ]
   },
-  "finished": null
+  "finished": {
+   "version": 2,
+   "kind": "numbers",
+   "title": "Openmeteo daily",
+   "summary": "Generationtime ms 5.4%, UTC offset seconds 25,200, Elevation 9.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Generationtime ms",
+       "value": "5.4%"
+      },
+      {
+       "label": "UTC offset seconds",
+       "value": "25,200"
+      },
+      {
+       "label": "Elevation",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "title": "Daily units",
+     "items": [
+      {
+       "label": "Time",
+       "value": "iso8601"
+      },
+      {
+       "label": "Temperature 2m max",
+       "value": "°C"
+      },
+      {
+       "label": "Temperature 2m min",
+       "value": "°C"
+      },
+      {
+       "label": "Precipitation sum",
+       "value": "mm"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Time",
+     "items": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05"
+     ],
+     "id": "b15eq4fw"
+    },
+    {
+     "type": "list",
+     "title": "Temperature 2m max",
+     "items": [
+      "33.8",
+      "34.5",
+      "35.3",
+      "33.4",
+      "32.7"
+     ],
+     "id": "bm18umj"
+    }
+   ],
+   "more": {
+    "label": "Show more",
+    "blocks": [
+     {
+      "type": "list",
+      "title": "Time",
+      "items": [
+       "2026-12-01",
+       "2026-12-02",
+       "2026-12-03",
+       "2026-12-04",
+       "2026-12-05",
+       "2026-12-06",
+       "2026-12-07"
+      ],
+      "replaces": "b15eq4fw"
+     },
+     {
+      "type": "list",
+      "title": "Temperature 2m max",
+      "items": [
+       "33.8",
+       "34.5",
+       "35.3",
+       "33.4",
+       "32.7",
+       "32.7",
+       "32.7"
+      ],
+      "replaces": "bm18umj"
+     },
+     {
+      "type": "list",
+      "title": "Temperature 2m min",
+      "items": [
+       "25",
+       "25.6",
+       "26.7",
+       "25.5",
+       "25.8",
+       "25.3",
+       "26.7"
+      ]
+     },
+     {
+      "type": "list",
+      "title": "Precipitation sum",
+      "items": [
+       "1.7",
+       "0.3",
+       "0.9",
+       "3",
+       "1.2",
+       "3.3",
+       "0.6"
+      ]
+     },
+     {
+      "type": "fields",
+      "items": [
+       {
+        "label": "Latitude",
+        "value": "13.74"
+       },
+       {
+        "label": "Longitude",
+        "value": "100.5"
+       },
+       {
+        "label": "Timezone",
+        "value": "Asia/Bangkok"
+       },
+       {
+        "label": "Timezone abbreviation",
+        "value": "GMT+7"
+       }
+      ]
+     }
+    ]
+   }
+  }
  },
  "api_placeholder_albums": {
   "title": "Placeholder albums",
@@ -74106,6 +77004,347 @@
        ]
       ],
       "replaces": "b6sebex"
+     }
+    ]
+   }
+  }
+ },
+ "api_pokeapi_list": {
+  "title": "Pokeapi list",
+  "output": {
+   "count": 1351,
+   "next": "https://pokeapi.co/api/v2/pokemon?offset=15&limit=15",
+   "previous": null,
+   "results": [
+    {
+     "name": "bulbasaur",
+     "url": "https://pokeapi.co/api/v2/pokemon/1/"
+    },
+    {
+     "name": "ivysaur",
+     "url": "https://pokeapi.co/api/v2/pokemon/2/"
+    },
+    {
+     "name": "venusaur",
+     "url": "https://pokeapi.co/api/v2/pokemon/3/"
+    },
+    {
+     "name": "charmander",
+     "url": "https://pokeapi.co/api/v2/pokemon/4/"
+    },
+    {
+     "name": "charmeleon",
+     "url": "https://pokeapi.co/api/v2/pokemon/5/"
+    },
+    {
+     "name": "charizard",
+     "url": "https://pokeapi.co/api/v2/pokemon/6/"
+    },
+    {
+     "name": "squirtle",
+     "url": "https://pokeapi.co/api/v2/pokemon/7/"
+    },
+    {
+     "name": "wartortle",
+     "url": "https://pokeapi.co/api/v2/pokemon/8/"
+    },
+    {
+     "name": "blastoise",
+     "url": "https://pokeapi.co/api/v2/pokemon/9/"
+    },
+    {
+     "name": "caterpie",
+     "url": "https://pokeapi.co/api/v2/pokemon/10/"
+    },
+    {
+     "name": "metapod",
+     "url": "https://pokeapi.co/api/v2/pokemon/11/"
+    },
+    {
+     "name": "butterfree",
+     "url": "https://pokeapi.co/api/v2/pokemon/12/"
+    },
+    {
+     "name": "weedle",
+     "url": "https://pokeapi.co/api/v2/pokemon/13/"
+    },
+    {
+     "name": "kakuna",
+     "url": "https://pokeapi.co/api/v2/pokemon/14/"
+    },
+    {
+     "name": "beedrill",
+     "url": "https://pokeapi.co/api/v2/pokemon/15/"
+    }
+   ]
+  },
+  "analysis_status": "ok",
+  "shape": {
+   "shape_version": 1,
+   "parse": "none",
+   "truncated": false,
+   "root": {
+    "type": "object",
+    "n": 1,
+    "present": 1,
+    "kind": "record",
+    "fields": {
+     "count": {
+      "type": "number",
+      "n": 1,
+      "present": 1,
+      "integer": true,
+      "min": 1351,
+      "max": 1351
+     },
+     "next": {
+      "type": "string",
+      "n": 1,
+      "present": 1,
+      "kinds": {
+       "url": 1
+      },
+      "max_length": 52,
+      "values": null
+     },
+     "previous": {
+      "type": "null",
+      "n": 1,
+      "present": 0
+     },
+     "results": {
+      "type": "array",
+      "n": 1,
+      "present": 1,
+      "max_length": 15,
+      "items": {
+       "n": 15,
+       "present": 15,
+       "type": "object",
+       "kind": "record",
+       "fields": {
+        "name": {
+         "n": 15,
+         "present": 15,
+         "type": "string",
+         "kinds": {
+          "short_text": 15
+         },
+         "max_length": 10,
+         "values": null
+        },
+        "url": {
+         "n": 15,
+         "present": 15,
+         "type": "string",
+         "kinds": {
+          "url": 15
+         },
+         "max_length": 37,
+         "values": null
+        }
+       }
+      },
+      "item_kinds": {
+       "records": 15
+      }
+     }
+    }
+   }
+  },
+  "status": "ready",
+  "spec": {
+   "schema_version": 1,
+   "compiler_version": "rules-6",
+   "source": "rules",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "type": "stat",
+       "label": "Count",
+       "path": [
+        "count"
+       ],
+       "format": "number"
+      }
+     ]
+    },
+    {
+     "title": "Results",
+     "blocks": [
+      {
+       "type": "table",
+       "rows_path": [
+        "results"
+       ],
+       "columns": [
+        {
+         "label": "Name",
+         "path": [
+          "name"
+         ],
+         "format": "text"
+        },
+        {
+         "label": "URL",
+         "path": [
+          "url"
+         ],
+         "format": "url"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Details",
+     "blocks": [
+      {
+       "type": "key_value",
+       "items": [
+        {
+         "label": "Next",
+         "path": [
+          "next"
+         ],
+         "format": "url"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "finished": {
+   "version": 2,
+   "kind": "shortlist",
+   "title": "Pokeapi list",
+   "summary": "15 results.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Count",
+       "value": "1,351"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Results",
+     "columns": [
+      "Name",
+      "URL"
+     ],
+     "rows": [
+      [
+       "bulbasaur",
+       "pokeapi.co/api/v2/pokemon/1"
+      ],
+      [
+       "ivysaur",
+       "pokeapi.co/api/v2/pokemon/2"
+      ],
+      [
+       "venusaur",
+       "pokeapi.co/api/v2/pokemon/3"
+      ],
+      [
+       "charmander",
+       "pokeapi.co/api/v2/pokemon/4"
+      ],
+      [
+       "charmeleon",
+       "pokeapi.co/api/v2/pokemon/5"
+      ]
+     ],
+     "id": "b17ipylx"
+    }
+   ],
+   "more": {
+    "label": "Show more",
+    "blocks": [
+     {
+      "type": "table",
+      "title": "Results",
+      "columns": [
+       "Name",
+       "URL"
+      ],
+      "rows": [
+       [
+        "bulbasaur",
+        "pokeapi.co/api/v2/pokemon/1"
+       ],
+       [
+        "ivysaur",
+        "pokeapi.co/api/v2/pokemon/2"
+       ],
+       [
+        "venusaur",
+        "pokeapi.co/api/v2/pokemon/3"
+       ],
+       [
+        "charmander",
+        "pokeapi.co/api/v2/pokemon/4"
+       ],
+       [
+        "charmeleon",
+        "pokeapi.co/api/v2/pokemon/5"
+       ],
+       [
+        "charizard",
+        "pokeapi.co/api/v2/pokemon/6"
+       ],
+       [
+        "squirtle",
+        "pokeapi.co/api/v2/pokemon/7"
+       ],
+       [
+        "wartortle",
+        "pokeapi.co/api/v2/pokemon/8"
+       ],
+       [
+        "blastoise",
+        "pokeapi.co/api/v2/pokemon/9"
+       ],
+       [
+        "caterpie",
+        "pokeapi.co/api/v2/pokemon/10"
+       ],
+       [
+        "metapod",
+        "pokeapi.co/api/v2/pokemon/11"
+       ],
+       [
+        "butterfree",
+        "pokeapi.co/api/v2/pokemon/12"
+       ],
+       [
+        "weedle",
+        "pokeapi.co/api/v2/pokemon/13"
+       ],
+       [
+        "kakuna",
+        "pokeapi.co/api/v2/pokemon/14"
+       ],
+       [
+        "beedrill",
+        "pokeapi.co/api/v2/pokemon/15"
+       ]
+      ],
+      "replaces": "b17ipylx"
+     },
+     {
+      "type": "fields",
+      "items": [
+       {
+        "label": "Next",
+        "value": "pokeapi.co/api/v2/pokemon?offset=15&limit=15"
+       }
+      ]
      }
     ]
    }
@@ -153425,6 +156664,262 @@
      "capitalCity": "Brasilia",
      "longitude": "-47.9292",
      "latitude": "-15.7801"
+    }
+   ]
+  ],
+  "analysis_status": "ok",
+  "shape": {
+   "shape_version": 1,
+   "parse": "none",
+   "truncated": false,
+   "root": {
+    "type": "array",
+    "n": 1,
+    "present": 1,
+    "max_length": 2,
+    "items": {
+     "n": 2,
+     "present": 2,
+     "type": "mixed",
+     "types": [
+      "array",
+      "object"
+     ]
+    },
+    "item_kinds": {
+     "records": 1,
+     "arrays": 1
+    }
+   }
+  },
+  "status": "ready",
+  "spec": {
+   "schema_version": 1,
+   "compiler_version": "rules-6",
+   "source": "rules",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "type": "table",
+       "rows_path": [],
+       "columns": [
+        {
+         "label": "Value",
+         "path": [],
+         "format": "text"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "finished": null
+ },
+ "api_worldbank_gdp": {
+  "title": "Worldbank gdp",
+  "output": [
+   {
+    "page": 1,
+    "pages": 6,
+    "per_page": 12,
+    "total": 66,
+    "sourceid": "2",
+    "lastupdated": "2026-11-11"
+   },
+   [
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2025",
+     "value": 577009981112.015,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2024",
+     "value": 529385520941.539,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2023",
+     "value": 517013369475.121,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2022",
+     "value": 495691837308.033,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2021",
+     "value": 506049783824.94,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2020",
+     "value": 500274927778.532,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2019",
+     "value": 543976691793.886,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2018",
+     "value": 506754208404.485,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2017",
+     "value": 456356813536.764,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2016",
+     "value": 413366349747.508,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2015",
+     "value": 401296238228.084,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
+    },
+    {
+     "indicator": {
+      "id": "NY.GDP.MKTP.CD",
+      "value": "GDP (current US$)"
+     },
+     "country": {
+      "id": "TH",
+      "value": "Thailand"
+     },
+     "countryiso3code": "THA",
+     "date": "2014",
+     "value": 407339040197.651,
+     "unit": "",
+     "obs_status": "",
+     "decimal": 0
     }
    ]
   ],
