@@ -21,6 +21,11 @@ const MORE_ROWS = 50;
 const SUMMARY_MAX = 320;
 const CELL_MAX = 160;
 const SUB_MAX = 240;
+// Scraped text often arrives with its HTML escapes still in it ("Grab &amp; Skip").
+const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'", "&#39;": "'", "&#x27;": "'", "&nbsp;": " " };
+const ENTITY = /&(?:amp|lt|gt|quot|apos|nbsp|#39|#x27);/g;
+// A list written into a string, as models often do: '["a", "b"]'.
+const LISTED = /^[ \t\r\n\f\v]*\[[\s\S]*\][ \t\r\n\f\v]*$/;
 const ITEM_MAX = 400;
 const TEXT_MAX = 4000;
 
@@ -147,12 +152,29 @@ function standIn(shown: Obj | null, full: Obj | null): [Obj | null, Obj | null] 
 
 export function present(value: unknown): string | null {
   if (typeof value !== "string") return null;
-  const stripped = strip(value);
+  const stripped = strip(decoded(value));
   return stripped === "" ? null : stripped;
 }
 
+function decoded(text: string): string {
+  return text.replace(ENTITY, (entity) => ENTITIES[entity]);
+}
+
+// The entries of a list written as JSON text, joined, or null when the text is not one.
+function listed(text: string): string | null {
+  if (!LISTED.test(text)) return null;
+  let entries: unknown;
+  try {
+    entries = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(entries) || !entries.every((entry) => entry === null || ["string", "number", "boolean"].includes(typeof entry))) return null;
+  return entries.map(show).filter((entry) => entry !== null).slice(0, 12).join(", ");
+}
+
 function show(value: unknown): string | null {
-  if (typeof value === "string") return present(value);
+  if (typeof value === "string") return present(listed(value) ?? value);
   if (typeof value === "number") {
     if (!Number.isFinite(value)) return null;
     return Number.isInteger(value) ? String(value) : String(round(value, 2));
@@ -607,7 +629,7 @@ class Maker {
     const shown = clip(formatted(value, column.format, column.currency_code), CELL_MAX) ?? "";
     if (shown === "") return shown;
     if (column.badge && len(shown) <= 32) return { text: labelText(shown), tone: TONE_WORDS[shown.toLowerCase()] ?? "plain" };
-    const below = sub ? clip(show(at(row, sub.path)), SUB_MAX) : null;
+    const below = sub ? clip(flat(show(at(row, sub.path))), SUB_MAX) : null;
     return below ? { text: shown, sub: below } : shown;
   }
 
@@ -855,9 +877,10 @@ function kindOf(blocks: Obj[]): string | null {
 // kept so `written` can still tell them apart.
 function unmarked(text: string): string {
   return strip(
-    text
+    decoded(text)
       .replace(/```[a-z]*\n?/gi, "")
       .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/(\]\([^)]*\))(?=\[)/g, "$1, ")
       .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
       .replace(rx("^\\s*>+\\s?", "gm"), "")
       .replace(rx("([^\\n])\\n(#{1,6}\\s)", "g"), "$1\n\n$2")
@@ -867,6 +890,24 @@ function unmarked(text: string): string {
       .replace(rx("^\\s*(?:---+|\\*\\*\\*+)\\s*$", "gm"), "")
       .replace(/\n{3,}/g, "\n\n"),
   );
+}
+
+// Text under a cell is one plain line: no headings, bullets or table pipes.
+function flat(text: string | null): string | null {
+  if (text === null) return null;
+  const lines = unmarked(text)
+    .split("\n")
+    .map((raw) => {
+      const line = strip(raw).replace(/[ \t]{2,}/g, " ").replace(/^#{1,6}[ \t]+/, "").replace(/^(?:[-*•]|\d+[.)])[ \t]+/, "");
+      if (TABLE_RULE.test(line)) return "";
+      if (!line.startsWith("|") && !line.endsWith("|")) return line;
+      return deleteSuffix(line.replace(/^\|/, ""), "|")
+        .split(/[ \t]*\|[ \t]*/)
+        .map(strip)
+        .filter((cell) => cell !== "")
+        .join(", ");
+    });
+  return present(lines.filter((line) => line !== "").join(" "));
 }
 
 // A text answer as blocks: headed paragraphs, bullet lists and tables.
