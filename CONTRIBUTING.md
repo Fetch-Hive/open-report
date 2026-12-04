@@ -22,13 +22,15 @@ the same markup in every kit.
 ## Test reports
 
 Test reports live in `test/reports.json`. Add a report when you add or change
-a block, a kit or a rule. Use made-up or public data only: no customer data,
-no private URLs, no API keys.
+a block, a kit or a rule. Test outputs for `fromJson()` live in
+`test/auto/golden.json` (see `test/auto/README.md`). Use made-up or public data
+only: no customer data, no private URLs, no API keys.
 
 ## Pull requests
 
-- This repository is the report language and its renderers. Turning any JSON
-  into a report automatically, and the hosted Fetch Hive app, are out of scope.
+- This repository is the report language, its renderers and `fromJson()`. The
+  hosted Fetch Hive app is out of scope.
+- A change to the `fromJson()` rules needs a test output that shows it.
 - The report says what things mean, never how they look. Do not add colours,
   sizes or layout to the schema; add them to a kit.
 - A new block type needs: the schema, the TypeScript type, the drawing in
